@@ -1,0 +1,27 @@
+# Секреты и переменные окружения
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.token
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Временные файлы и журналы
+logs/*
+!logs/.gitkeep
+*.log
+.DS_Store
+Thumbs.db
+
+# Локальные настройки IDE
+.vscode/
+.idea/
