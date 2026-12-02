@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="NewsDigest — ежедневная аналитическая сводка важных мировых событий.">
+<meta name="color-scheme" content="light">
+<title>NewsDigest — ежедневная аналитическая сводка</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --ink: #15181d;
+    --muted: #575e6b;
+    --accent: #1f5fd0;
+    --accent-soft: #eaf0fc;
+    --line: #e4e7ec;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(21, 24, 29, 0.04), 0 8px 24px rgba(21, 24, 29, 0.05);
+    --maxw: 64rem;
+  }
+
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 650;
+  }
+
+  p { margin: 0; }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--maxw);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2.5rem);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    padding: 0.6rem 1rem;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 0 0 var(--radius) 0;
+    z-index: 10;
+  }
+  .skip-link:focus { left: 0; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* ---------- Шапка ---------- */
+
+  .site-header {
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .site-header .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1rem;
+    padding-block: 1.15rem;
+  }
+
+  .brand {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .brand span { color: var(--accent); }
+
+  .tagline {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* ---------- Основной блок ---------- */
+
+  .hero {
+    padding-block: clamp(2.75rem, 7vw, 5rem) clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.35rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .status::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+    flex: 0 0 auto;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 5.5vw, 3.25rem);
+    max-width: 22ch;
+    margin-bottom: 1rem;
+  }
+
+  .hero p {
+    max-width: 46rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 2vw, 1.1rem);
+  }
+
+  /* ---------- Темы ---------- */
+
+  .section {
+    padding-block: clamp(2rem, 5vw, 3.25rem);
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section h2 {
+    font-size: clamp(1.3rem, 3vw, 1.6rem);
+  }
+
+  .section-note {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .topics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .topic {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.35rem 1.4rem;
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .topic:hover {
+    border-color: #cfd6e2;
+    transform: translateY(-2px);
+  }
+
+  .topic h3 {
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .topic p {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  /* ---------- Архив ---------- */
+
+  .archive-empty {
+    background: var(--surface);
+    border: 1px dashed #cfd6e2;
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    text-align: center;
+  }
+
+  .archive-empty h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .archive-empty p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 38rem;
+    margin-inline: auto;
+  }
+
+  .archive-note {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  /* ---------- Подвал ---------- */
+
+  .site-footer {
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .site-footer .wrap {
+    padding-block: 1.5rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+    .topic:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">News<span>Digest</span></div>
+    <p class="tagline">Ежедневная аналитическая сводка важных мировых событий.</p>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="wrap hero">
+    <p class="status">Первый выпуск готовится</p>
+    <h1>Добро пожаловать в NewsDigest</h1>
+    <p>
+      NewsDigest собирает важные события из международных и российских источников,
+      проверяет факты и готовит ежедневную аналитическую сводку: что произошло,
+      почему это важно и что меняется.
+    </p>
+  </section>
+
+  <section class="wrap section" aria-labelledby="topics-title">
+    <div class="section-head">
+      <h2 id="topics-title">Тематика проекта</h2>
+      <p class="section-note">Пять направлений, по которым готовятся сводки.</p>
+    </div>
+
+    <ul class="topics">
+      <li class="topic">
+        <h3>Нефтегазовая отрасль</h3>
+        <p>Добыча, технологии и экономика проектов.</p>
+      </li>
+      <li class="topic">
+        <h3>Мировая экономика</h3>
+        <p>Ключевые процессы в экономике России и мира.</p>
+      </li>
+      <li class="topic">
+        <h3>Энергетика</h3>
+        <p>Газ, электроэнергия и энергетическая политика Европы.</p>
+      </li>
+      <li class="topic">
+        <h3>Технологии и гаджеты</h3>
+        <p>Смартфоны, связь, аудио, носимые устройства и игровые приставки.</p>
+      </li>
+      <li class="topic">
+        <h3>Автомобильная промышленность</h3>
+        <p>Автомобильные технологии, электромобили и автопром.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap section" aria-labelledby="archive-title">
+    <div class="section-head">
+      <h2 id="archive-title">Архив выпусков</h2>
+      <p class="section-note">Выпуски будут храниться с датой публикации.</p>
+    </div>
+
+    <div class="archive-empty">
+      <h3>Выпусков пока нет</h3>
+      <p>
+        Первый выпуск готовится. После публикации здесь появится список выпусков
+        по датам — по одному на каждый день.
+      </p>
+      <p class="archive-note">Раздел будет заполняться автоматически.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Проект находится в разработке.</p>
+  </div>
+</footer>
+
+</body>
+</html>
