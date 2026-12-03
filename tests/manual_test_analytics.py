@@ -1,0 +1,532 @@
+"""Автономный офлайн-тест аналитического модуля ``src/analytics.py``.
+
+Сеть не используется: HTTP-клиент подменяется заглушкой, поэтому тесты
+проверяют отбор, разбор ответа и сборку Markdown без обращения к DeepSeek.
+
+Запуск из корня проекта::
+
+    python tests/manual_test_analytics.py
+"""
+
+from __future__ import annotations
+
+import json
+import json as _json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+# При прямом запуске файла корень проекта не попадает в sys.path.
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.analytics import (  # noqa: E402
+    AnalyticsError,
+    DEFAULT_QUOTAS,
+    DigestResult,
+    build_prompt,
+    parse_response,
+    render_markdown,
+    run_analytics,
+    select_publications,
+)
+from src.publication import Publication, make_publication_id  # noqa: E402
+
+
+def make_publication(
+    title: str = "Заголовок",
+    summary: str | None = "Краткое описание",
+    source_id: str = "src_a",
+    topics: tuple[str, ...] = ("tech",),
+    tier: int = 3,
+    reliability: str = "medium",
+    published: str | None = "2026-12-03T10:00:00Z",
+    link: str | None = None,
+) -> Publication:
+    """Публикация с заданными параметрами отбора."""
+    resolved_link = link or f"https://example.org/{source_id}/{title}"
+    return Publication(
+        publication_id=make_publication_id(source_id, resolved_link),
+        source_id=source_id,
+        source_name=f"Источник {source_id}",
+        feed_url=f"https://example.org/{source_id}.xml",
+        independence_group=f"group_{source_id}",
+        dedupe_group=f"dedupe_{source_id}",
+        topics=list(topics),
+        tier=tier,
+        reliability=reliability,
+        title=title,
+        link=resolved_link,
+        normalized_link=resolved_link,
+        summary=summary,
+        published=published,
+        collected_at="2026-12-03T12:00:00Z",
+    )
+
+
+class FakeResponse:
+    """Минимальная замена httpx.Response."""
+
+    def __init__(self, text: str, status_code: int = 200) -> None:
+        self.text = text
+        self.status_code = status_code
+
+    def json(self):
+        return json.loads(self.text)
+
+
+class FakeClient:
+    """Возвращает заготовленный ответ и запоминает запрос."""
+
+    def __init__(self, content: str) -> None:
+        self.content = content
+        self.request: dict = {}
+
+    def post(self, url, *, headers=None, json=None, timeout=None):
+        self.request = {"url": url, "headers": headers, "json": json}
+        body = {
+            "model": "deepseek-flash",
+            "choices": [
+                {
+                    "message": {"role": "assistant", "content": self.content},
+                    "finish_reason": "stop",
+                }
+            ],
+            "usage": {
+                "prompt_tokens": 1000,
+                "completion_tokens": 200,
+                "total_tokens": 1200,
+            },
+        }
+        return FakeResponse(_json.dumps(body, ensure_ascii=False))
+
+
+def events_json(events: list[dict]) -> str:
+    """Сериализовать ответ модели."""
+    return json.dumps({"events": events}, ensure_ascii=False)
+
+
+def make_event(
+    publication_ids: list[str],
+    title: str = "Событие",
+    fact: str = "Факт.",
+    context: str = "Контекст.",
+    significance: str = "Значимость.",
+    topic: str = "other",
+    confidence: str = "medium",
+) -> dict:
+    """Одно событие в формате ответа модели."""
+    return {
+        "title": title,
+        "publication_ids": publication_ids,
+        "fact": fact,
+        "context": context,
+        "significance": significance,
+        "topic": topic,
+        "confidence": confidence,
+    }
+
+
+class SelectionTest(unittest.TestCase):
+    """Проверки отбора публикаций."""
+
+    def test_quotas_are_respected(self) -> None:
+        """Квота по теме не превышается."""
+        publications = [
+            make_publication(title=f"Новость {i}", topics=("tech",)) for i in range(30)
+        ]
+
+        selected = select_publications(
+            publications,
+            quotas={"tech": 6},
+            limit=18,
+            max_per_source=100,
+        )
+
+        self.assertEqual(len(selected), 6)
+        self.assertTrue(all("tech" in item.topics for item in selected))
+
+    def test_overlapping_topics_counted_once(self) -> None:
+        """Публикация с двумя темами занимает только одну квоту."""
+        publications = [
+            make_publication(
+                title="Нефть и газ",
+                summary="Обзор рынка",
+                topics=("oil_gas", "energy"),
+                source_id="src_a",
+            ),
+            make_publication(
+                title="Газ и энергетика",
+                summary="Обзор рынка",
+                topics=("oil_gas", "energy"),
+                source_id="src_b",
+            ),
+        ]
+
+        selected = select_publications(
+            publications,
+            quotas={"oil_gas": 1, "energy": 1},
+            limit=18,
+            max_per_source=10,
+        )
+
+        self.assertEqual(
+            len(selected),
+            2,
+            "Две публикации должны занять две разные квоты, а не одну дважды",
+        )
+        self.assertEqual(len({item.publication_id for item in selected}), 2)
+
+    def test_no_duplicate_publications(self) -> None:
+        """В отборе нет повторов."""
+        publications = [make_publication(title=f"Новость {i}") for i in range(10)]
+
+        selected = select_publications(publications, max_per_source=10)
+
+        ids = [item.publication_id for item in selected]
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_tier_one_has_priority(self) -> None:
+        """Первичный источник важнее свежести."""
+        primary = make_publication(
+            title="Официальные данные",
+            source_id="eia_today",
+            topics=("oil_gas",),
+            tier=1,
+            published="2026-12-01T10:00:00Z",
+        )
+        secondary = make_publication(
+            title="Свежая заметка",
+            source_id="ixbt_news",
+            topics=("oil_gas",),
+            tier=3,
+            published="2026-12-03T10:00:00Z",
+        )
+
+        selected = select_publications(
+            [secondary, primary], quotas={"oil_gas": 1}, max_per_source=10
+        )
+
+        self.assertEqual([item.publication_id for item in selected], [primary.publication_id])
+
+    def test_source_diversity_limit(self) -> None:
+        """Из одного источника берётся не больше заданного числа публикаций."""
+        publications = [
+            make_publication(title=f"Новость {i}", source_id="ixbt_news")
+            for i in range(10)
+        ]
+
+        selected = select_publications(
+            publications, quotas={"tech": 10}, max_per_source=2
+        )
+
+        self.assertEqual(len(selected), 2)
+
+    def test_empty_input(self) -> None:
+        """Пустой список даёт пустой отбор."""
+        self.assertEqual(select_publications([]), [])
+
+    def test_unknown_topic_skipped(self) -> None:
+        """Публикация с неизвестной темой не попадает в отбор."""
+        publication = make_publication(topics=("weather",))
+
+        self.assertEqual(select_publications([publication]), [])
+
+    def test_quotas_not_filled_by_weak_items(self) -> None:
+        """Если достойных публикаций меньше квоты, лишние места остаются пустыми."""
+        publications = [make_publication(topics=("oil_gas",)) for _ in range(2)]
+
+        selected = select_publications(
+            publications, quotas={"oil_gas": 6}, max_per_source=10
+        )
+
+        self.assertEqual(len(selected), 2)
+
+
+class ParseResponseTest(unittest.TestCase):
+    """Проверки разбора ответа модели."""
+
+    def setUp(self) -> None:
+        self.publications = [
+            make_publication(title="Первая", link="https://example.org/1"),
+            make_publication(title="Вторая", link="https://example.org/2"),
+        ]
+        self.ids = {item.publication_id for item in self.publications}
+
+    def test_valid_response(self) -> None:
+        """Корректный JSON разбирается."""
+        raw = events_json(
+            [
+                make_event([self.publications[0].publication_id]),
+                make_event([self.publications[1].publication_id]),
+            ]
+        )
+
+        events = parse_response(raw, self.ids)
+
+        self.assertEqual(len(events), 2)
+        self.assertEqual(events[0]["title"], "Событие")
+
+    def test_topic_is_normalized(self) -> None:
+        """Тема приводится к допустимой, неизвестная становится other."""
+        cases = (
+            ("TECH", "tech"),
+            (" energy ", "energy"),
+            ("weather", "other"),
+            (None, "other"),
+            (5, "other"),
+        )
+        for raw, expected in cases:
+            with self.subTest(topic=raw):
+                event = make_event(
+                    [self.publications[0].publication_id], topic=raw  # type: ignore[arg-type]
+                )
+                parsed = parse_response(events_json([event]), self.ids)
+                self.assertEqual(parsed[0]["topic"], expected)
+
+    def test_topic_missing_defaults_to_other(self) -> None:
+        """Без поля topic событие уходит в other, а не в тему источника."""
+        event = make_event([self.publications[0].publication_id])
+        del event["topic"]
+
+        parsed = parse_response(events_json([event]), self.ids)
+
+        self.assertEqual(parsed[0]["topic"], "other")
+
+    def test_code_fence_is_stripped(self) -> None:
+        """Markdown-обёртка вокруг JSON не мешает разбору."""
+        raw = "```json\n" + events_json([make_event([self.publications[0].publication_id])]) + "\n```"
+
+        events = parse_response(raw, self.ids)
+
+        self.assertEqual(len(events), 1)
+
+    def test_unknown_publication_id(self) -> None:
+        """Неизвестный ID — ошибка, а не тихое игнорирование."""
+        raw = events_json([make_event(["неизвестный-id"])])
+
+        with self.assertRaises(AnalyticsError) as ctx:
+            parse_response(raw, self.ids)
+
+        self.assertIn("неизвестные publication_id", str(ctx.exception))
+
+    def test_reused_publication(self) -> None:
+        """Повторное использование публикации в двух событиях запрещено."""
+        publication_id = self.publications[0].publication_id
+        raw = events_json([make_event([publication_id]), make_event([publication_id])])
+
+        with self.assertRaises(AnalyticsError) as ctx:
+            parse_response(raw, self.ids)
+
+        self.assertIn("уже использованы", str(ctx.exception))
+
+    def test_missing_field(self) -> None:
+        """Отсутствие обязательного поля — ошибка."""
+        event = make_event([self.publications[0].publication_id])
+        del event["context"]
+
+        with self.assertRaises(AnalyticsError) as ctx:
+            parse_response(events_json([event]), self.ids)
+
+        self.assertIn("context", str(ctx.exception))
+
+    def test_not_json(self) -> None:
+        """Не-JSON ответ — ошибка."""
+        with self.assertRaises(AnalyticsError) as ctx:
+            parse_response("это не json", self.ids)
+
+        self.assertIn("не JSON", str(ctx.exception))
+
+    def test_empty_events(self) -> None:
+        """Пустой список событий — ошибка."""
+        with self.assertRaises(AnalyticsError):
+            parse_response('{"events": []}', self.ids)
+
+
+class RenderTest(unittest.TestCase):
+    """Проверки сборки Markdown."""
+
+    def setUp(self) -> None:
+        self.tech = make_publication(
+            title="Новый смартфон",
+            source_id="ixbt_news",
+            topics=("tech",),
+            link="https://example.org/tech",
+            published="2026-12-03T10:00:00Z",
+        )
+        self.oil = make_publication(
+            title="Запуск месторождения",
+            source_id="energy_today",
+            topics=("oil_gas",),
+            link="https://example.org/oil",
+            published="2026-12-02T15:30:00Z",
+        )
+        self.publications = [self.tech, self.oil]
+        self.events = [
+            make_event([self.tech.publication_id], title="Смартфон представлен", topic="tech"),
+            make_event([self.oil.publication_id], title="Месторождение запущено", topic="oil_gas"),
+        ]
+
+    def test_markdown_structure(self) -> None:
+        """В выпуске есть заголовок, разделы и схема «факт/контекст/значимость»."""
+        markdown = render_markdown(self.events, self.publications, "2026-12-03")
+
+        self.assertTrue(markdown.startswith("# NewsDigest — 2026-12-03"))
+        self.assertIn("## Главное за сутки", markdown)
+        self.assertIn("## Hi-Tech", markdown)
+        self.assertIn("## Нефтегаз", markdown)
+        self.assertIn("**Факт.**", markdown)
+        self.assertIn("**Контекст.**", markdown)
+        self.assertIn("**Значимость.**", markdown)
+
+    def test_links_come_from_publications(self) -> None:
+        """Ссылки и даты берутся из публикаций, а не из ответа модели."""
+        markdown = render_markdown(self.events, self.publications, "2026-12-03")
+
+        self.assertIn("](https://example.org/tech)", markdown)
+        self.assertIn("](https://example.org/oil)", markdown)
+        self.assertIn("03.12.2026 10:00 UTC", markdown)
+        self.assertIn("02.12.2026 15:30 UTC", markdown)
+        self.assertIn("Источник ixbt_news", markdown)
+
+    def test_sections_follow_event_content_topic(self) -> None:
+        """Раздел определяется содержанием события, а не темами источника."""
+        cases = (
+            ("Китай ограничит экспорт роботов", "tech", "## Hi-Tech"),
+            ("Макрон анонсировал восемь реакторов EPR2", "energy", "## Энергетика"),
+            ("Греция выделит €55 млн на субсидии за газ", "energy", "## Энергетика"),
+            ("Добыча нефти выросла на 5%", "oil_gas", "## Нефтегаз"),
+            ("Событие вне рубрик", "weather", "## Прочее"),
+        )
+        for title, topic, section in cases:
+            with self.subTest(topic=topic, title=title):
+                publication = make_publication(
+                    title=title,
+                    source_id="energy_today",
+                    topics=("oil_gas", "energy"),
+                    link=f"https://example.org/{topic}",
+                )
+                event = make_event(
+                    [publication.publication_id], title=title, topic=topic
+                )
+
+                markdown = render_markdown([event], [publication], "2026-12-03")
+
+                self.assertIn(section, markdown, "событие должно попасть в свой раздел")
+                if section != "## Нефтегаз":
+                    self.assertNotIn(
+                        "## Нефтегаз",
+                        markdown,
+                        "тема источника не должна влиять на раздел",
+                    )
+
+    def test_empty_sections_are_skipped(self) -> None:
+        """Разделы без событий не выводятся."""
+        markdown = render_markdown(self.events, self.publications, "2026-12-03")
+
+        for absent in ("## Авто", "## Экономика", "## Прочее"):
+            self.assertNotIn(absent, markdown)
+
+
+class RunAnalyticsTest(unittest.TestCase):
+    """Сквозные проверки с заглушкой API."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.directory = Path(self._tmp.name)
+        self.publications = [
+            make_publication(
+                title="Первая новость",
+                source_id="ixbt_news",
+                link="https://example.org/1",
+            ),
+            make_publication(
+                title="Вторая новость",
+                source_id="energy_today",
+                topics=("oil_gas",),
+                link="https://example.org/2",
+            ),
+        ]
+
+    def test_writes_markdown(self) -> None:
+        """Успешный проход создаёт файл выпуска и возвращает статистику."""
+        events = [
+            make_event([self.publications[0].publication_id], title="Событие 1", topic="tech"),
+            make_event([self.publications[1].publication_id], title="Событие 2", topic="oil_gas"),
+        ]
+        client = FakeClient(events_json(events))
+
+        result = run_analytics(
+            self.publications,
+            "2026-12-03",
+            output_dir=self.directory,
+            api_key="test-key",
+            client=client,
+        )
+
+        self.assertIsInstance(result, DigestResult)
+        self.assertEqual(result.selected, 2)
+        self.assertEqual(result.events, 2)
+        self.assertEqual(result.total_tokens, 1200)
+
+        target = Path(result.path)
+        self.assertTrue(target.exists())
+        text = target.read_text(encoding="utf-8")
+        self.assertIn("Событие 1", text)
+        self.assertIn("](https://example.org/1)", text)
+
+        self.assertEqual(client.request["json"]["temperature"], 0.2)
+        self.assertEqual(
+            client.request["json"]["thinking"], {"type": "disabled"}
+        )
+
+    def test_invalid_response_creates_no_file(self) -> None:
+        """Некорректный ответ модели не создаёт файл."""
+        client = FakeClient("это не json")
+
+        with self.assertRaises(AnalyticsError):
+            run_analytics(
+                self.publications,
+                "2026-12-03",
+                output_dir=self.directory,
+                api_key="test-key",
+                client=client,
+            )
+
+        self.assertEqual(list(self.directory.iterdir()), [])
+
+    def test_empty_publications(self) -> None:
+        """Без публикаций запуск невозможен."""
+        with self.assertRaises(AnalyticsError):
+            run_analytics([], "2026-12-03", output_dir=self.directory)
+
+    def test_prompt_contains_candidates(self) -> None:
+        """В промпт попадают ID и заголовки кандидатов."""
+        system, user = build_prompt(self.publications, "2026-12-03")
+
+        self.assertIn("JSON", system)
+        self.assertIn(self.publications[0].publication_id, user)
+        self.assertIn("Первая новость", user)
+        self.assertIn("Выбери от 5 до 10", user)
+
+    def test_prompt_requires_content_based_topic(self) -> None:
+        """Промпт требует тему по содержанию и перечисляет допустимые значения."""
+        system, user = build_prompt(self.publications, "2026-12-03")
+
+        self.assertIn('"topic"', user)
+        self.assertIn("по содержанию события", user)
+        for topic in ("oil_gas", "energy", "economy", "auto", "tech", "other"):
+            self.assertIn(topic, system)
+
+    def test_default_quotas_cover_five_topics(self) -> None:
+        """Справочник квот содержит все темы выпуска."""
+        self.assertEqual(
+            set(DEFAULT_QUOTAS), {"oil_gas", "energy", "economy", "auto", "tech"}
+        )
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

@@ -1,0 +1,646 @@
+"""Первый аналитический модуль NewsDigest.
+
+Делает три вещи:
+
+1. отбирает из сохранённых публикаций ограниченный набор кандидатов
+   (квоты по темам, приоритет первичных источников, свежесть);
+2. отправляет их одним запросом в DeepSeek и просит JSON с событиями
+   в формате «факт → контекст → значимость»;
+3. проверяет ответ и собирает Markdown-выпуск со ссылками на первоисточники.
+
+Ссылки, даты и названия источников берутся только из публикаций —
+модель их не генерирует.
+
+Запуск из корня проекта::
+
+    python -m src.analytics
+    python -m src.analytics data/processed/publications_2026-12-03.json --date 2026-12-03
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from dataclasses import dataclass
+from datetime import date, datetime, timezone
+from pathlib import Path
+from typing import Any, Iterable
+
+from .deepseek_client import ChatResult, DeepSeekError, chat_completion, load_environment
+from .publication import Publication
+from .storage import StorageError, load_publications
+
+__all__ = [
+    "AnalyticsError",
+    "DEFAULT_QUOTAS",
+    "DigestResult",
+    "build_prompt",
+    "main",
+    "parse_response",
+    "render_markdown",
+    "run_analytics",
+    "select_publications",
+]
+
+#: Файл публикаций по умолчанию.
+DEFAULT_SOURCE = Path("data/processed/publications_2026-12-03.json")
+
+#: Каталог архива выпусков.
+DEFAULT_ARCHIVE_DIR = Path("archive")
+
+#: Сколько публикаций максимум отправлять модели.
+DEFAULT_LIMIT = 18
+
+#: Сколько публикаций максимум брать из одного источника.
+DEFAULT_MAX_PER_SOURCE = 4
+
+#: Сколько символов summary показывать модели (экономия токенов).
+SUMMARY_CHARS_IN_PROMPT = 300
+
+#: Порядок тем при распределении квот и в разделах выпуска.
+TOPIC_ORDER = ("oil_gas", "energy", "economy", "auto", "tech")
+
+#: Допустимые темы события из ответа модели.
+ALLOWED_TOPICS = frozenset(
+    {"oil_gas", "energy", "economy", "auto", "tech", "other"}
+)
+
+#: Квоты по темам на один выпуск.
+DEFAULT_QUOTAS: dict[str, int] = {
+    "oil_gas": 6,
+    "energy": 5,
+    "economy": 3,
+    "auto": 3,
+    "tech": 6,
+}
+
+#: Человеческие названия разделов.
+TOPIC_TITLES = {
+    "oil_gas": "Нефтегаз",
+    "energy": "Энергетика",
+    "economy": "Экономика",
+    "auto": "Авто",
+    "tech": "Hi-Tech",
+    "other": "Прочее",
+}
+
+_RELIABILITY_RANK = {"high": 0, "medium": 1, "limited": 2}
+
+
+def _normalize_topic(value: object) -> str:
+    """Привести тему события к допустимому значению.
+
+    Тема приходит от модели и относится к содержанию события, а не к
+    профилю источника. Неизвестное или некорректное значение становится
+    ``other``: угадывать тему по источнику запрещено.
+    """
+    if not isinstance(value, str):
+        return "other"
+    topic = value.strip().lower()
+    return topic if topic in ALLOWED_TOPICS else "other"
+
+
+class AnalyticsError(Exception):
+    """Ошибка отбора, ответа модели или сборки выпуска."""
+
+
+@dataclass(slots=True)
+class DigestResult:
+    """Итог одного запуска аналитики.
+
+    Атрибуты:
+        path: Путь к созданному Markdown-выпуску.
+        selected: Сколько публикаций отправлено модели.
+        events: Сколько событий в выпуске.
+        prompt_tokens: Токенов во входе (если сообщил API).
+        completion_tokens: Токенов в ответе (если сообщил API).
+        total_tokens: Всего токенов (если сообщил API).
+    """
+
+    path: str
+    selected: int
+    events: int
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+    total_tokens: int | None = None
+
+
+# ----------------------------------------------------------------------
+# Отбор публикаций
+# ----------------------------------------------------------------------
+
+
+def _timestamp(published: str | None) -> float:
+    """Время публикации в секундах; отсутствующая дата — в самый конец."""
+    if not published:
+        return 0.0
+    try:
+        return datetime.fromisoformat(published.replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return 0.0
+
+
+def _priority_key(publication: Publication) -> tuple:
+    """Ключ сортировки: первичность, надёжность, свежесть, id."""
+    tier = publication.tier if isinstance(publication.tier, int) else 9
+    reliability = _RELIABILITY_RANK.get(publication.reliability or "", 9)
+    return (
+        tier,
+        reliability,
+        -_timestamp(publication.published),
+        publication.publication_id,
+    )
+
+
+def _topic_of(publication: Publication, quotas: dict[str, int]) -> str | None:
+    """Тема, за которую «платит» публикация при отборе.
+
+    Учитываются только темы с ненулевой квотой. Порядок фиксирован, поэтому
+    публикация с двумя темами занимает ровно одну квоту и не увеличивает
+    число отобранных материалов.
+    """
+    for topic in TOPIC_ORDER:
+        if topic in publication.topics and quotas.get(topic, 0) > 0:
+            return topic
+    return None
+
+
+def select_publications(
+    publications: Iterable[Publication],
+    *,
+    quotas: dict[str, int] | None = None,
+    limit: int = DEFAULT_LIMIT,
+    max_per_source: int = DEFAULT_MAX_PER_SOURCE,
+) -> list[Publication]:
+    """Отобрать публикации для анализа с учётом квот и разнообразия.
+
+    Алгоритм: сортировка по приоритету (tier → reliability → свежесть),
+    затем жадный проход. Каждая публикация занимает ровно одну тему —
+    первую по порядку :data:`TOPIC_ORDER`, у которой осталась квота.
+    Если ни одна подходящая тема не имеет места, публикация пропускается:
+    квоты не заполняются второстепенными материалами.
+
+    Аргументы:
+        publications: Публикации за день.
+        quotas: Квоты по темам; ``None`` — :data:`DEFAULT_QUOTAS`.
+        limit: Общий предел отобранных публикаций.
+        max_per_source: Не больше этого числа публикаций из одного источника.
+
+    Возвращает:
+        Список публикаций в порядке приоритета.
+    """
+    effective_quotas = dict(DEFAULT_QUOTAS if quotas is None else quotas)
+    for topic, value in list(effective_quotas.items()):
+        effective_quotas[topic] = max(0, int(value))
+
+    remaining = dict(effective_quotas)
+    per_source: dict[str, int] = {}
+    selected: list[Publication] = []
+
+    for publication in sorted(publications, key=_priority_key):
+        if len(selected) >= limit:
+            break
+        if per_source.get(publication.source_id, 0) >= max_per_source:
+            continue
+
+        topic = _topic_of(publication, remaining)
+        if topic is None:
+            continue
+
+        selected.append(publication)
+        remaining[topic] -= 1
+        per_source[publication.source_id] = per_source.get(publication.source_id, 0) + 1
+
+    return selected
+
+
+# ----------------------------------------------------------------------
+# Промпт
+# ----------------------------------------------------------------------
+
+SYSTEM_PROMPT = """Ты — редактор ежедневной аналитической сводки NewsDigest.
+Твоя задача — из списка публикаций выделить действительно значимые события
+и описать каждое по схеме «факт → контекст → значимость».
+
+Жёсткие правила:
+1. Используй только сведения из переданных публикаций. Не придумывай факты,
+   цифры, даты, цитаты, названия компаний и обстоятельства.
+2. Если данных для контекста или значимости недостаточно, прямо напиши
+   «Контекст не установлен» или «Значимость не определена».
+3. Объединяй несколько публикаций в одно событие только тогда, когда они
+   явно описывают одно и то же событие. Совпадение темы или отдельных слов
+   основанием не является.
+4. Отделяй факты от оценок и прогнозов: оценки и прогнозы помечай словами
+   «по оценке», «прогнозируется», «ожидается».
+5. Не превращай каждую публикацию в отдельную новость: мелкие, рекламные и
+   дублирующие материалы пропускай.
+6. В каждом событии обязательно перечисли ID всех использованных публикаций.
+7. Для каждого события укажи поле topic — одну тему из списка:
+   oil_gas — нефть и газ; energy — электроэнергетика, атомная энергетика,
+   ВИЭ и энергетическая инфраструктура; economy — экономика, финансы,
+   денежно-кредитная политика; auto — автомобили и автомобильные технологии;
+   tech — IT, электроника, телекоммуникации, ИИ и прочие технологии;
+   other — остальное.
+   Классифицируй событие по его содержанию, а не по профилю или тематике
+   источника. Например, новость Energy Today о роботах — это tech,
+   о реакторах — energy, о газовых субсидиях — energy.
+8. Ответ — только JSON, без markdown-обёртки и без пояснений."""
+
+
+def build_prompt(
+    publications: list[Publication], issue_date: str
+) -> tuple[str, str]:
+    """Собрать системный и пользовательский промпты.
+
+    В промпт попадают только заголовок, источник, дата и первые
+    :data:`SUMMARY_CHARS_IN_PROMPT` символов описания — это экономит токены.
+
+    Возвращает:
+        Кортеж ``(system, user)``.
+    """
+    candidates = [
+        {
+            "id": publication.publication_id,
+            "source": publication.source_name,
+            "published": publication.published,
+            "title": publication.title,
+            "summary": (publication.summary or "")[:SUMMARY_CHARS_IN_PROMPT],
+        }
+        for publication in publications
+    ]
+
+    user = (
+        f"Дата выпуска: {issue_date}.\n"
+        f"Кандидатов: {len(candidates)}.\n\n"
+        "Кандидаты (JSON):\n"
+        f"{json.dumps(candidates, ensure_ascii=False)}\n\n"
+        "Выбери от 5 до 10 наиболее значимых событий.\n"
+        "Верни объект строго такого вида:\n"
+        '{"events": [{"title": "...", "publication_ids": ["..."], '
+        '"fact": "...", "context": "...", "significance": "...", '
+        '"topic": "oil_gas|energy|economy|auto|tech|other", '
+        '"confidence": "high|medium|low"}]}\n'
+        "Поля fact, context, significance — по 1–3 предложения на русском.\n"
+        "topic определяй по содержанию события, а не по профилю источника: "
+        "новость о роботах — tech, о реакторах или газовых субсидиях — energy, "
+        "о добыче нефти — oil_gas."
+    )
+    return SYSTEM_PROMPT, user
+
+
+# ----------------------------------------------------------------------
+# Разбор ответа
+# ----------------------------------------------------------------------
+
+_REQUIRED_EVENT_FIELDS = ("title", "publication_ids", "fact", "context", "significance")
+
+
+def _strip_code_fence(text: str) -> str:
+    """Убрать markdown-обёртку ```json … ```, если модель её добавила."""
+    stripped = text.strip()
+    if not stripped.startswith("```"):
+        return stripped
+    lines = stripped.splitlines()
+    if lines and lines[0].startswith("```"):
+        lines = lines[1:]
+    if lines and lines[-1].strip() == "```":
+        lines = lines[:-1]
+    return "\n".join(lines).strip()
+
+
+def parse_response(raw_text: str, known_ids: set[str]) -> list[dict[str, Any]]:
+    """Разобрать и проверить JSON-ответ модели.
+
+    Аргументы:
+        raw_text: Текст ответа.
+        known_ids: ID публикаций, которые были отправлены модели.
+
+    Возвращает:
+        Список событий с проверенными полями.
+
+    Исключения:
+        AnalyticsError: не JSON, нет событий, пропущены поля, неизвестный
+            publication_id или повторное использование публикации.
+    """
+    text = _strip_code_fence(raw_text)
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise AnalyticsError(
+            f"Модель вернула не JSON: {exc.msg} (строка {exc.lineno})"
+        ) from None
+
+    if not isinstance(data, dict):
+        raise AnalyticsError("Ответ модели должен быть объектом с полем 'events'")
+
+    events = data.get("events")
+    if not isinstance(events, list) or not events:
+        raise AnalyticsError("В ответе модели нет непустого списка 'events'")
+
+    used_ids: set[str] = set()
+    checked: list[dict[str, Any]] = []
+
+    for index, event in enumerate(events):
+        if not isinstance(event, dict):
+            raise AnalyticsError(f"events[{index}]: ожидался объект")
+        for field in _REQUIRED_EVENT_FIELDS:
+            if field not in event:
+                raise AnalyticsError(f"events[{index}]: отсутствует поле {field!r}")
+
+        for field in ("title", "fact", "context", "significance"):
+            if not isinstance(event[field], str) or not event[field].strip():
+                raise AnalyticsError(
+                    f"events[{index}], поле {field!r}: ожидалась непустая строка"
+                )
+
+        publication_ids = event["publication_ids"]
+        if (
+            not isinstance(publication_ids, list)
+            or not publication_ids
+            or any(not isinstance(item, str) for item in publication_ids)
+        ):
+            raise AnalyticsError(
+                f"events[{index}], поле 'publication_ids': ожидался непустой "
+                "список строк"
+            )
+
+        unknown = [item for item in publication_ids if item not in known_ids]
+        if unknown:
+            raise AnalyticsError(
+                f"events[{index}]: неизвестные publication_id {unknown}"
+            )
+
+        repeated = [item for item in publication_ids if item in used_ids]
+        if repeated:
+            raise AnalyticsError(
+                f"events[{index}]: публикации уже использованы в других событиях: "
+                f"{repeated}"
+            )
+        if len(set(publication_ids)) != len(publication_ids):
+            raise AnalyticsError(
+                f"events[{index}], поле 'publication_ids': повторяющиеся ID"
+            )
+
+        used_ids.update(publication_ids)
+        checked_event = dict(event)
+        checked_event["topic"] = _normalize_topic(event.get("topic"))
+        checked.append(checked_event)
+
+    return checked
+
+
+# ----------------------------------------------------------------------
+# Markdown
+# ----------------------------------------------------------------------
+
+
+def _format_datetime(value: str | None) -> str:
+    """Человеческая дата публикации или пометка об отсутствии."""
+    if not value:
+        return "дата не указана"
+    try:
+        moment = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return value
+    return moment.strftime("%d.%m.%Y %H:%M UTC")
+
+
+def _event_topic(event: dict[str, Any]) -> str:
+    """Тема события из ответа модели.
+
+    Тематика источника здесь намеренно не используется: она описывает
+    издание, а не конкретную новость. Неизвестное значение уже сведено
+    к ``other`` на этапе проверки ответа.
+    """
+    return _normalize_topic(event.get("topic"))
+
+
+def render_markdown(
+    events: list[dict[str, Any]],
+    publications: list[Publication],
+    issue_date: str,
+) -> str:
+    """Собрать Markdown-выпуск.
+
+    Ссылки, названия источников и даты берутся из исходных публикаций.
+    Пустые разделы не выводятся.
+
+    Аргументы:
+        events: Проверенные события из ответа модели.
+        publications: Публикации, отправленные модели.
+        issue_date: Дата выпуска ``YYYY-MM-DD``.
+
+    Возвращает:
+        Готовый текст выпуска.
+    """
+    by_id = {publication.publication_id: publication for publication in publications}
+
+    used_publications = [
+        by_id[publication_id]
+        for event in events
+        for publication_id in event["publication_ids"]
+    ]
+    dates = [item.published for item in used_publications if item.published]
+    sources = {
+        item.source_name or item.source_id for item in used_publications
+    }
+
+    lines: list[str] = [f"# NewsDigest — {issue_date}", ""]
+
+    if dates:
+        lines.append(
+            f"Окно публикаций: {_format_datetime(min(dates))} — "
+            f"{_format_datetime(max(dates))}"
+        )
+    lines.append(
+        f"Источников: {len(sources)} · Публикаций: {len(used_publications)} · "
+        f"Событий: {len(events)}"
+    )
+    lines.append("")
+
+    highlights = [event["title"].strip() for event in events[:5]]
+    if highlights:
+        lines.append("## Главное за сутки")
+        lines.extend(f"{index}. {title}" for index, title in enumerate(highlights, 1))
+        lines.append("")
+
+    by_topic: dict[str, list[dict[str, Any]]] = {}
+    for event in events:
+        by_topic.setdefault(_event_topic(event), []).append(event)
+
+    ordered_topics = [topic for topic in TOPIC_ORDER if topic in by_topic]
+    if "other" in by_topic:
+        ordered_topics.append("other")
+
+    for topic in ordered_topics:
+        lines.append(f"## {TOPIC_TITLES[topic]}")
+        lines.append("")
+        for event in by_topic[topic]:
+            lines.append(f"### {event['title'].strip()}")
+            lines.append("")
+            lines.append(f"**Факт.** {event['fact'].strip()}")
+            lines.append("")
+            lines.append(f"**Контекст.** {event['context'].strip()}")
+            lines.append("")
+            lines.append(f"**Значимость.** {event['significance'].strip()}")
+            lines.append("")
+
+            confidence = event.get("confidence")
+            if isinstance(confidence, str) and confidence.strip():
+                lines.append(f"_Уверенность: {confidence.strip()}_")
+                lines.append("")
+
+            lines.append("Источники:")
+            for publication_id in event["publication_ids"]:
+                publication = by_id[publication_id]
+                name = publication.source_name or publication.source_id
+                lines.append(
+                    f"- [{name}]({publication.link}) — "
+                    f"{_format_datetime(publication.published)}"
+                )
+            lines.append("")
+
+    return "\n".join(lines).rstrip() + "\n"
+
+
+# ----------------------------------------------------------------------
+# Сквозной запуск
+# ----------------------------------------------------------------------
+
+
+def run_analytics(
+    publications: list[Publication],
+    issue_date: str,
+    *,
+    output_dir: str | Path = DEFAULT_ARCHIVE_DIR,
+    quotas: dict[str, int] | None = None,
+    limit: int = DEFAULT_LIMIT,
+    model: str | None = None,
+    api_key: str | None = None,
+    client: Any = None,
+) -> DigestResult:
+    """Отобрать публикации, получить анализ и сохранить выпуск.
+
+    Аргументы:
+        publications: Публикации за день.
+        issue_date: Дата выпуска ``YYYY-MM-DD``.
+        output_dir: Каталог архива.
+        quotas: Квоты по темам.
+        limit: Предел отобранных публикаций.
+        model: Модель для запроса.
+        api_key: Ключ (по умолчанию из окружения).
+        client: Готовый HTTP-клиент (для тестов).
+
+    Возвращает:
+        :class:`DigestResult` с путём к файлу и статистикой.
+
+    Исключения:
+        AnalyticsError: нечего анализировать или ответ модели некорректен.
+        DeepSeekError: сетевая ошибка или ошибка API.
+    """
+    try:
+        date.fromisoformat(issue_date)
+    except ValueError as exc:
+        raise AnalyticsError(f"Некорректная дата выпуска {issue_date!r}: {exc}") from exc
+
+    selected = select_publications(publications, quotas=quotas, limit=limit)
+    if not selected:
+        raise AnalyticsError("Нет публикаций для анализа после отбора")
+
+    system, user = build_prompt(selected, issue_date)
+
+    result: ChatResult = chat_completion(
+        user,
+        system=system,
+        model=model,
+        api_key=api_key,
+        max_tokens=4000,
+        temperature=0.2,
+        thinking=False,
+        client=client,
+    )
+
+    known_ids = {publication.publication_id for publication in selected}
+    events = parse_response(result.text, known_ids)
+    markdown = render_markdown(events, selected, issue_date)
+
+    target = Path(output_dir) / issue_date / "digest.md"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(markdown, encoding="utf-8")
+
+    return DigestResult(
+        path=str(target),
+        selected=len(selected),
+        events=len(events),
+        prompt_tokens=result.prompt_tokens,
+        completion_tokens=result.completion_tokens,
+        total_tokens=result.total_tokens,
+    )
+
+
+def _default_issue_date(publications: list[Publication]) -> str:
+    """Дата выпуска по самой свежей публикации (или сегодняшняя)."""
+    dated = [item.published for item in publications if item.published]
+    if dated:
+        try:
+            return max(dated)[:10]
+        except (TypeError, ValueError):
+            pass
+    return datetime.now(timezone.utc).date().isoformat()
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Точка входа: сформировать выпуск из файла публикаций."""
+    parser = argparse.ArgumentParser(
+        description="Сформировать аналитический выпуск NewsDigest"
+    )
+    parser.add_argument(
+        "source",
+        nargs="?",
+        default=str(DEFAULT_SOURCE),
+        help="Файл публикаций (по умолчанию %(default)s)",
+    )
+    parser.add_argument(
+        "--date", dest="issue_date", default=None, help="Дата выпуска YYYY-MM-DD"
+    )
+    parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT)
+    args = parser.parse_args(argv)
+
+    load_environment()
+
+    try:
+        publications = load_publications(args.source)
+    except StorageError as exc:
+        print(f"Ошибка чтения публикаций: {exc}", file=sys.stderr)
+        return 1
+
+    issue_date = args.issue_date or _default_issue_date(publications)
+
+    try:
+        result = run_analytics(
+            publications, issue_date, limit=args.limit
+        )
+    except (AnalyticsError, DeepSeekError) as exc:
+        print(f"Не удалось сформировать выпуск: {exc}", file=sys.stderr)
+        return 1
+
+    print(f"Выпуск сохранён: {result.path}")
+    print(f"Отобрано публикаций: {result.selected}")
+    print(f"Событий: {result.events}")
+    print(
+        "Токены: "
+        f"prompt={result.prompt_tokens} "
+        f"completion={result.completion_tokens} "
+        f"total={result.total_tokens}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[attr-defined]
+    except (AttributeError, ValueError):
+        pass
+
+    raise SystemExit(main())
