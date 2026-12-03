@@ -406,6 +406,85 @@ def _format_datetime(value: str | None) -> str:
     return moment.strftime("%d.%m.%Y %H:%M UTC")
 
 
+#: Символы, которые нельзя пропускать из текста модели в разметку.
+_ESCAPE_TABLE = str.maketrans(
+    {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        # Скобки ломают синтаксис Markdown-ссылок: без этого модель могла бы
+        # вставить [текст](javascript:...), и он стал бы ссылкой.
+        "[": "&#91;",
+        "]": "&#93;",
+        # Jekyll прогоняет содержимое страницы через Liquid до Markdown,
+        # поэтому {{ ... }} и {% ... %} из ответа модели исполнять нельзя.
+        "{": "&#123;",
+        "}": "&#125;",
+    }
+)
+
+#: Символы, недопустимые в ссылке на источник.
+_FORBIDDEN_URL_CHARS = frozenset('<>"\'{}')
+
+
+def _escape_html(text: str) -> str:
+    """Экранировать разметку в тексте, пришедшем от модели.
+
+    Выпуск публикуется через Jekyll как HTML, а Markdown пропускает «сырые»
+    теги, ссылки и Liquid-вставки без изменений. Поэтому текст модели не
+    должен попадать в разметку как есть.
+    """
+    return text.strip().translate(_ESCAPE_TABLE)
+
+
+def _safe_link(url: str) -> str | None:
+    """Вернуть ссылку только с разрешённой схемой и допустимыми символами.
+
+    Разрешены только ``http`` и ``https`` (регистр схемы не важен).
+    Отклоняются пробелы, управляющие символы, ``<>``, кавычки, фигурные
+    скобки и несбалансированные круглые скобки: такая ссылка сломает
+    Markdown-разметку или Liquid-шаблон. URL не кодируется — если адрес
+    выглядит подозрительно, ссылка не создаётся вовсе.
+    """
+    candidate = url.strip()
+    if not candidate.lower().startswith(("http://", "https://")):
+        return None
+    for char in candidate:
+        if char.isspace() or ord(char) < 32 or ord(char) == 127:
+            return None
+    if _FORBIDDEN_URL_CHARS.intersection(candidate):
+        return None
+    if candidate.count("(") != candidate.count(")"):
+        return None
+    return candidate
+
+
+#: Имя Jekyll-шаблона для страниц выпусков.
+DIGEST_LAYOUT = "digest"
+
+
+def build_front_matter(issue_date: str) -> str:
+    """Собрать YAML front matter для Jekyll.
+
+    Без front matter Jekyll не обрабатывает Markdown и отдаёт его как
+    обычный текстовый файл. Блок добавляет шаблон, заголовок и дату.
+
+    Аргументы:
+        issue_date: Дата выпуска ``YYYY-MM-DD``.
+
+    Возвращает:
+        Блок front matter, завершённый пустой строкой перед текстом выпуска.
+    """
+    title = f"NewsDigest — {issue_date}"
+    return (
+        "---\n"
+        f"layout: {DIGEST_LAYOUT}\n"
+        f'title: "{title}"\n'
+        f'date: "{issue_date}"\n'
+        "---\n\n"
+    )
+
+
 def _event_topic(event: dict[str, Any]) -> str:
     """Тема события из ответа модели.
 
@@ -459,7 +538,7 @@ def render_markdown(
     )
     lines.append("")
 
-    highlights = [event["title"].strip() for event in events[:5]]
+    highlights = [_escape_html(event["title"]) for event in events[:5]]
     if highlights:
         lines.append("## Главное за сутки")
         lines.extend(f"{index}. {title}" for index, title in enumerate(highlights, 1))
@@ -477,28 +556,31 @@ def render_markdown(
         lines.append(f"## {TOPIC_TITLES[topic]}")
         lines.append("")
         for event in by_topic[topic]:
-            lines.append(f"### {event['title'].strip()}")
+            lines.append(f"### {_escape_html(event['title'])}")
             lines.append("")
-            lines.append(f"**Факт.** {event['fact'].strip()}")
+            lines.append(f"**Факт.** {_escape_html(event['fact'])}")
             lines.append("")
-            lines.append(f"**Контекст.** {event['context'].strip()}")
+            lines.append(f"**Контекст.** {_escape_html(event['context'])}")
             lines.append("")
-            lines.append(f"**Значимость.** {event['significance'].strip()}")
+            lines.append(f"**Значимость.** {_escape_html(event['significance'])}")
             lines.append("")
 
             confidence = event.get("confidence")
             if isinstance(confidence, str) and confidence.strip():
-                lines.append(f"_Уверенность: {confidence.strip()}_")
+                lines.append(f"_Уверенность: {_escape_html(confidence)}_")
                 lines.append("")
 
             lines.append("Источники:")
             for publication_id in event["publication_ids"]:
                 publication = by_id[publication_id]
-                name = publication.source_name or publication.source_id
-                lines.append(
-                    f"- [{name}]({publication.link}) — "
-                    f"{_format_datetime(publication.published)}"
-                )
+                name = _escape_html(publication.source_name or publication.source_id)
+                link = _safe_link(publication.link)
+                published = _format_datetime(publication.published)
+                if link:
+                    lines.append(f"- [{name}]({link}) — {published}")
+                else:
+                    # Ссылка с недопустимой схемой остаётся обычным текстом.
+                    lines.append(f"- {name} — {published}")
             lines.append("")
 
     return "\n".join(lines).rstrip() + "\n"
@@ -564,10 +646,12 @@ def run_analytics(
     known_ids = {publication.publication_id for publication in selected}
     events = parse_response(result.text, known_ids)
     markdown = render_markdown(events, selected, issue_date)
+    # Front matter нужен Jekyll: без него Markdown не станет страницей сайта.
+    document = build_front_matter(issue_date) + markdown
 
     target = Path(output_dir) / issue_date / "digest.md"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(markdown, encoding="utf-8")
+    target.write_text(document, encoding="utf-8")
 
     return DigestResult(
         path=str(target),

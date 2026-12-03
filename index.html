@@ -1,3 +1,6 @@
+---
+# Пустой front matter нужен, чтобы GitHub Pages обрабатывал Liquid в этой странице.
+---
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -225,6 +228,69 @@
     font-size: 0.85rem;
   }
 
+  /* ---------- Последний выпуск и список архива ---------- */
+
+  .archive-latest {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(1.25rem, 4vw, 2rem);
+    box-shadow: var(--shadow);
+  }
+
+  .archive-latest-label {
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .archive-latest-link {
+    display: inline-block;
+    color: var(--accent);
+    font-size: clamp(1.15rem, 3vw, 1.45rem);
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .archive-latest-link:hover { text-decoration: underline; }
+
+  .archive-latest-date {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .archive-list-title {
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .archive-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .archive-list li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .archive-list a {
+    display: block;
+    padding: 0.85rem 0.25rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .archive-list a:hover { color: var(--accent); }
+
   /* ---------- Подвал ---------- */
 
   .site-footer {
@@ -306,17 +372,51 @@
   <section class="wrap section" aria-labelledby="archive-title">
     <div class="section-head">
       <h2 id="archive-title">Архив выпусков</h2>
-      <p class="section-note">Выпуски будут храниться с датой публикации.</p>
+      <p class="section-note">Выпуски хранятся с датой публикации.</p>
     </div>
 
-    <div class="archive-empty">
-      <h3>Выпусков пока нет</h3>
-      <p>
-        Первый выпуск готовится. После публикации здесь появится список выпусков
-        по датам — по одному на каждый день.
-      </p>
-      <p class="archive-note">Раздел будет заполняться автоматически.</p>
-    </div>
+    {%- comment -%}
+      Только страницы выпусков: путь содержит archive/ и имя файла digest.md.
+      Сортировка по пути в обратном порядке = новые выпуски первыми.
+    {%- endcomment -%}
+    {%- assign digests = site.pages
+          | where_exp: "item", "item.path contains 'archive/'"
+          | where_exp: "item", "item.name == 'digest.md'"
+          | sort: "path"
+          | reverse -%}
+
+    {%- if digests.size > 0 -%}
+      {%- assign latest = digests.first -%}
+      <div class="archive-latest">
+        <p class="archive-latest-label">Последний выпуск</p>
+        <a class="archive-latest-link" href="{{ latest.url | remove_first: '/' }}">
+          {{- latest.title | default: latest.name -}}
+        </a>
+        <p class="archive-latest-date">{{ latest.date | date: "%d.%m.%Y" }}</p>
+      </div>
+
+      {%- if digests.size > 1 -%}
+        <h3 class="archive-list-title">Предыдущие выпуски</h3>
+        <ul class="archive-list">
+          {%- for digest in digests offset: 1 -%}
+            <li>
+              <a href="{{ digest.url | remove_first: '/' }}">
+                {{- digest.title | default: digest.name -}}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    {%- else -%}
+      <div class="archive-empty">
+        <h3>Выпусков пока нет</h3>
+        <p>
+          Первый выпуск готовится. После публикации здесь появится список выпусков
+          по датам — по одному на каждый день.
+        </p>
+        <p class="archive-note">Раздел будет заполняться автоматически.</p>
+      </div>
+    {%- endif -%}
   </section>
 
 </main>

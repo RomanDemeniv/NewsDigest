@@ -17,6 +17,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import yaml
+
 # При прямом запуске файла корень проекта не попадает в sys.path.
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
@@ -27,11 +29,14 @@ from src.analytics import (  # noqa: E402
     DEFAULT_MAX_PER_SOURCE,
     DEFAULT_QUOTAS,
     DigestResult,
+    build_front_matter,
     build_prompt,
     parse_response,
     render_markdown,
     run_analytics,
     select_publications,
+    _escape_html,
+    _safe_link,
 )
 from src.publication import Publication, make_publication_id  # noqa: E402
 
@@ -557,6 +562,204 @@ class RunAnalyticsTest(unittest.TestCase):
         self.assertEqual(
             set(DEFAULT_QUOTAS), {"oil_gas", "energy", "economy", "auto", "tech"}
         )
+
+
+class ArchiveIntegrationTest(unittest.TestCase):
+    """Проверки связки выпусков с сайтом GitHub Pages."""
+
+    def test_front_matter_is_valid_yaml(self) -> None:
+        """Front matter — корректный YAML с layout, датой и заголовком."""
+        block = build_front_matter("2026-12-03")
+        self.assertTrue(block.startswith("---\n"))
+        self.assertTrue(block.endswith("---\n\n"))
+
+        _, body, _ = block.split("---\n", 2)
+        meta = yaml.safe_load(body)
+
+        self.assertIsInstance(meta, dict)
+        self.assertEqual(meta["layout"], "digest")
+        self.assertEqual(meta["date"], "2026-12-03")
+        self.assertIn("2026-12-03", meta["title"])
+
+    def test_layout_template_exists(self) -> None:
+        """Шаблон выпуска существует и выводит содержимое страницы."""
+        layout = PROJECT_ROOT / "_layouts" / "digest.html"
+        self.assertTrue(layout.is_file(), "Нет шаблона _layouts/digest.html")
+
+        text = layout.read_text(encoding="utf-8")
+        self.assertIn("{{ content }}", text)
+        self.assertIn("digest-back", text)
+
+    def test_index_uses_liquid_rules(self) -> None:
+        """Главная страница отбирает только digest.md и сортирует по пути."""
+        text = (PROJECT_ROOT / "index.html").read_text(encoding="utf-8")
+
+        self.assertTrue(text.startswith("---\n"), "Нет front matter в index.html")
+        self.assertIn("where_exp", text)
+        self.assertIn("item.name == 'digest.md'", text)
+        self.assertIn("item.path contains 'archive/'", text)
+        self.assertIn('sort: "path"', text)
+        self.assertIn("reverse", text)
+
+    def test_archive_filter_and_order(self) -> None:
+        """Правило Liquid выбирает только digest.md и ставит новые первыми."""
+        paths = [
+            "archive/2026-12-03/digest.md",
+            "archive/2026-12-02/digest.md",
+            "archive/2026-12-02/notes.md",
+            "README.md",
+        ]
+
+        selected = [
+            item
+            for item in paths
+            if "archive/" in item and item.rsplit("/", 1)[-1] == "digest.md"
+        ]
+        ordered = sorted(selected, reverse=True)
+
+        self.assertEqual(
+            ordered,
+            ["archive/2026-12-03/digest.md", "archive/2026-12-02/digest.md"],
+        )
+
+    def test_existing_digest_has_front_matter(self) -> None:
+        """У существующего выпуска есть front matter и прежний текст."""
+        digest = PROJECT_ROOT / "archive" / "2026-12-03" / "digest.md"
+        text = digest.read_text(encoding="utf-8")
+
+        self.assertTrue(text.startswith("---\nlayout: digest\n"))
+        self.assertIn("# NewsDigest — 2026-12-03", text)
+        self.assertIn("## Главное за сутки", text)
+
+    def test_written_digest_gets_front_matter(self) -> None:
+        """Новый выпуск записывается вместе с front matter."""
+        publications = [
+            make_publication(
+                title="Новость",
+                source_id="ixbt_news",
+                link="https://example.org/1",
+            )
+        ]
+        events = [make_event([publications[0].publication_id], title="Событие")]
+        client = FakeClient(events_json(events))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            result = run_analytics(
+                publications,
+                "2026-12-03",
+                output_dir=tmp,
+                api_key="test-key",
+                client=client,
+            )
+            text = Path(result.path).read_text(encoding="utf-8")
+
+        self.assertTrue(text.startswith("---\nlayout: digest\n"))
+        self.assertIn('date: "2026-12-03"', text)
+        self.assertIn("# NewsDigest — 2026-12-03", text)
+
+    def test_model_text_is_escaped(self) -> None:
+        """HTML и Markdown-ссылки из ответа модели не попадают в разметку."""
+        publication = make_publication(title="Новость", link="https://example.org/1")
+        event = make_event(
+            [publication.publication_id],
+            fact="<script>alert(1)</script> [x](javascript:alert(1))",
+        )
+
+        markdown = render_markdown([event], [publication], "2026-12-03")
+
+        self.assertIn("&lt;script&gt;", markdown)
+        self.assertNotIn("<script>", markdown)
+        self.assertNotIn("](javascript:", markdown)
+
+    def test_unsafe_link_is_not_a_link(self) -> None:
+        """Ссылка с недопустимой схемой остаётся обычным текстом."""
+        publication = make_publication(
+            title="Новость",
+            link="javascript:alert(1)",
+        )
+        event = make_event([publication.publication_id])
+
+        markdown = render_markdown([event], [publication], "2026-12-03")
+
+        self.assertNotIn("](javascript:", markdown)
+
+
+class SecurityTest(unittest.TestCase):
+    """Проверки защиты от Liquid-вставок и небезопасных ссылок."""
+
+    def test_liquid_constructs_are_escaped(self) -> None:
+        """Конструкции Liquid из ответа модели не исполняются Jekyll."""
+        publication = make_publication(title="Новость", link="https://example.org/1")
+        event = make_event(
+            [publication.publication_id],
+            fact="{{ site.pages }} {% include something %}",
+        )
+
+        markdown = render_markdown([event], [publication], "2026-12-03")
+
+        self.assertNotIn("{{", markdown)
+        self.assertNotIn("{%", markdown)
+        self.assertIn("&#123;&#123; site.pages &#125;&#125;", markdown)
+        self.assertIn("&#123;% include something %&#125;", markdown)
+
+    def test_plain_braces_become_entities(self) -> None:
+        """Обычные фигурные скобки остаются скобками при отображении."""
+        self.assertEqual(_escape_html("Функция {x}"), "Функция &#123;x&#125;")
+        self.assertEqual(_escape_html("{ }"), "&#123; &#125;")
+
+        publication = make_publication(title="Новость", link="https://example.org/1")
+        event = make_event([publication.publication_id], fact="Множество {a, b}")
+        markdown = render_markdown([event], [publication], "2026-12-03")
+        self.assertIn("Множество &#123;a, b&#125;", markdown)
+
+    def test_url_with_spaces_or_controls_rejected(self) -> None:
+        """Пробелы и управляющие символы недопустимы в ссылке."""
+        for url in (
+            "https://example.org/a b",
+            "https://example.org/a\tb",
+            "https://example.org/a\nb",
+            "https://example.org/a\x00b",
+            "https://example.org/a\x7fb",
+        ):
+            with self.subTest(url=url):
+                self.assertIsNone(_safe_link(url))
+
+    def test_url_with_dangerous_chars_rejected(self) -> None:
+        """Кавычки, угловые скобки и непарные скобки отклоняются."""
+        for url in (
+            "https://example.org/<script>",
+            "https://example.org/a>b",
+            'https://example.org/a"b',
+            "https://example.org/a'b",
+            "https://example.org/a{b}c",
+            "https://example.org/a)b",
+            "https://example.org/a(b",
+        ):
+            with self.subTest(url=url):
+                self.assertIsNone(_safe_link(url))
+
+    def test_valid_https_with_params_allowed(self) -> None:
+        """Параметры, амперсанды и кириллица не мешают ссылке."""
+        url = "https://example.org/news?id=1&lang=ru&q=тест"
+        self.assertEqual(_safe_link(url), url)
+
+        wiki = "https://ru.wikipedia.org/wiki/Пример_(значения)"
+        self.assertEqual(_safe_link(wiki), wiki)
+
+    def test_scheme_check_ignores_case_and_blocks_others(self) -> None:
+        """Схема проверяется без учёта регистра, опасные схемы запрещены."""
+        self.assertEqual(_safe_link("HTTPS://EXAMPLE.ORG/x"), "HTTPS://EXAMPLE.ORG/x")
+
+        for url in (
+            "javascript:alert(1)",
+            "JavaScript:alert(1)",
+            "data:text/html,<b>x</b>",
+            "//example.org/x",
+            "ftp://example.org/x",
+            "mailto:a@example.org",
+        ):
+            with self.subTest(url=url):
+                self.assertIsNone(_safe_link(url))
 
 
 if __name__ == "__main__":
