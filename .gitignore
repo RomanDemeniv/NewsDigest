@@ -25,3 +25,12 @@ Thumbs.db
 # Локальные настройки IDE
 .vscode/
 .idea/
+
+# Собранные и обработанные данные
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+# Публикации хранятся между запусками GitHub Actions — их коммитим.
+# В файлах только поля Publication, без полных текстов и секретов.
+!data/processed/publications_*.json

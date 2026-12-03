@@ -1,0 +1,209 @@
+# ============================================================================
+# NewsDigest — каталог RSS-источников (MVP)
+# ============================================================================
+# Только ленты, проверенные прямыми HTTP-запросами 2 декабря 2026 года.
+# Все шесть источников подтверждены: HTTP 200, корректный RSS 2.0,
+# записи содержат заголовок, ссылку и дату публикации.
+#
+# Справочник значений
+# -------------------
+# access:
+#   rss — лента RSS/Atom. На этом этапе других способов сбора нет.
+#
+# type:
+#   official_agency — государственное ведомство или агентство (статистика,
+#                     прогнозы, официальные решения);
+#   regulator       — регулятор финансового рынка;
+#   industry_media  — отраслевое издание;
+#   tech_media      — технологическое издание.
+#
+# topics (фиксированный справочник, тема выпуска):
+#   oil_gas  — нефтегазовая отрасль;
+#   economy  — экономика России и мира;
+#   energy   — газ и энергетика Европы / мировая энергетика;
+#   tech     — Hi-Tech и гаджеты;
+#   auto     — автомобильная промышленность и электромобили.
+#   В MVP темы auto нет: ни один проверенный источник её не покрывает.
+#
+# tier (приоритет источника, а не «точность»):
+#   1 — первичный источник: официальные документы, решения, статистика;
+#   2 — качественное деловое или международное СМИ;
+#   3 — отраслевое или технологическое издание;
+#   4 — агрегатор, перепечатка (в MVP не используются).
+#
+# reliability (качественная оценка, без выдуманных числовых рейтингов):
+#   high    — официальный первоисточник, публикует собственные данные;
+#   medium  — издание с собственной редакцией, но с пересказами, слухами
+#             или аналитикой, требующей перепроверки;
+#   limited — преимущественно перепечатки (в MVP не используются).
+#
+# independence_group:
+#   Кто «голосует». Две публикации из одной группы НЕ считаются независимыми
+#   подтверждениями одного события, даже если это разные ленты.
+#   Пример: eia — обе ленты EIA; cbr — обе ленты Банка России.
+#
+# dedupe_group:
+#   Что склеивать при поиске повторов между источниками — более широкий
+#   уровень, чем independence_group.
+#
+# verify:
+#   status     — confirmed (проверено HTTP-запросом) | unverified | failed;
+#   checked_at — дата проверки в формате ISO 8601;
+#   http_status — код ответа на момент проверки;
+#   format     — определены по содержимому ответа;
+#   notes      — что важно знать при подключении.
+# ============================================================================
+
+schema_version: 1
+updated_at: "2026-12-02"
+
+sources:
+  # --------------------------------------------------------------------------
+  # Нефтегазовая отрасль и энергетика
+  # --------------------------------------------------------------------------
+  - id: energy_today
+    name: "Energy Today"
+    homepage: "https://energytoday.pro/"
+    feed_url: "https://energytoday.pro/feed/"
+    access: rss
+    country: "RU"
+    language: "ru"
+    type: industry_media
+    topics: ["oil_gas", "energy"]
+    tier: 3
+    independence_group: energy_today
+    dedupe_group: ru_oil_gas
+    reliability: medium
+    enabled: true
+    verify:
+      status: confirmed
+      checked_at: "2026-12-02"
+      http_status: 200
+      format: rss2
+      notes: >-
+        RSS 2.0, около 1000 записей с датами в GMT. Лента очень длинная:
+        без window_hours в выпуск попадёт архив за месяцы, поэтому окно 48 часов
+        и лимит max_entries обязательны.
+
+  - id: eia_today
+    name: "EIA — Today in Energy"
+    homepage: "https://www.eia.gov/todayinenergy/"
+    feed_url: "https://www.eia.gov/rss/todayinenergy.xml"
+    access: rss
+    country: "US"
+    language: "en"
+    type: official_agency
+    topics: ["oil_gas", "energy"]
+    tier: 1
+    independence_group: eia
+    dedupe_group: eia_us_energy
+    reliability: high
+    enabled: true
+    verify:
+      status: confirmed
+      checked_at: "2026-12-02"
+      http_status: 200
+      format: rss2
+      notes: >-
+        RSS 2.0 в кодировке ISO-8859-1, 14 записей, даты в EST, ссылки
+        абсолютные. Первичные цифры и объяснения по энергетике США.
+
+  - id: eia_press
+    name: "EIA — Press Releases"
+    homepage: "https://www.eia.gov/pressroom/"
+    feed_url: "https://www.eia.gov/rss/press_rss.xml"
+    access: rss
+    country: "US"
+    language: "en"
+    type: official_agency
+    topics: ["oil_gas", "energy"]
+    tier: 1
+    independence_group: eia
+    dedupe_group: eia_us_energy
+    reliability: high
+    enabled: true
+    verify:
+      status: confirmed
+      checked_at: "2026-12-02"
+      http_status: 200
+      format: rss2
+      notes: >-
+        RSS 2.0, 13 записей. Ссылки относительные (/pressroom/releases/pressNNN.php),
+        поэтому без склейки с адресом ленты они нерабочие. Официальные прогнозы STEO.
+
+  # --------------------------------------------------------------------------
+  # Экономика России
+  # --------------------------------------------------------------------------
+  - id: cbr_press
+    name: "Банк России — пресс-релизы"
+    homepage: "https://www.cbr.ru/press/"
+    feed_url: "https://www.cbr.ru/rss/RssPress"
+    access: rss
+    country: "RU"
+    language: "ru"
+    type: regulator
+    topics: ["economy"]
+    tier: 1
+    independence_group: cbr
+    dedupe_group: ru_macro
+    reliability: high
+    enabled: true
+    verify:
+      status: confirmed
+      checked_at: "2026-12-02"
+      http_status: 200
+      format: rss2
+      notes: >-
+        RSS 2.0 с датами +0300, 9 записей. Часть пресс-релизов посвящена выпуску
+        памятных монет — для экономического блока нужен фильтр по категории.
+
+  # --------------------------------------------------------------------------
+  # Hi-Tech и гаджеты
+  # --------------------------------------------------------------------------
+  - id: ixbt_news
+    name: "iXBT — новости"
+    homepage: "https://www.ixbt.com/news/"
+    feed_url: "https://www.ixbt.com/export/news.rss"
+    access: rss
+    country: "RU"
+    language: "ru"
+    type: tech_media
+    topics: ["tech"]
+    tier: 3
+    independence_group: ixbt
+    dedupe_group: ru_tech
+    reliability: medium
+    enabled: true
+    verify:
+      status: confirmed
+      checked_at: "2026-12-02"
+      http_status: 200
+      format: rss2
+      notes: >-
+        Официальная лента из раздела «Экспорт обновлений» (ixbt.com/doc/export.html).
+        Адрес /export/news.rss отвечает редиректом на /export/news/rss.xml,
+        поэтому клиент должен следовать редиректам. Даты +0300, есть content:encoded.
+
+  - id: gsmarena_news
+    name: "GSMArena — новости и обзоры"
+    homepage: "https://www.gsmarena.com/"
+    feed_url: "https://www.gsmarena.com/rss-news-reviews.php3"
+    access: rss
+    country: "BG"
+    language: "en"
+    type: tech_media
+    topics: ["tech"]
+    tier: 3
+    independence_group: gsmarena
+    dedupe_group: global_gadgets
+    reliability: medium
+    enabled: true
+    verify:
+      status: confirmed
+      checked_at: "2026-12-02"
+      http_status: 200
+      format: rss2
+      notes: >-
+        RSS 2.0, около 20 записей, даты +0100. Значительная часть материалов —
+        утечки, сертификации и слухи, а не подтверждённые анонсы. Требует
+        проверки при подготовке сводки.

@@ -1,0 +1,6 @@
+# Зависимости первого этапа
+feedparser
+httpx
+python-dotenv
+pydantic
+PyYAML
