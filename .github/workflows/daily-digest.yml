@@ -1,0 +1,117 @@
+name: Daily digest
+
+# Ежедневный сбор и формирование выпуска.
+# 03:50 UTC = 06:50 МСК. GitHub Actions всегда использует UTC.
+on:
+  schedule:
+    - cron: "50 3 * * *"
+  workflow_dispatch:
+
+# Нужно для push созданного выпуска обратно в main.
+permissions:
+  contents: write
+
+# Параллельные запуски одного workflow запрещены: второй встаёт в очередь.
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    name: Collect and build digest
+    # Только основная ветка: ни PR, ни запуски из других ветвей.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+      # Совпадает со значением по умолчанию в src/deepseek_client.py.
+      DEEPSEEK_MODEL: deepseek-flash
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check API key
+        run: |
+          if [ -z "${DEEPSEEK_API_KEY}" ]; then
+            echo "::error::Секрет DEEPSEEK_API_KEY не задан в настройках репозитория"
+            exit 1
+          fi
+          # Значение ключа намеренно не выводится.
+          echo "DEEPSEEK_API_KEY задан (значение не выводится)"
+
+      - name: Collect publications
+        run: python -m src.main
+
+      - name: Build digest
+        id: digest
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          DATE=$(date -u +%F)
+          FILE="data/processed/publications_${DATE}.json"
+          echo "Дата (UTC): ${DATE}"
+          echo "date=${DATE}" >> "${GITHUB_OUTPUT}"
+
+          # Пустой день — не ошибка: выпуск не формируется, DeepSeek не вызывается.
+          if [ ! -f "${FILE}" ]; then
+            echo "Файл ${FILE} не найден — выпуск не формируется."
+            echo "created=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          COUNT=$(python - "${FILE}" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as handle:
+              data = json.load(handle)
+          print(len(data.get("publications", [])))
+          PY
+          )
+          echo "Публикаций за ${DATE}: ${COUNT}"
+
+          if [ "${COUNT}" -eq 0 ]; then
+            echo "Публикаций нет — DeepSeek не вызывается, выпуск не формируется."
+            echo "created=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          # Явно передаём файл текущего дня и дату выпуска: без --date
+          # аналитика взяла бы дату самой свежей публикации.
+          python -m src.analytics "${FILE}" --date "${DATE}"
+          echo "created=true" >> "${GITHUB_OUTPUT}"
+
+      - name: Commit and push digest
+        if: steps.digest.outputs.created == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          DATE="${{ steps.digest.outputs.date }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add "data/processed/publications_${DATE}.json" "archive/${DATE}/digest.md"
+
+          if git diff --cached --quiet; then
+            echo "Изменений нет — пустой коммит не создаётся."
+            exit 0
+          fi
+
+          git commit -m "Add digest ${DATE}"
+          git push
