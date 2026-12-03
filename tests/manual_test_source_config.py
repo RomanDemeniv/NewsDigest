@@ -33,7 +33,7 @@ from src.source_config import (  # noqa: E402  (импорт после прав
 #: Настоящий файл конфигурации проекта.
 CONFIG_PATH = PROJECT_ROOT / "config" / "sources.yaml"
 
-#: Ожидаемый набор идентификаторов после проверки шести источников.
+#: Ожидаемый набор идентификаторов после проверки семи источников.
 EXPECTED_IDS = {
     "energy_today",
     "eia_today",
@@ -41,6 +41,7 @@ EXPECTED_IDS = {
     "cbr_press",
     "ixbt_news",
     "gsmarena_news",
+    "scmp_news",
 }
 
 
@@ -77,11 +78,11 @@ class SourceConfigTest(unittest.TestCase):
         self.assertIn("sources", self.config, "В конфигурации нет поля 'sources'")
         self.assertIsInstance(self.config["sources"], list)
 
-    def test_finds_six_sources(self) -> None:
-        """В конфигурации ровно шесть источников с ожидаемыми id."""
+    def test_finds_all_configured_sources(self) -> None:
+        """В конфигурации ровно семь источников с ожидаемыми id."""
         sources = self.config["sources"]
         self.assertEqual(
-            len(sources), 6, f"Ожидалось 6 источников, найдено {len(sources)}"
+            len(sources), 7, f"Ожидалось 7 источников, найдено {len(sources)}"
         )
         actual_ids = {source["id"] for source in sources}
         self.assertEqual(
@@ -96,7 +97,7 @@ class SourceConfigTest(unittest.TestCase):
         """Возвращаются только источники с enabled: true."""
         enabled_all = get_enabled_sources(self.config)
         self.assertEqual(
-            len(enabled_all), 6, "Все шесть источников в текущем файле включены"
+            len(enabled_all), 7, "Все семь источников в текущем файле включены"
         )
 
         config = self._copy()
@@ -104,7 +105,7 @@ class SourceConfigTest(unittest.TestCase):
         enabled = get_enabled_sources(config)
 
         self.assertEqual(
-            len(enabled), 5, f"Ожидалось 5 включённых источников, получено {len(enabled)}"
+            len(enabled), 6, f"Ожидалось 6 включённых источников, получено {len(enabled)}"
         )
         self.assertNotIn(
             "eia_today",

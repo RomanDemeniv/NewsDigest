@@ -55,7 +55,7 @@
 # ============================================================================
 
 schema_version: 1
-updated_at: "2026-12-02"
+updated_at: "2026-12-03"
 
 sources:
   # --------------------------------------------------------------------------
@@ -207,3 +207,30 @@ sources:
         RSS 2.0, около 20 записей, даты +0100. Значительная часть материалов —
         утечки, сертификации и слухи, а не подтверждённые анонсы. Требует
         проверки при подготовке сводки.
+
+  # --------------------------------------------------------------------------
+  # Китай и Азия
+  # --------------------------------------------------------------------------
+  - id: scmp_news
+    name: "South China Morning Post (SCMP)"
+    homepage: "https://www.scmp.com/"
+    feed_url: "https://www.scmp.com/rss/3/feed"
+    access: rss
+    country: "HK"
+    language: "en"
+    type: tech_media
+    topics: ["economy", "tech"]
+    tier: 3
+    independence_group: scmp
+    dedupe_group: asia_news
+    reliability: medium
+    enabled: true
+    verify:
+      status: confirmed
+      checked_at: "2026-12-03"
+      http_status: 200
+      format: rss2
+      notes: >-
+        RSS 2.0, лента Asia: около 50 записей, из них 36 за последние 48 часов.
+        Издатель сам ограничивает summary примерно 500 символами; даты в UTC,
+        язык английский, HTML-мусора в описаниях нет.
