@@ -24,6 +24,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.analytics import (  # noqa: E402
     AnalyticsError,
+    DEFAULT_MAX_PER_SOURCE,
     DEFAULT_QUOTAS,
     DigestResult,
     build_prompt,
@@ -223,6 +224,36 @@ class SelectionTest(unittest.TestCase):
         )
 
         self.assertEqual(len(selected), 2)
+
+    def test_default_max_per_source_is_six(self) -> None:
+        """По умолчанию с одного источника берётся не больше шести публикаций."""
+        self.assertEqual(DEFAULT_MAX_PER_SOURCE, 6)
+
+        publications = [
+            make_publication(title=f"Новость {i}", source_id="ixbt_news")
+            for i in range(10)
+        ]
+
+        selected = select_publications(publications, quotas={"tech": 10})
+
+        self.assertEqual(
+            len(selected),
+            6,
+            f"Ожидалось 6 публикаций с одного источника, получено {len(selected)}",
+        )
+
+    def test_explicit_max_per_source_overrides_default(self) -> None:
+        """Явно переданный лимит по-прежнему важнее значения по умолчанию."""
+        publications = [
+            make_publication(title=f"Новость {i}", source_id="ixbt_news")
+            for i in range(10)
+        ]
+
+        selected = select_publications(
+            publications, quotas={"tech": 10}, max_per_source=3
+        )
+
+        self.assertEqual(len(selected), 3)
 
     def test_empty_input(self) -> None:
         """Пустой список даёт пустой отбор."""

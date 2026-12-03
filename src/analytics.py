@@ -53,7 +53,7 @@ DEFAULT_ARCHIVE_DIR = Path("archive")
 DEFAULT_LIMIT = 18
 
 #: Сколько публикаций максимум брать из одного источника.
-DEFAULT_MAX_PER_SOURCE = 4
+DEFAULT_MAX_PER_SOURCE = 6
 
 #: Сколько символов summary показывать модели (экономия токенов).
 SUMMARY_CHARS_IN_PROMPT = 300
