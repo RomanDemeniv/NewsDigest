@@ -29,6 +29,7 @@ from src.analytics import (  # noqa: E402
     DEFAULT_MAX_PER_SOURCE,
     DEFAULT_QUOTAS,
     DigestResult,
+    TOPIC_TITLES,
     build_front_matter,
     build_prompt,
     parse_response,
@@ -423,8 +424,8 @@ class RenderTest(unittest.TestCase):
 
         self.assertTrue(markdown.startswith("# NewsDigest — 2026-12-03"))
         self.assertIn("## Главное за сутки", markdown)
-        self.assertIn("## Hi-Tech", markdown)
-        self.assertIn("## Нефтегаз", markdown)
+        self.assertIn("## Технологии", markdown)
+        self.assertIn("## Нефть и газ", markdown)
         self.assertIn("**Факт.**", markdown)
         self.assertIn("**Контекст.**", markdown)
         self.assertIn("**Значимость.**", markdown)
@@ -442,10 +443,10 @@ class RenderTest(unittest.TestCase):
     def test_sections_follow_event_content_topic(self) -> None:
         """Раздел определяется содержанием события, а не темами источника."""
         cases = (
-            ("Китай ограничит экспорт роботов", "tech", "## Hi-Tech"),
+            ("Китай ограничит экспорт роботов", "tech", "## Технологии"),
             ("Макрон анонсировал восемь реакторов EPR2", "energy", "## Энергетика"),
             ("Греция выделит €55 млн на субсидии за газ", "energy", "## Энергетика"),
-            ("Добыча нефти выросла на 5%", "oil_gas", "## Нефтегаз"),
+            ("Добыча нефти выросла на 5%", "oil_gas", "## Нефть и газ"),
             ("Событие вне рубрик", "weather", "## Прочее"),
         )
         for title, topic, section in cases:
@@ -463,9 +464,9 @@ class RenderTest(unittest.TestCase):
                 markdown = render_markdown([event], [publication], "2026-12-03")
 
                 self.assertIn(section, markdown, "событие должно попасть в свой раздел")
-                if section != "## Нефтегаз":
+                if section != "## Нефть и газ":
                     self.assertNotIn(
-                        "## Нефтегаз",
+                        "## Нефть и газ",
                         markdown,
                         "тема источника не должна влиять на раздел",
                     )
@@ -474,7 +475,7 @@ class RenderTest(unittest.TestCase):
         """Разделы без событий не выводятся."""
         markdown = render_markdown(self.events, self.publications, "2026-12-03")
 
-        for absent in ("## Авто", "## Экономика", "## Прочее"):
+        for absent in ("## Автомобили", "## Экономика", "## Прочее"):
             self.assertNotIn(absent, markdown)
 
 
@@ -784,7 +785,9 @@ class ArchiveIntegrationTest(unittest.TestCase):
             text = Path(result.path).read_text(encoding="utf-8")
 
         self.assertTrue(text.startswith("---\nlayout: digest\n"))
-        self.assertIn('date: "2026-12-03"', text)
+        meta = yaml.safe_load(text.split("---\n", 2)[1])
+        self.assertEqual(meta["date"], "2026-12-03")
+        self.assertEqual(meta["layout"], "digest")
         self.assertIn("# NewsDigest — 2026-12-03", text)
 
     def test_model_text_is_escaped(self) -> None:
@@ -1017,6 +1020,221 @@ class SelectionWithHintsTest(unittest.TestCase):
             {item.publication_id for item in selected},
             {electric.publication_id, nuclear.publication_id},
         )
+
+
+class FrontMatterStructureTest(unittest.TestCase):
+    """Проверки структурированного front matter выпуска."""
+
+    @staticmethod
+    def _events() -> list[dict]:
+        return [
+            make_event(["p1"], title="Первое событие", fact="Факт первого события.", topic="energy"),
+            make_event(["p2"], title="Второе событие", fact="Факт второго события.", topic="tech"),
+            make_event(["p3"], title="Третье событие", fact="Факт третьего события.", topic="energy"),
+            make_event(["p4"], title="Четвёртое событие", fact="Факт четвёртого события.", topic="economy"),
+        ]
+
+    def _meta(self, events, date="2026-12-03") -> tuple[dict, str]:
+        text = build_front_matter(date, events)
+        return yaml.safe_load(text.split("---\n", 2)[1]), text
+
+    def test_front_matter_contains_new_sections(self) -> None:
+        """Front matter содержит lead, highlights и topics."""
+        meta, _ = self._meta(self._events())
+
+        self.assertIn("lead", meta)
+        self.assertIn("highlights", meta)
+        self.assertIn("topics", meta)
+        self.assertEqual(meta["layout"], "digest")
+        self.assertEqual(meta["date"], "2026-12-03")
+
+    def test_lead_matches_first_event(self) -> None:
+        """Lead — первое событие с фактом, контекстом и значимостью."""
+        events = self._events()
+        meta, _ = self._meta(events)
+
+        self.assertEqual(meta["lead"]["title"], events[0]["title"])
+        self.assertEqual(meta["lead"]["topic"], "energy")
+        self.assertEqual(meta["lead"]["context"], events[0]["context"])
+        self.assertEqual(meta["lead"]["significance"], events[0]["significance"])
+        self.assertTrue(meta["lead"]["summary"].startswith("Факт первого"))
+
+    def test_highlights_follow_lead_without_duplicate(self) -> None:
+        """Highlights — события 2–4, lead в них не повторяется."""
+        events = self._events()
+        meta, _ = self._meta(events)
+
+        titles = [item["title"] for item in meta["highlights"]]
+        self.assertEqual(titles, [events[1]["title"], events[2]["title"], events[3]["title"]])
+        self.assertNotIn(meta["lead"]["title"], titles)
+
+    def test_single_event_has_empty_highlights(self) -> None:
+        """Одно событие: lead есть, highlights пуст."""
+        events = [make_event(["p1"], title="Единственное", topic="tech")]
+        meta, _ = self._meta(events)
+
+        self.assertEqual(meta["lead"]["title"], "Единственное")
+        self.assertEqual(meta["highlights"], [])
+
+    def test_two_events_have_one_highlight(self) -> None:
+        """Два события: в highlights попадает только второе."""
+        events = [
+            make_event(["p1"], title="Первое", topic="tech"),
+            make_event(["p2"], title="Второе", topic="tech"),
+        ]
+        meta, _ = self._meta(events)
+
+        self.assertEqual(len(meta["highlights"]), 1)
+        self.assertEqual(meta["highlights"][0]["title"], "Второе")
+
+    def test_topics_only_present_themes(self) -> None:
+        """В topics только реально присутствующие темы."""
+        meta, _ = self._meta(self._events())
+        ids = [item["id"] for item in meta["topics"]]
+
+        self.assertEqual(ids, ["energy", "economy", "tech"])
+
+    def test_other_topic_excluded(self) -> None:
+        """Тема other не попадает в topics."""
+        events = self._events() + [
+            make_event(["p5"], title="Прочее событие", topic="other")
+        ]
+        meta, _ = self._meta(events)
+
+        ids = [item["id"] for item in meta["topics"]]
+        self.assertNotIn("other", ids)
+
+    def test_topic_counts_match_events(self) -> None:
+        """Счётчики тем совпадают с числом событий."""
+        meta, _ = self._meta(self._events())
+        counts = {item["id"]: item["count"] for item in meta["topics"]}
+
+        self.assertEqual(counts["energy"], 2)
+        self.assertEqual(counts["tech"], 1)
+        self.assertEqual(counts["economy"], 1)
+
+    def test_topic_order_matches_topic_order(self) -> None:
+        """Порядок topics соответствует TOPIC_ORDER."""
+        events = [
+            make_event(["p1"], title="Авто", topic="auto"),
+            make_event(["p2"], title="Нефть", topic="oil_gas"),
+            make_event(["p3"], title="Экономика", topic="economy"),
+            make_event(["p4"], title="Энергетика", topic="energy"),
+            make_event(["p5"], title="Тех", topic="tech"),
+        ]
+        meta, _ = self._meta(events)
+
+        self.assertEqual(
+            [item["id"] for item in meta["topics"]],
+            ["oil_gas", "energy", "economy", "auto", "tech"],
+        )
+
+    def test_special_characters_do_not_break_yaml(self) -> None:
+        """Кавычки, двоеточия, решётки, переносы и script не ломают YAML."""
+        title = 'Заголовок: "кавычки", # решётка, ---, <script>alert(1)</script>, {{ liquid }}'
+        fact = "Первая строка\nВторая строка: с двоеточием & амперсандом"
+
+        meta, _ = self._meta(
+            [make_event(["p1"], title=title, fact=fact, topic="tech")]
+        )
+
+        self.assertEqual(meta["lead"]["title"], title)
+        self.assertTrue(meta["lead"]["summary"].startswith("Первая строка"))
+        self.assertIn("<script>", meta["lead"]["title"])
+        self.assertIn("{{ liquid }}", meta["lead"]["title"])
+
+    def test_yaml_keeps_raw_text_not_html_escaped(self) -> None:
+        """В YAML хранится исходный текст, без HTML-экранирования."""
+        title = "AT&T <b>тест</b> [ссылка] {liquid}"
+        meta, _ = self._meta(
+            [make_event(["p1"], title=title, fact=title, topic="tech")]
+        )
+
+        self.assertEqual(meta["lead"]["title"], title)
+        self.assertNotIn("&lt;", meta["lead"]["title"])
+        self.assertNotIn("&amp;", meta["lead"]["title"])
+
+    def test_front_matter_is_deterministic(self) -> None:
+        """Одинаковые события дают одинаковый front matter."""
+        events = self._events()
+        first = build_front_matter("2026-12-03", events)
+        second = build_front_matter("2026-12-03", events)
+
+        self.assertEqual(first, second)
+
+    def test_summary_limit_and_word_boundary(self) -> None:
+        """Summary не длиннее лимита и не обрывает слово."""
+        fact = "слово " * 60
+        meta, _ = self._meta([make_event(["p1"], title="Тест", fact=fact, topic="tech")])
+        summary = meta["lead"]["summary"]
+
+        self.assertLessEqual(len(summary), 180)
+        self.assertFalse(summary.endswith("слов"))
+        self.assertTrue(fact.startswith(summary))
+        self.assertEqual(fact[len(summary)], " ")
+        self.assertNotIn("…", summary)
+
+    def test_summary_does_not_break_html_entity(self) -> None:
+        """Обрезка не оставляет оборванную HTML-сущность."""
+        fact = "а" * 178 + "&#91;"
+        meta, _ = self._meta([make_event(["p1"], title="Тест", fact=fact, topic="tech")])
+        summary = meta["lead"]["summary"]
+
+        self.assertNotIn("&", summary)
+        self.assertFalse(summary.endswith("#"))
+
+    def test_missing_fields_do_not_raise(self) -> None:
+        """Отсутствующие поля события не роняют front matter."""
+        base = {"publication_ids": ["p1"], "topic": "tech"}
+        fields = ("title", "fact", "context", "significance")
+
+        for missing in fields:
+            event = dict(base)
+            for field in fields:
+                if field != missing:
+                    event[field] = f"значение {field}"
+            with self.subTest(missing=missing):
+                meta, _ = self._meta([event])
+                key = "summary" if missing == "fact" else missing
+                self.assertEqual(meta["lead"][key], "")
+                self.assertEqual(meta["lead"]["topic"], "tech")
+
+    def test_unknown_topic_goes_to_other(self) -> None:
+        """Неизвестная тема — other, в topics не попадает."""
+        meta, _ = self._meta([make_event(["p1"], title="X", topic="weather")])
+
+        self.assertEqual(meta["lead"]["topic"], "other")
+        self.assertEqual(meta["topics"], [])
+
+    def test_topic_names_are_unified(self) -> None:
+        """Названия тем одинаковы в TOPIC_TITLES, include и topics."""
+        expected = {
+            "oil_gas": "Нефть и газ",
+            "energy": "Энергетика",
+            "economy": "Экономика",
+            "auto": "Автомобили",
+            "tech": "Технологии",
+        }
+        for topic, name in expected.items():
+            self.assertEqual(TOPIC_TITLES[topic], name)
+
+        include = (PROJECT_ROOT / "_includes" / "topic-name.html").read_text(
+            encoding="utf-8"
+        )
+        for name in expected.values():
+            self.assertIn(name, include)
+
+        meta, _ = self._meta(self._events())
+        for topic in meta["topics"]:
+            self.assertEqual(topic["name"], TOPIC_TITLES[topic["id"]])
+
+    def test_empty_events(self) -> None:
+        """Пустой список: lead null, highlights и topics пустые."""
+        meta, _ = self._meta([])
+
+        self.assertIsNone(meta["lead"])
+        self.assertEqual(meta["highlights"], [])
+        self.assertEqual(meta["topics"], [])
 
 
 if __name__ == "__main__":

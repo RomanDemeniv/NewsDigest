@@ -1,0 +1,8 @@
+{%- case include.id -%}
+  {%- when "oil_gas" -%}Нефть и газ
+  {%- when "energy" -%}Энергетика
+  {%- when "economy" -%}Экономика
+  {%- when "auto" -%}Автомобили
+  {%- when "tech" -%}Технологии
+  {%- else -%}Прочее
+{%- endcase -%}

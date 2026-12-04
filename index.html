@@ -7,11 +7,58 @@ layout: default
       | where_exp: "item", "item.name == 'digest.md'"
       | sort: "path"
       | reverse -%}
+{%- assign latest = digests.first -%}
 
+{%- if latest %}
+<div class="wrap page-bar">
+  <p class="page-date">Выпуск от {{ latest.date | date: "%d.%m.%Y" }}</p>
+  <nav class="page-nav" aria-label="Навигация">
+    <a href="{{ '/' | relative_url }}">Главная</a>
+    <a href="#archive">Архив</a>
+  </nav>
+</div>
+{%- endif %}
+
+{%- if latest and latest.lead %}
+<section class="wrap lead" aria-labelledby="lead-title">
+  <p class="eyebrow">
+    {%- include topic-name.html id=latest.lead.topic -%}
+  </p>
+  <h1 id="lead-title">{{ latest.lead.title | escape }}</h1>
+  <p class="lead-summary">{{ latest.lead.summary | escape }}</p>
+
+  <div class="lead-notes">
+    <div class="lead-note">
+      <p class="note-label">Контекст</p>
+      <p>{{ latest.lead.context | escape }}</p>
+    </div>
+    <div class="lead-note">
+      <p class="note-label">Почему это важно</p>
+      <p>{{ latest.lead.significance | escape }}</p>
+    </div>
+  </div>
+
+  <a class="lead-link" href="{{ latest.url | relative_url }}">
+    Читать полный разбор <span aria-hidden="true">→</span>
+  </a>
+</section>
+{%- elsif latest %}
+<section class="wrap section" aria-labelledby="no-lead-title">
+  <div class="notice">
+    <h1 id="no-lead-title">Главное событие появится в ближайшем выпуске</h1>
+    <p>
+      В выпуске от {{ latest.date | date: "%d.%m.%Y" }} ещё нет
+      структурированного главного события. Полный текст выпуска доступен
+      в архиве ниже.
+    </p>
+    <a class="lead-link" href="{{ latest.url | relative_url }}">
+      Открыть выпуск <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+{%- else %}
 <section class="wrap hero">
-  {%- if digests.size == 0 %}
   <p class="status">Первый выпуск готовится</p>
-  {%- endif %}
   <h1>Добро пожаловать в NewsDigest</h1>
   <p>
     NewsDigest собирает важные события из международных и российских источников,
@@ -19,51 +66,67 @@ layout: default
     почему это важно и что меняется.
   </p>
 </section>
+{%- endif %}
 
-<section class="wrap section" aria-labelledby="topics-title">
+{%- if latest and latest.highlights and latest.highlights.size > 0 %}
+<section class="wrap section" aria-labelledby="highlights-title">
   <div class="section-head">
-    <h2 id="topics-title">Тематика проекта</h2>
-    <p class="section-note">Пять направлений, по которым готовятся сводки.</p>
+    <h2 id="highlights-title">Коротко о главном</h2>
+    <p class="section-note">Ещё несколько событий этого выпуска.</p>
   </div>
 
-  <ul class="topics">
-    <li class="topic">
-      <h3>Нефтегазовая отрасль</h3>
-      <p>Добыча, технологии и экономика проектов.</p>
+  <ul class="highlights">
+    {%- for item in latest.highlights limit: 3 %}
+    <li class="highlight">
+      <p class="eyebrow">
+        {%- include topic-name.html id=item.topic -%}
+      </p>
+      <h3>
+        <a href="{{ latest.url | relative_url }}">{{ item.title | escape }}</a>
+      </h3>
+      <p>{{ item.summary | escape }}</p>
     </li>
-    <li class="topic">
-      <h3>Мировая экономика</h3>
-      <p>Ключевые процессы в экономике России и мира.</p>
-    </li>
-    <li class="topic">
-      <h3>Энергетика</h3>
-      <p>Газ, электроэнергия и энергетическая политика Европы.</p>
-    </li>
-    <li class="topic">
-      <h3>Технологии и гаджеты</h3>
-      <p>Смартфоны, связь, аудио, носимые устройства и игровые приставки.</p>
-    </li>
-    <li class="topic">
-      <h3>Автомобильная промышленность</h3>
-      <p>Автомобильные технологии, электромобили и автопром.</p>
-    </li>
+    {%- endfor %}
   </ul>
 </section>
+{%- endif %}
 
-<section class="wrap section" aria-labelledby="archive-title">
+{%- if latest and latest.topics and latest.topics.size > 0 %}
+<section class="wrap section" id="topics" aria-labelledby="topics-title">
+  <div class="section-head">
+    <h2 id="topics-title">Темы выпуска</h2>
+    <p class="section-note">Направления, которые были в этом выпуске.</p>
+  </div>
+
+  <ul class="topic-cards">
+    {%- for topic in latest.topics %}
+    <li class="topic-card">
+      <p class="eyebrow">{{ topic.name | escape }}</p>
+      <h3>
+        <a href="{{ latest.url | relative_url }}">{{ topic.title | escape }}</a>
+      </h3>
+      <p>{{ topic.summary | escape }}</p>
+      <p class="topic-count">Событий: {{ topic.count }}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+<section class="wrap section" id="archive" aria-labelledby="archive-title">
   <div class="section-head">
     <h2 id="archive-title">Архив выпусков</h2>
     <p class="section-note">Выпуски хранятся с датой публикации.</p>
   </div>
 
   {%- if digests.size > 0 -%}
-    {%- assign latest = digests.first -%}
+    {%- assign latest_issue = digests.first -%}
     <div class="archive-latest">
       <p class="archive-latest-label">Последний выпуск</p>
-      <a class="archive-latest-link" href="{{ latest.url | relative_url }}">
-        {{- latest.title | default: latest.name | escape -}}
+      <a class="archive-latest-link" href="{{ latest_issue.url | relative_url }}">
+        {{- latest_issue.title | default: latest_issue.name | escape -}}
       </a>
-      <p class="archive-latest-date">{{ latest.date | date: "%d.%m.%Y" }}</p>
+      <p class="archive-latest-date">{{ latest_issue.date | date: "%d.%m.%Y" }}</p>
     </div>
 
     {%- if digests.size > 1 -%}

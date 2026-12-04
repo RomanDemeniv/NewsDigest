@@ -27,6 +27,8 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
+import yaml
+
 from .deepseek_client import ChatResult, DeepSeekError, chat_completion, load_environment
 from .publication import Publication
 from .storage import StorageError, load_publications
@@ -78,11 +80,11 @@ DEFAULT_QUOTAS: dict[str, int] = {
 
 #: Человеческие названия разделов.
 TOPIC_TITLES = {
-    "oil_gas": "Нефтегаз",
+    "oil_gas": "Нефть и газ",
     "energy": "Энергетика",
     "economy": "Экономика",
-    "auto": "Авто",
-    "tech": "Hi-Tech",
+    "auto": "Автомобили",
+    "tech": "Технологии",
     "other": "Прочее",
 }
 
@@ -525,27 +527,116 @@ def _safe_link(url: str) -> str | None:
 #: Имя Jekyll-шаблона для страниц выпусков.
 DIGEST_LAYOUT = "digest"
 
+#: Максимальная длина анонса во front matter (в символах).
+FRONT_MATTER_SUMMARY_LIMIT = 180
 
-def build_front_matter(issue_date: str) -> str:
+
+def _truncate_summary(
+    text: str | None, limit: int = FRONT_MATTER_SUMMARY_LIMIT
+) -> str:
+    """Сократить текст до ``limit`` символов без обрыва слова и сущности.
+
+    Используется только для анонсов во front matter; исходные поля события
+    и Markdown не меняются. Многоточие не добавляется.
+    """
+    cleaned = (text or "").strip()
+    if len(cleaned) <= limit:
+        return cleaned
+
+    cut = cleaned[:limit]
+
+    # Не оставлять оборванную HTML-сущность вида «&#91;».
+    amp = cut.rfind("&")
+    if amp != -1 and ";" not in cut[amp:]:
+        cut = cut[:amp]
+
+    # Не оставлять оборванное слово.
+    if cut and cleaned[len(cut)] not in " \t\n":
+        space = cut.rfind(" ")
+        if space > 0:
+            cut = cut[:space]
+
+    return cut.rstrip(" \t\n,;:.—-")
+
+
+def _event_to_lead(event: dict[str, Any]) -> dict[str, str]:
+    """Главное событие для front matter.
+
+    Неполные события не должны ронять сборку: отсутствующие поля
+    превращаются в пустые строки. Обязательная валидация остаётся
+    в :func:`parse_response`.
+    """
+    return {
+        "title": event.get("title", "") or "",
+        "topic": _event_topic(event),
+        "summary": _truncate_summary(event.get("fact")),
+        "context": event.get("context", "") or "",
+        "significance": event.get("significance", "") or "",
+    }
+
+
+def _event_to_highlight(event: dict[str, Any]) -> dict[str, str]:
+    """Короткое событие для блока highlights."""
+    return {
+        "title": event.get("title", "") or "",
+        "topic": _event_topic(event),
+        "summary": _truncate_summary(event.get("fact")),
+    }
+
+
+def build_front_matter(
+    issue_date: str, events: list[dict[str, Any]] | None = None
+) -> str:
     """Собрать YAML front matter для Jekyll.
 
     Без front matter Jekyll не обрабатывает Markdown и отдаёт его как
-    обычный текстовый файл. Блок добавляет шаблон, заголовок и дату.
+    обычный текстовый файл. Блок добавляет шаблон, дату, главное событие,
+    короткие события и тематические группы.
 
     Аргументы:
         issue_date: Дата выпуска ``YYYY-MM-DD``.
+        events: Проверенные события из ответа модели. ``None`` и пустой
+            список дают ``lead: null``, пустые ``highlights`` и ``topics``.
 
     Возвращает:
         Блок front matter, завершённый пустой строкой перед текстом выпуска.
     """
-    title = f"NewsDigest — {issue_date}"
-    return (
-        "---\n"
-        f"layout: {DIGEST_LAYOUT}\n"
-        f'title: "{title}"\n'
-        f'date: "{issue_date}"\n'
-        "---\n\n"
+    events = list(events or [])
+
+    lead = _event_to_lead(events[0]) if events else None
+    highlights = [_event_to_highlight(event) for event in events[1:4]]
+
+    topics: list[dict[str, Any]] = []
+    for topic in TOPIC_ORDER:
+        group = [event for event in events if _event_topic(event) == topic]
+        if not group:
+            continue
+        topics.append(
+            {
+                "id": topic,
+                "name": TOPIC_TITLES[topic],
+                "count": len(group),
+                "title": group[0].get("title", "") or "",
+                "summary": _truncate_summary(group[0].get("fact")),
+            }
+        )
+
+    data = {
+        "layout": DIGEST_LAYOUT,
+        "title": f"NewsDigest — {issue_date}",
+        "date": issue_date,
+        "lead": lead,
+        "highlights": highlights,
+        "topics": topics,
+    }
+    body = yaml.safe_dump(
+        data,
+        allow_unicode=True,
+        sort_keys=False,
+        default_flow_style=False,
+        width=1000,
     )
+    return f"---\n{body}---\n\n"
 
 
 def _event_topic(event: dict[str, Any]) -> str:
@@ -732,7 +823,7 @@ def run_analytics(
     events = parse_response(result.text, known_ids)
     markdown = render_markdown(events, selected, issue_date)
     # Front matter нужен Jekyll: без него Markdown не станет страницей сайта.
-    document = build_front_matter(issue_date) + markdown
+    document = build_front_matter(issue_date, events) + markdown
 
     target = Path(output_dir) / issue_date / "digest.md"
     target.parent.mkdir(parents=True, exist_ok=True)
