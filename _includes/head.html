@@ -1,0 +1,12 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e131c">
+<meta name="description" content="{{ page.description | default: site.description | escape }}">
+{%- if page.title %}
+<title>{{ page.title | escape }}</title>
+{%- else %}
+<title>{{ site.title | escape }} — ежедневная аналитическая сводка</title>
+{%- endif %}
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
