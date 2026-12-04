@@ -1,10 +1,10 @@
 name: Daily digest
 
 # Ежедневный сбор и формирование выпуска.
-# 03:50 UTC = 06:50 МСК. GitHub Actions всегда использует UTC.
+# 02:15 UTC = 05:15 МСК. GitHub Actions всегда использует UTC.
 on:
   schedule:
-    - cron: "50 3 * * *"
+    - cron: "15 2 * * *"
   workflow_dispatch:
 
 # Нужно для push созданного выпуска обратно в main.
