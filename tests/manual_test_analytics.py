@@ -36,9 +36,13 @@ from src.analytics import (  # noqa: E402
     run_analytics,
     select_publications,
     _escape_html,
+    _priority_key,
+    _RELIABILITY_RANK,
     _safe_link,
+    _timestamp,
 )
 from src.publication import Publication, make_publication_id  # noqa: E402
+from src.topic_classifier import TopicHint, classify_publication  # noqa: E402
 
 
 def make_publication(
@@ -70,6 +74,14 @@ def make_publication(
         published=published,
         collected_at="2026-12-03T12:00:00Z",
     )
+
+
+def make_hints(publications: list[Publication]) -> dict[str, TopicHint]:
+    """Темы публикаций по содержанию — для тестов отбора."""
+    return {
+        publication.publication_id: classify_publication(publication)
+        for publication in publications
+    }
 
 
 class FakeResponse:
@@ -475,12 +487,12 @@ class RunAnalyticsTest(unittest.TestCase):
         self.directory = Path(self._tmp.name)
         self.publications = [
             make_publication(
-                title="Первая новость",
+                title="Представлен новый смартфон",
                 source_id="ixbt_news",
                 link="https://example.org/1",
             ),
             make_publication(
-                title="Вторая новость",
+                title="Запуск нефтяного месторождения",
                 source_id="energy_today",
                 topics=("oil_gas",),
                 link="https://example.org/2",
@@ -532,6 +544,8 @@ class RunAnalyticsTest(unittest.TestCase):
                 client=client,
             )
 
+        # Ошибка именно разбора ответа: запрос к API уже был выполнен.
+        self.assertNotEqual(client.request, {})
         self.assertEqual(list(self.directory.iterdir()), [])
 
     def test_empty_publications(self) -> None:
@@ -539,13 +553,38 @@ class RunAnalyticsTest(unittest.TestCase):
         with self.assertRaises(AnalyticsError):
             run_analytics([], "2026-12-03", output_dir=self.directory)
 
+    def test_all_unknown_raises_without_api_call(self) -> None:
+        """Если тема не определена ни у кого, отбор по источнику не включается."""
+        publications = [
+            make_publication(
+                title="Политическая новость без маркеров",
+                source_id="scmp_news",
+                topics=("oil_gas",),
+                link="https://example.org/unknown",
+            )
+        ]
+        client = FakeClient(events_json([]))
+
+        with self.assertRaises(AnalyticsError) as ctx:
+            run_analytics(
+                publications,
+                "2026-12-03",
+                output_dir=self.directory,
+                api_key="test-key",
+                client=client,
+            )
+
+        self.assertIn("unknown", str(ctx.exception))
+        self.assertEqual(client.request, {})
+        self.assertEqual(list(self.directory.iterdir()), [])
+
     def test_prompt_contains_candidates(self) -> None:
         """В промпт попадают ID и заголовки кандидатов."""
         system, user = build_prompt(self.publications, "2026-12-03")
 
         self.assertIn("JSON", system)
         self.assertIn(self.publications[0].publication_id, user)
-        self.assertIn("Первая новость", user)
+        self.assertIn("Представлен новый смартфон", user)
         self.assertIn("Выбери от 5 до 10", user)
 
     def test_prompt_requires_content_based_topic(self) -> None:
@@ -561,6 +600,97 @@ class RunAnalyticsTest(unittest.TestCase):
         """Справочник квот содержит все темы выпуска."""
         self.assertEqual(
             set(DEFAULT_QUOTAS), {"oil_gas", "energy", "economy", "auto", "tech"}
+        )
+
+
+    def test_confident_priority_over_uncertain(self) -> None:
+        """При равных tier/reliability confident опережает uncertain."""
+        confident = make_publication(
+            title="Представлен новый смартфон",
+            source_id="s1",
+            published="2026-12-03T09:00:00Z",
+        )
+        uncertain = make_publication(
+            title="Вместо тёмной энергии — силы скоплений галактик",
+            summary="Новая модель космической эволюции",
+            source_id="s2",
+            published="2026-12-03T12:00:00Z",
+        )
+        hints = make_hints([confident, uncertain])
+
+        self.assertEqual(hints[uncertain.publication_id].confidence, "uncertain")
+        self.assertEqual(hints[uncertain.publication_id].score, 1)
+
+        selected = select_publications(
+            [uncertain, confident], quotas={"tech": 1}, hints=hints
+        )
+
+        self.assertEqual(
+            [item.publication_id for item in selected], [confident.publication_id]
+        )
+
+    def test_uncertain_allowed_when_no_confident(self) -> None:
+        """Неуверенная тема не теряется, если уверенных кандидатов нет."""
+        uncertain = make_publication(title="Суд обязал Apple выплатить штраф")
+        hints = make_hints([uncertain])
+
+        selected = select_publications(
+            [uncertain], quotas={"tech": 1}, hints=hints
+        )
+
+        self.assertEqual(len(selected), 1)
+
+    def test_mixed_unknown_does_not_use_source_topics(self) -> None:
+        """Unknown не получает тему из publication.topics."""
+        known = make_publication(title="Представлен новый смартфон", source_id="a")
+        unknown = make_publication(
+            title="Политическая новость без маркеров",
+            source_id="b",
+            topics=("tech",),
+        )
+        hints = make_hints([known, unknown])
+
+        selected = select_publications(
+            [known, unknown], quotas={"tech": 5}, hints=hints
+        )
+
+        self.assertEqual(
+            [item.publication_id for item in selected], [known.publication_id]
+        )
+
+    def test_priority_key_without_hints_unchanged(self) -> None:
+        """Без hints ключ сортировки остаётся прежним."""
+        publication = make_publication(
+            title="Заголовок",
+            source_id="s",
+            tier=2,
+            reliability="high",
+            published="2026-12-03T10:00:00Z",
+        )
+        expected = (
+            2,
+            _RELIABILITY_RANK["high"],
+            -_timestamp(publication.published),
+            publication.publication_id,
+        )
+
+        self.assertEqual(_priority_key(publication), expected)
+        self.assertEqual(_priority_key(publication, None), expected)
+
+    def test_priority_key_orders_confidence(self) -> None:
+        """Порядок уверенности: confident, uncertain score ≥ 2, затем score 1."""
+        publication = make_publication(title="Представлен новый смартфон")
+        confident = classify_publication(publication)
+        medium = TopicHint("tech", "uncertain", 2, 0, ("tech",))
+        weak = TopicHint("tech", "uncertain", 1, 0, ("tech",))
+
+        self.assertLess(
+            _priority_key(publication, confident),
+            _priority_key(publication, medium),
+        )
+        self.assertLess(
+            _priority_key(publication, medium),
+            _priority_key(publication, weak),
         )
 
 
@@ -635,7 +765,7 @@ class ArchiveIntegrationTest(unittest.TestCase):
         """Новый выпуск записывается вместе с front matter."""
         publications = [
             make_publication(
-                title="Новость",
+                title="Представлен новый смартфон",
                 source_id="ixbt_news",
                 link="https://example.org/1",
             )
@@ -760,6 +890,133 @@ class SecurityTest(unittest.TestCase):
         ):
             with self.subTest(url=url):
                 self.assertIsNone(_safe_link(url))
+
+
+class SelectionWithHintsTest(unittest.TestCase):
+    """Проверки отбора с темами, определёнными классификатором."""
+
+    def test_topic_comes_from_classifier_not_source(self) -> None:
+        """Тема берётся из содержания, а не из тем источника."""
+        publication = make_publication(
+            title="Электромобили впервые обогнали гибриды в продажах",
+            topics=("oil_gas", "energy"),
+        )
+        hints = make_hints([publication])
+
+        by_auto = select_publications(
+            [publication], quotas={"auto": 1}, hints=hints
+        )
+        by_source = select_publications(
+            [publication], quotas={"oil_gas": 1}, hints=hints
+        )
+
+        self.assertEqual([item.publication_id for item in by_auto], [publication.publication_id])
+        self.assertEqual(by_source, [])
+
+    def test_uncertain_can_occupy_quota(self) -> None:
+        """Неуверенная тема всё равно занимает свою квоту."""
+        publication = make_publication(title="Суд обязал Apple выплатить штраф")
+        hints = make_hints([publication])
+
+        selected = select_publications(
+            [publication], quotas={"tech": 1}, hints=hints
+        )
+
+        self.assertEqual(len(selected), 1)
+        self.assertTrue(hints[publication.publication_id].low_confidence)
+
+    def test_unknown_does_not_occupy_quota(self) -> None:
+        """Без тематического сигнала публикация квоту не занимает."""
+        publication = make_publication(title="Политическая новость без маркеров")
+        hints = make_hints([publication])
+
+        selected = select_publications(
+            [publication], quotas={"tech": 1}, hints=hints
+        )
+
+        self.assertEqual(selected, [])
+        self.assertEqual(hints[publication.publication_id].confidence, "unknown")
+
+    def test_default_quotas_unchanged(self) -> None:
+        """Квоты не изменились."""
+        self.assertEqual(
+            DEFAULT_QUOTAS,
+            {"oil_gas": 6, "energy": 5, "economy": 3, "auto": 3, "tech": 6},
+        )
+
+    def test_source_cap_preserved_with_hints(self) -> None:
+        """Лимит на источник продолжает действовать."""
+        publications = [
+            make_publication(title=f"Электромобиль {index}", source_id="one")
+            for index in range(6)
+        ]
+        hints = make_hints(publications)
+
+        selected = select_publications(
+            publications, quotas={"auto": 10}, max_per_source=2, hints=hints
+        )
+
+        self.assertEqual(len(selected), 2)
+
+    def test_limit_preserved_with_hints(self) -> None:
+        """Общий лимит отбора продолжает действовать."""
+        publications = [
+            make_publication(title=f"Электромобиль {index}", source_id=f"s{index}")
+            for index in range(5)
+        ]
+        hints = make_hints(publications)
+
+        selected = select_publications(
+            publications, quotas={"auto": 10}, limit=3, hints=hints
+        )
+
+        self.assertEqual(len(selected), 3)
+
+    def test_selection_is_deterministic(self) -> None:
+        """Одинаковый вход даёт одинаковый результат."""
+        publications = [
+            make_publication(
+                title=f"Электромобиль {index}",
+                source_id=f"s{index}",
+                published=f"2026-12-03T1{index}:00:00Z",
+            )
+            for index in range(5)
+        ]
+        hints = make_hints(publications)
+
+        first = [
+            item.publication_id
+            for item in select_publications(publications, quotas={"auto": 10}, hints=hints)
+        ]
+        second = [
+            item.publication_id
+            for item in select_publications(publications, quotas={"auto": 10}, hints=hints)
+        ]
+
+        self.assertEqual(first, second)
+
+    def test_auto_and_energy_topics_are_not_lost(self) -> None:
+        """Новые темы auto и energy получают свои квоты."""
+        electric = make_publication(
+            title="Honda начнёт производство электромобиля в Индии",
+            source_id="auto_source",
+        )
+        nuclear = make_publication(
+            title="Армения рассматривает строительство новой АЭС",
+            source_id="energy_source",
+        )
+        hints = make_hints([electric, nuclear])
+
+        selected = select_publications(
+            [electric, nuclear],
+            quotas={"auto": 1, "energy": 1},
+            hints=hints,
+        )
+
+        self.assertEqual(
+            {item.publication_id for item in selected},
+            {electric.publication_id, nuclear.publication_id},
+        )
 
 
 if __name__ == "__main__":

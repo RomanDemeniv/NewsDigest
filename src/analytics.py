@@ -25,11 +25,12 @@ import sys
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Iterable, Mapping
 
 from .deepseek_client import ChatResult, DeepSeekError, chat_completion, load_environment
 from .publication import Publication
 from .storage import StorageError, load_publications
+from .topic_classifier import TopicHint, classify_publication
 
 __all__ = [
     "AnalyticsError",
@@ -141,28 +142,68 @@ def _timestamp(published: str | None) -> float:
         return 0.0
 
 
-def _priority_key(publication: Publication) -> tuple:
-    """Ключ сортировки: первичность, надёжность, свежесть, id."""
+def _priority_key(publication: Publication, hint: TopicHint | None = None) -> tuple:
+    """Ключ сортировки: первичность, надёжность, уверенность, свежесть, id.
+
+    Если ``hint`` не передан, поведение прежнее: уверенность не учитывается.
+    С ``hint`` внутри одного tier и reliability сначала идут уверенные
+    публикации, затем ``uncertain`` со score ≥ 2, затем самые слабые
+    (``uncertain`` со score 1). ``unknown`` в тематическом отборе не
+    участвует, поэтому для полноты ключа получает последний ранг.
+    """
     tier = publication.tier if isinstance(publication.tier, int) else 9
     reliability = _RELIABILITY_RANK.get(publication.reliability or "", 9)
+    if hint is None:
+        # Обратная совместимость: без классификатора ключ прежний.
+        return (
+            tier,
+            reliability,
+            -_timestamp(publication.published),
+            publication.publication_id,
+        )
+    if hint.confidence == "confident":
+        confidence_rank = 0
+    elif hint.confidence == "uncertain":
+        confidence_rank = 1 if hint.score >= 2 else 2
+    else:
+        confidence_rank = 3
     return (
         tier,
         reliability,
+        confidence_rank,
         -_timestamp(publication.published),
         publication.publication_id,
     )
 
 
 def _topic_of(publication: Publication, quotas: dict[str, int]) -> str | None:
-    """Тема, за которую «платит» публикация при отборе.
+    """Тема, за которую «платит» публикация при отборе (прежняя логика).
 
     Учитываются только темы с ненулевой квотой. Порядок фиксирован, поэтому
     публикация с двумя темами занимает ровно одну квоту и не увеличивает
     число отобранных материалов.
+
+    Используется только когда классификатор не передан явно: в рабочем
+    запуске тему определяет :func:`~src.topic_classifier.classify_publication`.
     """
     for topic in TOPIC_ORDER:
         if topic in publication.topics and quotas.get(topic, 0) > 0:
             return topic
+    return None
+
+
+def _hinted_topic(hint: TopicHint, quotas: dict[str, int]) -> str | None:
+    """Тема по содержанию публикации.
+
+    ``unknown`` означает, что содержательного сигнала нет: такая публикация
+    не занимает тематическую квоту. ``confident`` и ``uncertain`` используют
+    тему классификатора; если квота темы исчерпана, публикация пропускается,
+    а не переходит в другую тему по источнику.
+    """
+    if hint.confidence == "unknown":
+        return None
+    if quotas.get(hint.topic, 0) > 0:
+        return hint.topic
     return None
 
 
@@ -172,6 +213,7 @@ def select_publications(
     quotas: dict[str, int] | None = None,
     limit: int = DEFAULT_LIMIT,
     max_per_source: int = DEFAULT_MAX_PER_SOURCE,
+    hints: Mapping[str, TopicHint] | None = None,
 ) -> list[Publication]:
     """Отобрать публикации для анализа с учётом квот и разнообразия.
 
@@ -186,6 +228,10 @@ def select_publications(
         quotas: Квоты по темам; ``None`` — :data:`DEFAULT_QUOTAS`.
         limit: Общий предел отобранных публикаций.
         max_per_source: Не больше этого числа публикаций из одного источника.
+        hints: Темы публикаций по содержанию (``publication_id`` → hint).
+            Если передан, тема берётся из классификатора, а темы источника
+            не учитываются. Без ``hints`` работает прежняя логика по
+            ``publication.topics`` — она нужна старым вызовам и тестам.
 
     Возвращает:
         Список публикаций в порядке приоритета.
@@ -198,13 +244,30 @@ def select_publications(
     per_source: dict[str, int] = {}
     selected: list[Publication] = []
 
-    for publication in sorted(publications, key=_priority_key):
+    if hints is None:
+        ordered = sorted(publications, key=_priority_key)
+    else:
+        ordered = sorted(
+            publications,
+            key=lambda item: _priority_key(
+                item,
+                hints.get(item.publication_id) or classify_publication(item),
+            ),
+        )
+
+    for publication in ordered:
         if len(selected) >= limit:
             break
         if per_source.get(publication.source_id, 0) >= max_per_source:
             continue
 
-        topic = _topic_of(publication, remaining)
+        if hints is None:
+            topic = _topic_of(publication, remaining)
+        else:
+            hint = hints.get(publication.publication_id)
+            if hint is None:
+                hint = classify_publication(publication)
+            topic = _hinted_topic(hint, remaining)
         if topic is None:
             continue
 
@@ -626,9 +689,31 @@ def run_analytics(
     except ValueError as exc:
         raise AnalyticsError(f"Некорректная дата выпуска {issue_date!r}: {exc}") from exc
 
-    selected = select_publications(publications, quotas=quotas, limit=limit)
+    hints = {
+        item.publication_id: classify_publication(item) for item in publications
+    }
+    selected = select_publications(
+        publications, quotas=quotas, limit=limit, hints=hints
+    )
     if not selected:
-        raise AnalyticsError("Нет публикаций для анализа после отбора")
+        if not publications:
+            raise AnalyticsError("Нет публикаций для анализа после отбора")
+
+        unknown = sum(
+            1
+            for item in publications
+            if hints[item.publication_id].confidence == "unknown"
+        )
+        if unknown == len(publications):
+            raise AnalyticsError(
+                "Классификатор не определил тему ни у одной публикации "
+                f"({unknown} из {len(publications)} — unknown); "
+                "отбор по темам источника не выполняется"
+            )
+        raise AnalyticsError(
+            "После отбора не осталось публикаций: "
+            f"из {len(publications)} кандидатов ни один не попал в квоты"
+        )
 
     system, user = build_prompt(selected, issue_date)
 
