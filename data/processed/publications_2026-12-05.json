@@ -1,0 +1,2295 @@
+{
+  "schema_version": 1,
+  "publications": [
+    {
+      "publication_id": "2d574d1a55cbb928",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Huawei's wide Pura flagship said to feature dual periscope cameras",
+      "link": "https://www.gsmarena.com/huaweis_wide_pura_flagship_said_to_feature_dual_periscope_cameras-news-75780.php",
+      "normalized_link": "https://www.gsmarena.com/huaweis_wide_pura_flagship_said_to_feature_dual_periscope_cameras-news-75780.php",
+      "summary": "According to recent rumors, Huawei's successor to the Pura 90 Pro Max will feature a wide display, similar to the Pura X View. The Pura 100 Pro Max is expected to debut in the first half of next year, and a tipster has now shared some details about its camera setup. Tipster Digital Chat Station has revealed the camera specifications of the so-called Pura 100 Pro Max in a Weibo post. Huawei Pura 90 Pro Max The phone is said to feature a quad rear camera setup with two periscope… [усечено]",
+      "published": "2026-12-05T03:01:02Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "08fb05c84ce315a2",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Japan’s bid to hang a ‘Luffy’ gangster aims to deter a new breed of criminal",
+      "link": "https://www.scmp.com/week-asia/lifestyle-culture/article/3376912/japans-bid-hang-luffy-gangster-aims-deter-new-breed-criminal",
+      "normalized_link": "https://www.scmp.com/week-asia/lifestyle-culture/article/3376912/japans-bid-hang-luffy-gangster-aims-deter-new-breed-criminal",
+      "summary": "Prosecutors in Japan are aiming “to put the fear of god” in the evolving organised crime groups known as tokuryu by demanding the death penalty for a ringleader accused of orchestrating multiple robberies, including one that ended in a death, legal analysts say. Tokuryu – a combination of tokumei, meaning anonymous, and ryudo, or fluid – have emerged in the last decade to challenge traditional yakuza gangs that have long controlled Japan’s underworld. An ongoing trial of some of their leaders...",
+      "published": "2026-12-05T03:00:17Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "708cc73683082e33",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Pakistan app SheDrives offers women, transgender community safer rides",
+      "link": "https://www.scmp.com/news/asia/south-asia/article/3376950/pakistan-app-shedrives-offers-women-transgender-community-safer-rides",
+      "normalized_link": "https://www.scmp.com/news/asia/south-asia/article/3376950/pakistan-app-shedrives-offers-women-transgender-community-safer-rides",
+      "summary": "Motorbikes, tuk-tuks and minibuses zipped down a tree-lined thoroughfare in northwest Lahore as transgender driver Fari Ayaz received a call through a specialised ride-hailing app in Pakistan, where women often struggle to find safe transport. The app SheDrives connects women drivers with women passengers, including those who are transgender, offering them greater freedom and security. Ayaz, 28, is one of around 20 transgender drivers working with SheDrives in Lahore, alongside more than 600...",
+      "published": "2026-12-05T02:22:19Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "92c74bccb0fdd19e",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Life after the K-pop dream dies for South Korea’s teen hopefuls",
+      "link": "https://www.scmp.com/week-asia/lifestyle-culture/article/3376890/life-after-k-pop-dream-dies-south-koreas-teen-hopefuls",
+      "normalized_link": "https://www.scmp.com/week-asia/lifestyle-culture/article/3376890/life-after-k-pop-dream-dies-south-koreas-teen-hopefuls",
+      "summary": "For three months, Jeon Yoon-jeong felt she was just a few steps away from realising her dream of becoming a K-pop idol. After six years of training at a dance academy regularly visited by scouts from entertainment agencies, the then 19-year-old had been shortlisted as one of four final candidates for a debut line-up. During her final year of high school, she attended only morning classes before making the two-hour journey from her hometown of Incheon to Seoul to begin her trainee… [усечено]",
+      "published": "2026-12-05T02:00:11Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "7e79bacf3d836cab",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Militants take hostages in Pakistan mining camp raid, including foreigners",
+      "link": "https://www.scmp.com/news/asia/south-asia/article/3376945/militants-take-hostages-pakistan-mining-camp-raid-including-foreigners",
+      "normalized_link": "https://www.scmp.com/news/asia/south-asia/article/3376945/militants-take-hostages-pakistan-mining-camp-raid-including-foreigners",
+      "summary": "Separatist militants took a number of hostages, including foreign nationals, in an attack on a mining camp operated by Canada’s Barrick Mining Corporation in Pakistan’s southwest, Balochistan’s government said in a statement on Saturday. Resource-rich Balochistan, Pakistan’s poorest province, has been plagued by a decades-long separatist insurgency, with militants targeting mining operations and other infrastructure projects and accusing Islamabad of exploiting the province’s natural...",
+      "published": "2026-12-05T01:07:57Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "168e8000e8ca5a40",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Samsung Galaxy S26 FE vs. Galaxy S26 Plus",
+      "link": "https://www.gsmarena.com/samsung_galaxy_s26_fe_vs_galaxy_s26_plus_battery_camera_price_compared-news-75379.php",
+      "normalized_link": "https://www.gsmarena.com/samsung_galaxy_s26_fe_vs_galaxy_s26_plus_battery_camera_price_compared-news-75379.php",
+      "summary": "Samsung's Galaxy S26 FE promises much of the flagship Galaxy experience at a considerably lower price than the Galaxy S26+. Both phones offer a 6.7-inch OLED screen, a triple-camera setup, a 4,900mAh battery and 45W wired charging, along with Samsung's familiar One UI software. But the similarities only go so far. The Plus has a more advanced display, a newer and more powerful chipset, and several hardware extras the FE lacks. Are those improvements worth paying several hundred bucks… [усечено]",
+      "published": "2026-12-05T00:31:02Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "4e9e22743b77ca66",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Dirty business: how Thailand became an e-waste dumping ground",
+      "link": "https://www.scmp.com/week-asia/health-environment/article/3376885/dirty-business-how-thailand-became-e-waste-dumping-ground",
+      "normalized_link": "https://www.scmp.com/week-asia/health-environment/article/3376885/dirty-business-how-thailand-became-e-waste-dumping-ground",
+      "summary": "Two Thai men climb out of a pickup truck at the end of a dirt track between a pineapple plantation and a chicken farm. Shredded plastic waste and scrap metal crunch underfoot, pools of viscous orange chemicals ooze from the ground and all around are torn sacks leaking acrid dust. They have arrived at the Khao Mai Kaew dump – a landfill site in Thailand’s Chonburi province that was officially shut down three years ago. Some of the sacks bear Chinese characters. Others are marked as coming from...",
+      "published": "2026-12-05T00:00:10Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "1f38f4699c860d9b",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "«Водяные медведи» с Земли могут прожить на Марсе больше 1000 лет",
+      "link": "https://www.ixbt.com/news/2026/12/05/vodianye-medvedi-s-zemli-mogut-prozit-na-marse-bolse-1000-let.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/vodianye-medvedi-s-zemli-mogut-prozit-na-marse-bolse-1000-let.html",
+      "summary": "Одни из самых выносливых существ на Земле могут пережить на Марсе тысячу лет — при одном условии Микроскопические тихоходки, которых часто называют «водяными медведями», теоретически способны оставаться в состоянии покоя на Марсе более 1000 лет. К такому выводу пришли американские учёные, изучившие устойчивость этих существ к условиям Красной планеты. Однако для выживания им потребуется защита от ультрафиолетового излучения, а марсианский грунт может оказаться для них токсичным.… [усечено]",
+      "published": "2026-12-04T22:54:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "6cc2ef0e5cb42aec",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Китайская ракета Nebula-2 сможет летать 20 раз, а ловить ее будут стартовой башней: двигатель Thunder RS с тягой 130 тонн выдержал 16 запусков подряд",
+      "link": "https://www.ixbt.com/news/2026/12/05/kitaiskaia-raketa-nebula-2-smozet-letat-20-raz-a-lovit-ee-budut-startovoi-basnei-dvigatel-thunder-rs-s-tiagoi-130-tonn-vyderzal-16-zapuskov-podriad.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/kitaiskaia-raketa-nebula-2-smozet-letat-20-raz-a-lovit-ee-budut-startovoi-basnei-dvigatel-thunder-rs-s-tiagoi-130-tonn-vyderzal-16-zapuskov-podriad.html",
+      "summary": "Общее время работы на стенде более 20 минут Китайская Deep Blue Aerospace сообщила о новом этапе испытаний собственного ракетного двигателя Thunder RS. Его суммарное время работы на стенде превысило 1300 секунд — это более чем в семь раз дольше времени работы двигателя первой ступени во время одного полёта ракеты. Источник изображения: ИИ Grok // https://grok.com/ Thunder RS с тягой 130 тонн работает на жидком кислороде и керосине. В ходе последней серии испытаний его 16 раз… [усечено]",
+      "published": "2026-12-04T22:41:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "2a50586230e12eb4",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "BYD первой в мире создала натрий-ионные батареи, которые выдерживают нагрев до 1300 °C в течение 22 часов",
+      "link": "https://www.ixbt.com/news/2026/12/05/byd-pervoi-v-mire-sozdala-natrii-ionnye-batarei-kotorye-vyderzivaiut-nagrev-do-1300-c-v-tecenie-22-casov.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/byd-pervoi-v-mire-sozdala-natrii-ionnye-batarei-kotorye-vyderzivaiut-nagrev-do-1300-c-v-tecenie-22-casov.html",
+      "summary": "Натрий-ионные батареи BYD прошли экстремальный огневой тест BYD стала первой в мире компанией, чья натрий-ионная система накопления энергии прошла крупномасштабные огневые испытания по стандарту UL 9540A-2026. Во время теста температура внутри горящего аккумуляторного шкафа превысила 1300 °C, а само испытание продолжалось 22 часа. При этом огонь не перекинулся на соседнее оборудование. Источник изображения: BYD (опубликовано MyDrivers) // https://news.mydrivers.com/1/1170/1170952.htm… [усечено]",
+      "published": "2026-12-04T22:29:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "b9e137f04e23781e",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Here's why iPhone 18 production keeps getting delayed",
+      "link": "https://www.gsmarena.com/heres_why_iphone_18_production_keeps_getting_delayed-news-75779.php",
+      "normalized_link": "https://www.gsmarena.com/heres_why_iphone_18_production_keeps_getting_delayed-news-75779.php",
+      "summary": "Back in late November, a tipster on Weibo said mass production of the iPhone 18 and iPhone 18e had been pushed back to around New Year's Day. Today the same tipster says rising memory prices and some decisions by Apple's new CEO, John Ternus, have hit the standard model harder than expected. He says production of the standard iPhone 18 has been delayed several times, and the handset still hasn't entered mass production, and won't before New Year's Day. He didn't elaborate on what… [усечено]",
+      "published": "2026-12-04T22:28:02Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "47ca5821898f3b4b",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "У Airbus сразу три проблемы — помпаж, заклинившие рычаги и неисправные двигатели",
+      "link": "https://www.ixbt.com/news/2026/12/05/u-airbus-srazu-tri-problemy-pompaz-zaklinivsie-rycagi-i-neispravnye-dvigateli.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/u-airbus-srazu-tri-problemy-pompaz-zaklinivsie-rycagi-i-neispravnye-dvigateli.html",
+      "summary": "FAA ограничивает полёты Airbus A220, а Rolls-Royce отзывает детали двигателей A330neo У Airbus сразу несколько технических проблем с самолётами и двигателями. В США предложили ограничить взлёты A220 в условиях тумана из-за риска помпажа, а также потребовали заменить отдельные узлы управления тягой на некоторых лайнерах этой модели. А Rolls-Royce подтвердила неисправность компонентов двигателей Trent 7000, которыми оснащаются Airbus A330neo. Источник изображения: Airbus //… [усечено]",
+      "published": "2026-12-04T22:26:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "b156a1f64d32fddc",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Передел на рынке памяти NAND: китайская YMTC уже в 2027 году может стать вторым в мире производителем NAND — SK Hynix останется позади",
+      "link": "https://www.ixbt.com/news/2026/12/05/peredel-na-rynke-pamiati-nand-kitaiskaia-ymtc-uze-v-2027-godu-mozet-stat-vtorym-v-mire-proizvoditelem-nand-sk-hynix-ostanetsia-pozadi.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/peredel-na-rynke-pamiati-nand-kitaiskaia-ymtc-uze-v-2027-godu-mozet-stat-vtorym-v-mire-proizvoditelem-nand-sk-hynix-ostanetsia-pozadi.html",
+      "summary": "По прогнозу Omida, к концу 2027 года Samsung останется первой на рынке памяти NAND, а SK Hynix уступит второе место YMTC Китайская компания Yangtze Memory Technologies (YMTC) может обойти SK Hynix и стать вторым крупнейшим производителем NAND-памяти в мире уже к концу 2027 года. Согласно прогнозу аналитической компании Omdia, к четвёртому кварталу 2027-го объём производства китайского производителя достигнет 666 тысяч кремниевых пластин в квартал против 450 тысяч у SK Hynix. Источник… [усечено]",
+      "published": "2026-12-04T22:12:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "f14030fd1e70bb57",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Самое мощное Эль-Ниньо за 75 лет продлится до весны 2027 года",
+      "link": "https://www.ixbt.com/news/2026/12/05/samoe-moshhnoe-el-ninyo-za-75-let-prodlitsia-do-vesny-2027-goda.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/samoe-moshhnoe-el-ninyo-za-75-let-prodlitsia-do-vesny-2027-goda.html",
+      "summary": "Мировой океан прогревается на 3,8 градуса выше нормы Всемирная метеорологическая организация предупредила, что мощнейшее за всю историю наблюдений явление Эль-Ниньо продолжит влиять на климат как минимум до весны 2027 года. По прогнозам, оно уже достигло пика, однако его последствия будут ощущаться ещё несколько месяцев: в одних регионах ожидаются засухи, в других — наводнения, а во многих частях мира усилится жара. Источник изображения: ИИ Gemini // https://gemini.google.com/… [усечено]",
+      "published": "2026-12-04T22:10:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "14a349f7078b4adc",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Honor, Huawei, Xiaomi, Oppo и другие в деле: в Китае уже 60% смартфонов поддерживают универсальную быструю зарядку UFCS",
+      "link": "https://www.ixbt.com/news/2026/12/05/honor-huawei-xiaomi-oppo-i-drugie-v-dele-v-kitae-uze-60-smartfonov-podderzivaiut-universalnuiu-bystruiu-zariadku-ufcs.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/honor-huawei-xiaomi-oppo-i-drugie-v-dele-v-kitae-uze-60-smartfonov-podderzivaiut-universalnuiu-bystruiu-zariadku-ufcs.html",
+      "summary": "Новые стандарты вступают в силу в Китае 1 января 2027 года В Китае уже 60% смартфонов поддерживают универсальную быструю зарядку, совместимую с устройствами разных производителей. Об этом сообщило агентство «Синьхуа» по итогам конференции, посвящённой развитию единых стандартов зарядки мобильной электроники. Сейчас почти 50 компаний выпускают более 300 моделей устройств, соответствующих этим требованиям. Источник изображения: ИИ Gemini // https://gemini.google.com/ Речь идёт о… [усечено]",
+      "published": "2026-12-04T22:04:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "42d6817c88473a5d",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Оказывается, срок службы литий-металлических аккумуляторов можно увеличить в два раза, просто изменив метод зарядки",
+      "link": "https://www.ixbt.com/news/2026/12/05/okazyvaetsia-srok-sluzby-litii-metalliceskix-akkumuliatorov-mozno-uvelicit-v-dva-raza-prosto-izmeniv-metod-zariadki.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/okazyvaetsia-srok-sluzby-litii-metalliceskix-akkumuliatorov-mozno-uvelicit-v-dva-raza-prosto-izmeniv-metod-zariadki.html",
+      "summary": "Электрические импульсы способны изменить структуру электрода Учёные Техасского университета в Остине разработали метод зарядки литий-металлических аккумуляторов, который более чем вдвое увеличил срок их службы в лабораторных испытаниях. Вместо создания новых материалов исследователи предложили периодически восстанавливать повреждения внутри батареи с помощью точно рассчитанных электрических импульсов. Источник изображения: Guihua Yu./UT News //… [усечено]",
+      "published": "2026-12-04T21:53:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "4ab83d69db377012",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Тысяча лазеров вместо реактора: в США хотят построить электростанцию на термоядерном синтезе мощностью более 1 ГВт",
+      "link": "https://www.ixbt.com/news/2026/12/05/tysiaca-lazerov-vmesto-reaktora-v-ssa-xotiat-postroit-elektrostanciiu-na-termoiadernom-sinteze-moshhnostiu-bolee-1-gvt.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/tysiaca-lazerov-vmesto-reaktora-v-ssa-xotiat-postroit-elektrostanciiu-na-termoiadernom-sinteze-moshhnostiu-bolee-1-gvt.html",
+      "summary": "Американцы создают лазерную установку, которая поможет получать энергию как на Солнце Американская Inertia Enterprises завершила разработку проекта мощной лазерной системы Thunderwall, которую планируют использовать на будущих термоядерных электростанциях. Установку создают совместно с Ливерморской национальной лабораторией имени Лоуренса (LLNL). Теперь компания готовится перейти к изготовлению первого прототипа. Источник изображения: Lawrence Livermore National Laboratory //… [усечено]",
+      "published": "2026-12-04T21:49:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "e0f392fb85d804f4",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "6000 циклов зарядки и срок службы 15 лет: EcoFlow представила новые накопители энергии за $230 и $310",
+      "link": "https://www.ixbt.com/news/2026/12/05/6000-ciklov-zariadki-i-srok-sluzby-15-let-ecoflow-predstavila-novye-nakopiteli-energii-za-230-i-310.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/6000-ciklov-zariadki-i-srok-sluzby-15-let-ecoflow-predstavila-novye-nakopiteli-energii-za-230-i-310.html",
+      "summary": "Емкость составляет, соответственно, 256 Вт·ч и 512 Вт·ч EcoFlow представила две компактные портативные электростанции нового поколения — River 260 Gen4 и River 520 Gen4. Рекомендованная цена River 260 Gen4 составляет $400, а River 520 Gen4 — $570. Однако на старте продаж компания предлагает скидки $170 и $260 соответственно — цены для первых покупателей составляют $230 и $310. Сейчас устройства доступны для предзаказа, первые поставки ожидаются 10 декабря 2026 года. Источник… [усечено]",
+      "published": "2026-12-04T21:30:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "43451a4de4f61bff",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Китай активировал военный спутник SHIYAN-33 — он попытался сбить ракету, запущенную с Земли",
+      "link": "https://www.ixbt.com/news/2026/12/05/kitai-aktiviroval-voennyi-sputnik-shiyan-33-on-popytalsia-sbit-raketu-zapushhennuiu-s-zemli.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/kitai-aktiviroval-voennyi-sputnik-shiyan-33-on-popytalsia-sbit-raketu-zapushhennuiu-s-zemli.html",
+      "summary": "А американцы уже засняли этот спутник прямо из космоса и с высокой детализацией Китай провёл испытание космического оружия: спутник SHIYAN-33, предположительно, выпустил снаряд с орбиты в сторону ракеты, запущенной с Земли. Об этом сообщило Reuters со ссылкой на три источника, знакомых с ситуацией. Удалось ли перехватить цель, неизвестно. Источник изображения: Vantor // https://x.com/vantortech/status/2128916497636724769 Испытание прошло в конце октября 2026 года, но подробности… [усечено]",
+      "published": "2026-12-04T21:21:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "7220a8053c0e8101",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "11 000 мАч, 100 Вт IP69, экран 2К с ультратонкой рамкой — монстр автономности Poco X9 Pro Max на подходе",
+      "link": "https://www.ixbt.com/news/2026/12/05/11-000-mac-100-vt-ip69-ekran-2k-s-ultratonkoi-ramkoi-monstr-avtonomnosti-poco-x9-pro-max-na-podxode.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/11-000-mac-100-vt-ip69-ekran-2k-s-ultratonkoi-ramkoi-monstr-avtonomnosti-poco-x9-pro-max-na-podxode.html",
+      "summary": "Смартфон будет построен на топовой платформе MediaTek Poco готовит новый смартфон X9 Pro Max — характеристики устройства раскрыл инсайдер Debayan Roy. Источник изображения: Poco // https://www.po.co/global/product/poco-x8-pro-max/ По данным информатора, аппарат получил экран OLED с разрешением 2К и кадровой частотой 185 Гц. В основу аппаратной платформы ляжет 3-нанометровая SoC семейства Dimensity 9000 (Dimensity 9500 или 9600M, что одно и то же в техническом плане). Емкость… [усечено]",
+      "published": "2026-12-04T21:09:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "b9e50568226d3334",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Amazon's next AI chip is set to use Samsung and SK Hynix HBM memory",
+      "link": "https://www.gsmarena.com/amazons_next_ai_chip_is_set_to_use_samsung_and_sk_hynix_hbm_memory-news-75781.php",
+      "normalized_link": "https://www.gsmarena.com/amazons_next_ai_chip_is_set_to_use_samsung_and_sk_hynix_hbm_memory-news-75781.php",
+      "summary": "Samsung has already been shipping HBM4 to customers since February, and it started sampling the faster, higher-capacity HBM4E in May. Now Nafea Bshara, Amazon's vice president of semiconductor design, has told The Korea Economic Daily that the company is in talks with Samsung and SK Hynix to put HBM4 and HBM4E memory on its next AI chip, Trainium4. Bshara, a co-founder of Amazon's Annapurna Labs chip unit, spoke at AWS re:Invent in Las Vegas. He said Amazon is working with the top… [усечено]",
+      "published": "2026-12-04T20:53:02Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "6a3e9defcdd6f42f",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Литий больше не нужен? В Австралии запустили батарею ёмкостью 800 кВт·ч из воды и масла",
+      "link": "https://www.ixbt.com/news/2026/12/04/litii-bolse-ne-nuzen-v-avstralii-zapustili-batareiu-emkostiu-800-kvtc-iz-vody-i-masla.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/litii-bolse-ne-nuzen-v-avstralii-zapustili-batareiu-emkostiu-800-kvtc-iz-vody-i-masla.html",
+      "summary": "Негорючий электролит и восемь часов работы В Австралии запущена в работу проточная аккумуляторная система Allegro Energy ёмкостью 800 кВт·ч. Установка построена на технологии микроэмульсионного электролита и способна отдавать электроэнергию в течение восьми часов. Проект реализован на территории бывшей угольной электростанции Eraring в штате Новый Южный Уэльс. Источник изображения: Allegro Energy (опубликовано Energy Storage News) //… [усечено]",
+      "published": "2026-12-04T20:45:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "344c992debe07511",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Канадский Bombardier Global 8000 — самый быстрый пассажирский самолёт в мире после сверхзвукового Concorde",
+      "link": "https://www.ixbt.com/news/2026/12/04/kanadskii-bombardier-global-8000-samyi-bystryi-passazirskii-samolet-v-mire-posle-sverxzvukovogo-concorde.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/kanadskii-bombardier-global-8000-samyi-bystryi-passazirskii-samolet-v-mire-posle-sverxzvukovogo-concorde.html",
+      "summary": "При этом бизнес-джет является дальнемагистральным — он способен пролететь на одной заправке более 14 тыс. км Бизнес-джет Global 8000 канадской Bombardier установил сразу два рекорда Книги рекордов Гиннесса. Самолёт признан самым быстрым пассажирским самолетом после Concorde. Также он установил рекорд скорости во время испытательных полётов — тогда был преодолен звуковой барьер. Награды вручили на церемонии для сотрудников Bombardier в американской штаб-квартире компании в Уичито,… [усечено]",
+      "published": "2026-12-04T20:37:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "3502ac799b50e002",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Ноябрь стал первым месяцем в истории, когда потепление Земли превысило 2 °C",
+      "link": "https://www.ixbt.com/news/2026/12/04/noiabr-stal-pervym-mesiacem-v-istorii-kogda-poteplenie-zemli-prevysilo-2-c.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/noiabr-stal-pervym-mesiacem-v-istorii-kogda-poteplenie-zemli-prevysilo-2-c.html",
+      "summary": "Глобальная температура впервые продержалась выше отметки +2 °C 12 дней подряд Ноябрь 2026 года впервые в истории наблюдений оказался на 2 °C теплее доиндустриального уровня в среднем за месяц. Согласно анализу климатолога Зика Хаусфатера из некоммерческой организации Berkeley Earth, которая занимается анализом климатических явлений, среднемесячная аномалия составила +2,05 °C относительно периода 1850–1900 годов. Данные основаны на климатическом реанализе ERA5 европейской службы… [усечено]",
+      "published": "2026-12-04T19:30:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "46dc6443cb0e0805",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Deal: the Galaxy S26 FE is £240 off and Samsung UK is offering £150 cashback",
+      "link": "https://www.gsmarena.com/deal_the_galaxy_s26_fe_is_240_off_and_samsung_uk_is_offering_150_cashback-news-75785.php",
+      "normalized_link": "https://www.gsmarena.com/deal_the_galaxy_s26_fe_is_240_off_and_samsung_uk_is_offering_150_cashback-news-75785.php",
+      "summary": "The Samsung Galaxy S26 FE is officially priced at £700 on Samsung UK, which is a rather hefty sum for an FE model – especially one that didn’t upgrade all that much compared to the S25 FE. Finally, we found an offer that makes the S26 FE very easy to recommend if you are looking for a mid-ranger. It’s in two steps. First, Amazon UK is offering a 34% discount for the base 128GB model and 31% for the 256GB upgrade. Step two is Samsung UK’s cashback offer – £150 for the S26 FE. Note… [усечено]",
+      "published": "2026-12-04T19:21:02Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "8ebc730a6b9a69af",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "На астероиде Бенну нашли соединения, участвующие в построении ДНК и клеток",
+      "link": "https://www.ixbt.com/news/2026/12/04/na-asteroide-bennu-nasli-soedineniia-ucastvuiushhie-v-postroenii-dnk-i-kletok.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/na-asteroide-bennu-nasli-soedineniia-ucastvuiushhie-v-postroenii-dnk-i-kletok.html",
+      "summary": "В доставленных на Землю образцах обнаружили фосфоэфиры — химические соединения, входящие в состав нуклеиновых кислот, АТФ и клеточных мембран Учёные обнаружили в образцах астероида Бенну метилфосфат и этилфосфат — органические соединения фосфора, ранее не встречавшиеся в материалах внеземного происхождения. Их концентрация в исследованных образцах составила от 30 до 200 пикомоль (10⁻¹² моля, одна триллионная моля) на грамм. Фосфоэфирные связи (C–O–P) входят в состав нескольких… [усечено]",
+      "published": "2026-12-04T19:14:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "74f1304142fc5fb6",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Полиция Редмонда подключила к ИИ-системе наблюдения более 115 дорожных камер. По данным местного издания Eastside Watch, полиция не раскрыла жителям полный набор возможностей системы",
+      "link": "https://www.ixbt.com/news/2026/12/04/policiia-redmonda-podkliucila-k-ii-sisteme-nabliudeniia-bolee-115-doroznyx-kamer-po-dannym-mestnogo-izdaniia-eastside-watch-policiia-ne-raskryla-ziteliam-polnyi-nabor-vozmoznostei-sistemy.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/policiia-redmonda-podkliucila-k-ii-sisteme-nabliudeniia-bolee-115-doroznyx-kamer-po-dannym-mestnogo-izdaniia-eastside-watch-policiia-ne-raskryla-ziteliam-polnyi-nabor-vozmoznostei-sistemy.html",
+      "summary": "Платформа Axon Fusus позволяет в реальном времени анализировать видеопотоки, распознавать автомобильные номера и отправлять уведомления о людях и машинах, соответствующих заданным параметрам Полицейское управление Редмонда в штате Вашингтон подключило к платформе Axon Fusus более 115 городских камер. Система получает видеопотоки высокого разрешения и объединяет их в Центре оперативной информации (Real Time Information Center, RTIC). Среди доступных функций — автоматическое… [усечено]",
+      "published": "2026-12-04T18:28:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "cb2579d6569d3464",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Норвегия усилит охрану космодрома Andøya Spaceport с участием вооружённых сил",
+      "link": "https://www.ixbt.com/news/2026/12/04/norvegiia-usilit-oxranu-kosmodroma-andoya-spaceport-s-ucastiem-vooruzennyx-sil.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/norvegiia-usilit-oxranu-kosmodroma-andoya-spaceport-s-ucastiem-vooruzennyx-sil.html",
+      "summary": "Это связано с расширением пусковой инфраструктуры и растущим значением площадки для европейских космических программ. Правительство Норвегии планирует усилить охрану космодрома Andøya Spaceport, предусмотрев участие вооружённых сил в обеспечении безопасности отдельных участков территории. Военные получат полномочия в пределах выделенной зоны и непосредственно рядом с ней. Усиление мер будет происходить постепенно, по мере развития космодрома. При этом речь не идёт о полной передаче… [усечено]",
+      "published": "2026-12-04T18:15:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "c600c29b64991bab",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Крупнейшие ИИ-компании совместно поддержали призыв американских властей ускорить переход на постквантовую криптографию и стандарты NIST",
+      "link": "https://www.ixbt.com/news/2026/12/04/krupneisie-ii-kompanii-sovmestno-podderzali-prizyv-amerikanskix-vlastei-uskorit-perexod-na-postkvantovuiu-kriptografiiu-i-standarty-nist.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/krupneisie-ii-kompanii-sovmestno-podderzali-prizyv-amerikanskix-vlastei-uskorit-perexod-na-postkvantovuiu-kriptografiiu-i-standarty-nist.html",
+      "summary": "Amazon, Anthropic, Apple, Cloudflare, Google, Meta*, Microsoft, OpenAI и Oracle совместно поддержали рекомендации властей США ускорить переход на алгоритмы шифрования, способные противостоять будущим атакам квантовых компьютеров. Компании опубликовали совместное заявление 2 декабря. Они выступили в поддержку рекомендаций американского правительства, призывающего организации как можно скорее перейти на алгоритмы из стандартов постквантовой криптографии Национального института… [усечено]",
+      "published": "2026-12-04T18:10:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "31727990c114749e",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Автономные грузовики Waabi уже выполняют перевозки цемента из Далласа на стройку дата-центра в Западном Техасе",
+      "link": "https://www.ixbt.com/news/2026/12/04/avtonomnye-gruzoviki-waabi-uze-vypolniaiut-perevozki-cementa-iz-dallasa-na-stroiku-data-centra-v-zapadnom-texase.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/avtonomnye-gruzoviki-waabi-uze-vypolniaiut-perevozki-cementa-iz-dallasa-na-stroiku-data-centra-v-zapadnom-texase.html",
+      "summary": "Переход к полностью беспилотной эксплуатации компания планирует на 2027 год Машины Waabi начали выполнять дальние перевозки из Далласа на строительную площадку Crusoe в Западном Техасе. Это один из первых коммерческих проектов, в котором автономные грузовики непосредственно участвуют в строительстве инфраструктуры для искусственного интеллекта. Канадская компания Waabi и американский разработчик дата-центров Crusoe объявили о партнёрстве 2 декабря. Маршрут включает автомагистрали и… [усечено]",
+      "published": "2026-12-04T18:04:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "567514a06d8b1278",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Китайская Robotera рассчитывает отправить тысячи гуманоидных роботов сортировать посылки в 2027 году",
+      "link": "https://www.ixbt.com/news/2026/12/04/kitaiskaia-robotera-rasscityvaet-otpravit-tysiaci-gumanoidnyx-robotov-sortirovat-posylki-v-2027-godu.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/kitaiskaia-robotera-rasscityvaet-otpravit-tysiaci-gumanoidnyx-robotov-sortirovat-posylki-v-2027-godu.html",
+      "summary": "В центре China Post в Ханчжоу уже выпустили 45 роботов, которые обрабатывают до 1200 отправлений в час с точностью выше 90% Китайская компания Robotera намерена разместить тысячи гуманоидных роботов в логистических центрах в 2027 году. Об этом сообщает Bloomberg. Компания делает ставку на применение человекоподобных машин в реальных производственных процессах, а не только на демонстрацию их возможностей. Основной задачей станет обработка и сортировка посылок на крупных логистических… [усечено]",
+      "published": "2026-12-04T17:57:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "a68fbf0d95a51c8b",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "A fifth of all iOS apps are now optimized for the iPhone Duo",
+      "link": "https://www.gsmarena.com/a_fifth_of_all_ios_apps_are_now_optimized_for_the_iphone_duo-news-75772.php",
+      "normalized_link": "https://www.gsmarena.com/a_fifth_of_all_ios_apps_are_now_optimized_for_the_iphone_duo-news-75772.php",
+      "summary": "Apple just hit another milestone in its iPhone Duo app optimization push. Just two weeks ago we got confirmation that 200,000 apps were ready to take advantage of the foldable iPhone’s display, Apple SVP of Worldwide Marketing Greg Joswiak verified that the figure has now doubled and stands at over 400,000 apps. This development comes exactly 6 weeks after the Duo became available at the end of October. And now at 400,000+!— Greg Joswiak (@gregjoz) December 4, 2026 This means that… [усечено]",
+      "published": "2026-12-04T17:54:02Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "b6f69b1290e8574d",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Lockheed Martin вложилась в ИИ, который проектирует спутники за минуты",
+      "link": "https://www.ixbt.com/news/2026/12/04/lockheed-martin-vlozilas-v-ii-kotoryi-proektiruet-sputniki-za-minuty.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/lockheed-martin-vlozilas-v-ii-kotoryi-proektiruet-sputniki-za-minuty.html",
+      "summary": "Proteus Space разработала платформу, генерирующую сотни вариантов конструкции космического аппарата и способную подготовить предварительную инженерную документацию менее чем за 100 дней Lockheed Martin инвестировала в американскую Proteus Space, разрабатывающую платформу для автоматизированного проектирования космических аппаратов. Система способна за несколько минут генерировать сотни вариантов конструкции на основе заданных параметров миссии, а подготовку предварительной инженерной… [усечено]",
+      "published": "2026-12-04T17:45:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "db26be5e19b55a30",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Гравитация Млечного Пути может менять орбиты планет и создавать горячие Юпитеры",
+      "link": "https://www.ixbt.com/news/2026/12/04/gravitaciia-mlecnogo-puti-mozet-meniat-orbity-planet-i-sozdavat-goriacie-iupitery.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/gravitaciia-mlecnogo-puti-mozet-meniat-orbity-planet-i-sozdavat-goriacie-iupitery.html",
+      "summary": "По оценке авторов исследования, этот процесс может объяснить от 26% до 40% известных планет такого типа Горячие Юпитеры — газовые гиганты, которые обращаются вокруг своих звёзд ближе, чем Меркурий вокруг Солнца, совершая полный оборот менее чем за 10 дней. Их происхождение сегодня остаётся загадкой: считается, что массивные планеты формируются на значительном расстоянии от звезды, однако некоторые из них оказываются на чрезвычайно тесных орбитах. Существующие модели миграции планет… [усечено]",
+      "published": "2026-12-04T16:36:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "33946533c8886b3f",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Qualcomm is working on a dedicated AI chip for phones and tablets, here's when it's coming",
+      "link": "https://www.gsmarena.com/qualcomm_is_working_on_a_dedicated_ai_chip_for_phones_and_tablets_heres_when_its_coming-news-75776.php",
+      "normalized_link": "https://www.gsmarena.com/qualcomm_is_working_on_a_dedicated_ai_chip_for_phones_and_tablets_heres_when_its_coming-news-75776.php",
+      "summary": "Qualcomm's Snapdragon 8 Elite Extreme Gen 6 chipset, which debuted in September, already puts a lot of emphasis on on-device AI. Now the company's CEO, Cristiano Amon, has revealed that Qualcomm will announce a dedicated AI coprocessor at Mobile World Congress in March. Speaking at the UBS Global Technology and AI Conference earlier this week, Amon said the chip will work as a coprocessor for phones and tablets. He described it as a very small chip, small enough to sit in the palm of… [усечено]",
+      "published": "2026-12-04T16:33:02Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "57f6134f53bf7b0d",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Mistral представила Crashtral — модель для прогнозирования деформации автомобилей при столкновениях",
+      "link": "https://www.ixbt.com/news/2026/12/04/mistral-predstavila-crashtral-model-dlia-prognozirovaniia-deformacii-avtomobilei-pri-stolknoveniiax.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/mistral-predstavila-crashtral-model-dlia-prognozirovaniia-deformacii-avtomobilei-pri-stolknoveniiax.html",
+      "summary": "Stellantis уже проверяет модель на собственных данных об авариях, а открытые веса планируется выпустить в январе 2027 года Французская компания Mistral представила Crashtral — модель искусственного интеллекта для прогнозирования поведения автомобиля при лобовом столкновении. Она рассчитывает, как будет деформироваться вся конструкция машины, за несколько секунд. Для сравнения: традиционное компьютерное моделирование одной аварии может занимать несколько часов, а наиболее подробные… [усечено]",
+      "published": "2026-12-04T15:47:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "0eea25bf78ff120d",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Учёные создали проводники из фосфида ниобия шириной всего 6 нм, сопротивление которых снижается по мере уменьшения размеров",
+      "link": "https://www.ixbt.com/news/2026/12/04/ucenye-sozdali-provodniki-iz-fosfida-niobiia-sirinoi-vsego-6-nm-soprotivlenie-kotoryx-snizaetsia-po-mere-umenseniia-razmerov.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/ucenye-sozdali-provodniki-iz-fosfida-niobiia-sirinoi-vsego-6-nm-soprotivlenie-kotoryx-snizaetsia-po-mere-umenseniia-razmerov.html",
+      "summary": "Материал может помочь решить одну из главных проблем дальнейшей миниатюризации микросхем Учёные из Стэнфордского университета* изготовили нанопровода из фосфида ниобия (NbP), которые демонстрируют необычное свойство: чем меньше их ширина, тем ниже электрическое сопротивление. У традиционных металлических проводников, включая медь, всё наоборот. Результат может помочь решить проблему, которая ограничивает производительность современных процессоров: соединительные провода между… [усечено]",
+      "published": "2026-12-04T15:38:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "de8eb39e2331b178",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "South Korean minister nominee slammed for calling Singaporeans world’s ‘filthiest people’",
+      "link": "https://www.scmp.com/week-asia/politics/article/3376927/south-korean-minister-nominee-slammed-calling-singaporeans-worlds-filthiest-people",
+      "normalized_link": "https://www.scmp.com/week-asia/politics/article/3376927/south-korean-minister-nominee-slammed-calling-singaporeans-worlds-filthiest-people",
+      "summary": "A South Korean minister nominee has been criticised over his past comments referring to Singaporeans of various races as “the filthiest people in the world”, with an opposition lawmaker in Seoul calling for his resignation. Interior Minister nominee Han Jun-ho was working as an announcer at broadcaster MBC when he made the controversial remarks during an interview in 2011 with an in-house blog run by the company’s public relations department, according to a report by the Korea… [усечено]",
+      "published": "2026-12-04T15:01:46Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "58966a3dad073081",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Австралия приостановила согласование дата-центра Anthropic стоимостью A$32 млрд",
+      "link": "https://www.ixbt.com/news/2026/12/04/avstraliia-priostanovila-soglasovanie-data-centra-anthropic-stoimostiu-a32-mlrd.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/avstraliia-priostanovila-soglasovanie-data-centra-anthropic-stoimostiu-a32-mlrd.html",
+      "summary": "Власти штата Квинсленд отложили решение о строительстве одного из крупнейших вычислительных комплексов страны на 60 рабочих дней. Проект столкнулся с вопросами о потреблении электроэнергии и воды, а также с массовым сопротивлением местных жителей Правительство австралийского штата Квинсленд распорядилось приостановить рассмотрение проекта Western Downs Digital Park стоимостью A$32 млрд (около 21,3 млрд долларов США). Региональный совет Western Downs должен отложить решение на 60… [усечено]",
+      "published": "2026-12-04T14:59:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "2ab3d3df3e37c5af",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Геомагнитные бури по-разному меняют плотность атмосферы и тормозят спутники: одни резко повышают плотность атмосферы, другие надолго меняют орбиты",
+      "link": "https://www.ixbt.com/news/2026/12/04/geomagnitnye-buri-po-raznomu-meniaiut-plotnost-atmosfery-i-tormoziat-sputniki-odni-rezko-povysaiut-plotnost-atmosfery-drugie-nadolgo-meniaiut-orbity.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/geomagnitnye-buri-po-raznomu-meniaiut-plotnost-atmosfery-i-tormoziat-sputniki-odni-rezko-povysaiut-plotnost-atmosfery-drugie-nadolgo-meniaiut-orbity.html",
+      "summary": "Анализ 278 событий за 14 лет показал три типа возмущений Европейское космическое агентство (ESA) представило результаты исследования, показавшего, почему разные геомагнитные бури создают неодинаковые условия для спутников на низкой околоземной орбите. Учёные проанализировали 278 бурь, произошедших в 2010–2024 годах, и выделили 3 типа возмущений, каждый из которых по-своему меняет плотность верхней атмосферы. Для этого использовались данные европейской миссии Swarm и совместных… [усечено]",
+      "published": "2026-12-04T14:54:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "5231c1c7a6b17fce",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Xiaomi 18 seemingly shows up on Geekbench confirming its chipset",
+      "link": "https://www.gsmarena.com/xiaomi_18_seemingly_shows_up_on_geekbench_confirming_its_chipset-news-75773.php",
+      "normalized_link": "https://www.gsmarena.com/xiaomi_18_seemingly_shows_up_on_geekbench_confirming_its_chipset-news-75773.php",
+      "summary": "Xiaomi revealed the design and camera specs of the upcoming Xiaomi 18 yesterday, and confirmed it will be unveiled in China later this month. Today a device with the model number M261DB, which is being rumored to be the vanilla Xiaomi 18, has shown up on Geekbench. It has been tested twice in Geekbench 7 so far. One run scored 3,267 in single-core and 10,563 in multi-core, the other 3,263 and 10,406. Both listings show the Snapdragon 8 Elite Gen 6 chipset, 16GB of RAM, and Android… [усечено]",
+      "published": "2026-12-04T14:06:02Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "120d1d79c1cbcb93",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "SCMP renews Kadin Indonesia deal to forge closer China-Indonesia business ties",
+      "link": "https://www.scmp.com/week-asia/economics/article/3376920/scmp-renews-kadin-indonesia-deal-forge-closer-china-indonesia-business-ties",
+      "normalized_link": "https://www.scmp.com/week-asia/economics/article/3376920/scmp-renews-kadin-indonesia-deal-forge-closer-china-indonesia-business-ties",
+      "summary": "The South China Morning Post on Friday renewed an agreement with the Indonesian Chamber of Commerce and Industry (Kadin Indonesia) to establish a platform to drive conversations between business leaders of Indonesia and China. Both parties aim to advance connectivity and information sharing by leveraging their networks – the SCMP’s international readership and Kadin Indonesia’s network of enterprises – as Beijing’s economic clout grows in Southeast Asia. The memorandum of understanding was...",
+      "published": "2026-12-04T13:23:03Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "90b096dcc6c960e7",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "vivo S70 series launch date is now official",
+      "link": "https://www.gsmarena.com/vivo_s70_series_launch_date_is_now_official-news-75774.php",
+      "normalized_link": "https://www.gsmarena.com/vivo_s70_series_launch_date_is_now_official-news-75774.php",
+      "summary": "vivo has confirmed the launch date of its S70 series in China, following the opening of blind pre-orders late last month. The company also shared a short teaser video on its social media channels, but kept the phones' designs under wraps. The vivo S70 series will debut in China on December 14, the company confirmed in a Weibo post. The lineup could include the standard vivo S70 and the S70 Flagship Edition, according to the post. The accompanying teaser video also shows one of the… [усечено]",
+      "published": "2026-12-04T13:01:03Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "f68bd242c42b945f",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Anthropic создаст в Индии лабораторию прикладного ИИ, которая будет заниматься разработкой решений для государственных услуг",
+      "link": "https://www.ixbt.com/news/2026/12/04/anthropic-sozdast-v-indii-laboratoriiu-prikladnogo-ii-kotoraia-budet-zanimatsia-razrabotkoi-resenii-dlia-gosudarstvennyx-uslug.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/anthropic-sozdast-v-indii-laboratoriiu-prikladnogo-ii-kotoraia-budet-zanimatsia-razrabotkoi-resenii-dlia-gosudarstvennyx-uslug.html",
+      "summary": "Небольшая команда местных инженеров будет разрабатывать решения совместно с индийскими ведомствами Anthropic объявила о создании в Индии лаборатории прикладного искусственного интеллекта. Местные инженеры будут работать непосредственно с государственными ведомствами, научными организациями и некоммерческими структурами, разрабатывая ИИ-решения для общественных услуг. Компания рассчитывает, что лаборатория начнёт работу в начале 2027 года. Одним из первых направлений может стать… [усечено]",
+      "published": "2026-12-04T13:01:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "28c98fb52f7e4ae8",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "BepiColombo готовится разделиться у Меркурия после восьми лет полёта",
+      "link": "https://www.ixbt.com/news/2026/12/04/bepicolombo-gotovitsia-razdelitsia-u-merkuriia-posle-vosmi-let-poleta.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/bepicolombo-gotovitsia-razdelitsia-u-merkuriia-posle-vosmi-let-poleta.html",
+      "summary": "9–10 декабря европейский MPO и японский Mio должны отделиться друг от друга и начать подготовку к самостоятельному изучению планеты После почти восьми лет полёта к Меркурию миссия BepiColombo готовится к одному из главных этапов прибытия: 9–10 декабря два научных аппарата должны отделиться друг от друга. Европейский Mercury Planetary Orbiter (MPO) и японский Mercury Magnetospheric Orbiter (Mio) продолжат работу самостоятельно и будут готовиться к научным наблюдениям планеты.… [усечено]",
+      "published": "2026-12-04T12:56:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "65692116d8dd3691",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "NASA покажет первые снимки телескопа «Нэнси Грейс Роман» 7 декабря",
+      "link": "https://www.ixbt.com/news/2026/12/04/nasa-pokazet-pervye-snimki-teleskopa-nensi-greis-roman-7-dekabria.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/nasa-pokazet-pervye-snimki-teleskopa-nensi-greis-roman-7-dekabria.html",
+      "summary": "Новая космическая обсерватория покажет панорамные изображения Вселенной, ради которых её создавали NASA представит первые изображения космического телескопа «Нэнси Грейс Роман» (Nancy Grace Roman) 7 декабря 2026 года. Трансляция начнётся в 23:30 по московскому времени в рамках ежегодной конференции Американского геофизического союза (AGU26) в Сан-Франциско. Снимки одновременно опубликуют на официальном сайте обсерватории. Первые изображения должны продемонстрировать главное… [усечено]",
+      "published": "2026-12-04T12:45:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "30e50dd5398e483d",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "The Western media of malice and the real axis of menace",
+      "link": "https://www.scmp.com/opinion/world-opinion/article/3376576/western-media-malice-and-real-axis-menace",
+      "normalized_link": "https://www.scmp.com/opinion/world-opinion/article/3376576/western-media-malice-and-real-axis-menace",
+      "summary": "There is a new “axis of malice”, at least according to The Economist. Its November 21 cover carries that phrase, obviously meant to evoke the “axis of evil”, the old and discredited term US president George W. Bush used to justify his disastrous war in Iraq. The subtitle reads “The four spoilers menacing the West”, and the graphic depicts four attack drones bearing the flags of North Korea, China, Iran and Russia. I am no military buff, but I have watched enough YouTube clips to know… [усечено]",
+      "published": "2026-12-04T12:30:10Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "fdd77aca8089d292",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "iPhone 20 Pro may get a 3D-printed titanium mid-frame",
+      "link": "https://www.gsmarena.com/iphone_20_pro_may_get_a_3dprinted_titanium_midframe-news-75768.php",
+      "normalized_link": "https://www.gsmarena.com/iphone_20_pro_may_get_a_3dprinted_titanium_midframe-news-75768.php",
+      "summary": "We've already heard that Apple may be bringing titanium back for its 20th-anniversary iPhone 20 Pro models, after switching to aluminum for the iPhone 17 Pro and iPhone 18 Pro. Today a tipster on Weibo says orders of titanium powder for delivery in 2027 have increased significantly, with Apple's anniversary phones listed as one expected use. He also guesses that the top three phone makers may all be testing the material. Last week, the same source claimed that the anniversary Pro… [усечено]",
+      "published": "2026-12-04T11:56:02Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "67f7e2c58cb636f4",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Thousands in Myanmar protest against Rohingya genocide ruling",
+      "link": "https://www.scmp.com/news/asia/southeast-asia/article/3376902/thousands-myanmar-protest-against-rohingya-genocide-ruling",
+      "normalized_link": "https://www.scmp.com/news/asia/southeast-asia/article/3376902/thousands-myanmar-protest-against-rohingya-genocide-ruling",
+      "summary": "Thousands of nationalist protesters marched through Myanmar’s two largest cities Friday, rallying against a ruling by the United Nations’ top court that the state perpetrated genocide on its Rohingya Muslim minority. Flying Myanmar flags through Yangon, a procession including ranks of robed monks began at a monastery near the country’s holiest Buddhist site, Shwedagon Pagoda, and ended at city hall bellowing the national anthem. Crowds organised by the “Patriotic Myanmar Monks’ Union” and...",
+      "published": "2026-12-04T11:15:07Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "8871a82d669eccde",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "itel launches card-sized feature phone Nano Pro with metal frame and Type-C charging",
+      "link": "https://www.gsmarena.com/itel_nano_pro_features_price_sale_date-news-75775.php",
+      "normalized_link": "https://www.gsmarena.com/itel_nano_pro_features_price_sale_date-news-75775.php",
+      "summary": "Most of you here may know itel as a smartphone brand, but it also offers feature phones, with the latest addition to the lineup being the Nano Pro. The itel Nano Pro is a card-sized compact feature phone with a metal frame, slim design, and an LED-backlit keypad with vibration feedback. It's a single-SIM 2G phone powered by MediaTek's MT6261D processor, with 4MB of RAM and 4MB of onboard storage, expandable to 32GB via a microSD card. It can store up to 1,000 contacts and 500 SMS.… [усечено]",
+      "published": "2026-12-04T10:53:02Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "6191e812fe07b070",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Уже с большой скидкой: первый в мире автомобиль с электрическим обогревом передних боковых стёкол Lada Azimut включили в программу льготного автокредитования",
+      "link": "https://www.ixbt.com/news/2026/12/04/uze-s-bolsoi-skidkoi-pervyi-v-mire-avtomobil-s-elektriceskim-obogrevom-perednix-bokovyx-stekol-lada-azimut-vkliucili-v-programmu-lgotnogo-avtokreditovaniia.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/uze-s-bolsoi-skidkoi-pervyi-v-mire-avtomobil-s-elektriceskim-obogrevom-perednix-bokovyx-stekol-lada-azimut-vkliucili-v-programmu-lgotnogo-avtokreditovaniia.html",
+      "summary": "Скидка 20% или около 400 тыс. рублей для Lada Azimut доступна медработникам и педагогам, людям с инвалидностью, участникам СВО Новый кроссовер Lada Azimut официально включили в перечень автомобилей, доступных для покупки по государственной программе льготного автокредитования. Azimut в комплектациях стоимостью до 2 млн рублей официально включен в список транспортных средств, покупка которых возможна с использованием государственной программы льготного кредитования. — АвтоВАЗ Источник… [усечено]",
+      "published": "2026-12-04T10:50:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "4d94f366bb7cd09d",
+      "source_id": "energy_today",
+      "source_name": "Energy Today",
+      "feed_url": "https://energytoday.pro/feed/",
+      "independence_group": "energy_today",
+      "dedupe_group": "ru_oil_gas",
+      "topics": [
+        "oil_gas",
+        "energy"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "В Германии 2/3 электроэнергии из ВИЭ и рекордные цены на электроэнергию",
+      "link": "https://energytoday.pro/novosti-rynka/v-germanii-2-3-elektroenergii-iz-vie-i-rekordnye-czeny-na-elektroenergiyu",
+      "normalized_link": "https://energytoday.pro/novosti-rynka/v-germanii-2-3-elektroenergii-iz-vie-i-rekordnye-czeny-na-elektroenergiyu",
+      "summary": "Доля возобновляемой энергии в производстве электроэнергии в Германии достигла рекордного уровня в третьем квартале года, составив 65,4% Да, экологи будет…",
+      "published": "2026-12-04T10:28:00Z",
+      "collected_at": "2026-12-05T03:18:34Z"
+    },
+    {
+      "publication_id": "491911378bda9ea0",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Гораздо тоньше, чем Apple Watch, и при этом работают в разы дольше. Первые ультратонкие часы Huawei Watch Air сразу стали хитом",
+      "link": "https://www.ixbt.com/news/2026/12/04/gorazdo-tonse-cem-apple-watch-i-pri-etom-rabotaiut-v-razy-dolse-pervye-ultratonkie-casy-huawei-watch-air-srazu-stali-xitom.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/gorazdo-tonse-cem-apple-watch-i-pri-etom-rabotaiut-v-razy-dolse-pervye-ultratonkie-casy-huawei-watch-air-srazu-stali-xitom.html",
+      "summary": "Одна единица продавалась каждые 1,5 секунды Ультратонкие смарт-часы Huawei стали настоящим хитом. За первые полдня продаж Watch Air было продано более 30 000 единиц, что стало новым рекордом продаж для новой серии смарт-часов Huawei. По состоянию на 14:00, эти 30 000 единиц представляют собой самый высокий показатель продаж за первый день для любой новой серии смарт-часов Huawei, а также самый успешный старт новой линейки продуктов. Часы успешно заняли первое место по продажам в… [усечено]",
+      "published": "2026-12-04T10:25:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "d6451a39faa5a19d",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Декабрьские Геминиды обещают один из лучших метеорных потоков года. NASA включило их в число главных астрономических событий декабря",
+      "link": "https://www.ixbt.com/news/2026/12/04/dekabrskie-geminidy-obeshhaiut-odin-iz-lucsix-meteornyx-potokov-goda-nasa-vkliucilo-ix-v-cislo-glavnyx-astronomiceskix-sobytii-dekabria.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/dekabrskie-geminidy-obeshhaiut-odin-iz-lucsix-meteornyx-potokov-goda-nasa-vkliucilo-ix-v-cislo-glavnyx-astronomiceskix-sobytii-dekabria.html",
+      "summary": "Пик ожидается в ночь с 13 на 14 декабря Один из самых зрелищных метеорных потоков года, Геминиды, достигнет максимума в ночь с 13 на 14 декабря. NASA включило его в число главных астрономических событий месяца. В этом году условия для наблюдений обещают быть особенно хорошими: молодая Луна зайдёт в начале вечера, поэтому её свет не будет сильно мешать видеть метеоры. Источник изображения: Kevin Key via Flickr (CC BY-NC-SA) Геминиды отличаются от большинства других метеорных потоков… [усечено]",
+      "published": "2026-12-04T10:19:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "0d6afc03ee6e6ed8",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Обнаружен необычный астероид, который делит орбиту с Венерой",
+      "link": "https://www.ixbt.com/news/2026/12/04/obnaruzen-neobycnyi-asteroid-kotoryi-delit-orbitu-s-veneroi.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/obnaruzen-neobycnyi-asteroid-kotoryi-delit-orbitu-s-veneroi.html",
+      "summary": "Объект 2026 LO4 движется в резонансе с Венерой: цикл его необычной орбиты занимает около 350 лет, а нынешняя конфигурация может сохраняться более 250 000 лет Астрономы описали необычный астероид 2026 LO4, который движется в резонансе 1:1 с Венерой и не пересекает орбиты ни Земли, ни Меркурия. По оценке авторов работы, его диаметр составляет около 600 метров. Это первый известный астероид, который сочетает близкую к орбите Венеры траекторию с относительно небольшим эксцентриситетом —… [усечено]",
+      "published": "2026-12-04T10:12:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "60c577ba9c2a1bde",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Новый фильтр Xiaomi за $140 удаляет 145 видов загрязнений и наполняет стакан за 2,8 секунды — уже в продаже в Китае",
+      "link": "https://www.ixbt.com/news/2026/12/04/novyi-filtr-xiaomi-za-140-udaliaet-145-vidov-zagriaznenii-i-napolniaet-stakan-za-28-sekundy-uze-v-prodaze-v-kitae.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/novyi-filtr-xiaomi-za-140-udaliaet-145-vidov-zagriaznenii-i-napolniaet-stakan-za-28-sekundy-uze-v-prodaze-v-kitae.html",
+      "summary": "Xiaomi обещает пять лет работы RO-картриджа Xiaomi представила новый фильтр для воды Mijia Water Purifier 3C 1000. Устройство поступило в продажу в Китае сегодня. Официальная цена составляет 1300 юаней ($195), но с учётом стартовой скидки и государственной субсидии его можно купить за 1000 юаней ($140). Источник изображения: Xiaomi (опубликовано ITHome) // https://www.ithome.com/1/037/031.htm В основе устройства лежит система обратного осмоса с 11 ступенями очистки. Производитель… [усечено]",
+      "published": "2026-12-04T10:08:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "a5936645d73a5261",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Tencent вступила в гонку математических прорывов: Модель Hy4 решил 64 открытые математические задачи, включая давние проблемы геометрии",
+      "link": "https://www.ixbt.com/news/2026/12/04/tencent-vstupila-v-gonku-matematiceskix-proryvov-model-hy4-resil-64-otkrytye-matematiceskie-zadaci-vkliucaia-davnie-problemy-geometrii.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/tencent-vstupila-v-gonku-matematiceskix-proryvov-model-hy4-resil-64-otkrytye-matematiceskie-zadaci-vkliucaia-davnie-problemy-geometrii.html",
+      "summary": "Модель самостоятельно справилась с 52 задачами, ещё 12 решила мультиагентная система HyProver. Tencent опубликовала полные решения, цепочки рассуждений ИИ и исходный код системы Китайская компания Tencent сообщила, что её открытая модель искусственного интеллекта Hy4 решила 52 математические задачи, а применение дополнительной мультиагентной системы HyProver позволило получить решения ещё для 12. Таким образом, общий результат составил 64 задачи, в том числе проблемы из области… [усечено]",
+      "published": "2026-12-04T10:05:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "839f00f3418410a4",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Книжку волонтёра перенесли в Max: как предъявить QR-код",
+      "link": "https://www.ixbt.com/news/2026/12/04/knizku-volontera-perenesli-v-max-kak-predieiavit-qr-kod.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/knizku-volontera-perenesli-v-max-kak-predieiavit-qr-kod.html",
+      "summary": "Новая возможность доступна более чем 10 млн добровольцев В мессенджере Max появилась возможность предъявлять электронную книжку волонтёра с помощью QR-кода. Для этого пользователю нужно открыть раздел «Цифровой ID», выбрать соответствующую карточку и показать код проверяющему. После сканирования можно подтвердить статус волонтёра. Об этом сообщила пресс-служба национального мессенджера. Источник изображения: Max // https://max.ru Новая возможность доступна более чем 10 млн… [усечено]",
+      "published": "2026-12-04T10:00:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "8bb0018831e9105f",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "700 тыс. рублей за 1 МГц. В России впервые за 12 лет могут поднять плату за радиочастоты для операторов связи",
+      "link": "https://www.ixbt.com/news/2026/12/04/700-tys-rublei-za-1-mgc-v-rossii-vpervye-za-12-let-mogut-podniat-platu-za-radiocastoty-dlia-operatorov-sviazi.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/700-tys-rublei-za-1-mgc-v-rossii-vpervye-za-12-let-mogut-podniat-platu-za-radiocastoty-dlia-operatorov-sviazi.html",
+      "summary": "И это может привести к подорожанию мобильной связи Минцифры планирует с 2027 года постепенно повышать плату за использование радиочастот. К 2031 году она должна вырасти в 2,7 раза — с нынешних 264 тысяч до 700 313 рублей в год за каждый мегагерц спектра. Проект приказа опубликован для обсуждения, сообщает «Ведомости». Источник изображения: ИИ Gemini // https://gemini.google.com/ Повышение будет проходить поэтапно. В 2027 году ставка составит 351 263 рубля за мегагерц, в 2028-м — 438… [усечено]",
+      "published": "2026-12-04T09:59:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "d2e72464d0c3b729",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Why Trump’s tariff ‘pressure tactic’ offers India slim gains at steep political cost",
+      "link": "https://www.scmp.com/week-asia/economics/article/3376888/why-trumps-tariff-pressure-tactic-offers-india-slim-gains-steep-political-cost",
+      "normalized_link": "https://www.scmp.com/week-asia/economics/article/3376888/why-trumps-tariff-pressure-tactic-offers-india-slim-gains-steep-political-cost",
+      "summary": "India is facing fresh pressure from US President Donald Trump to conclude a long-pending trade deal, but analysts say giving more concessions to secure lower tariffs could be politically and economically costly. US Trade Representative Jamieson Greer announced proposed tariffs on imports from 14 major trading partners, including India, the EU, China and Vietnam, on November 25. Washington has proposed reducing India’s duties from 25 per cent to 17 per cent if a trade deal can be… [усечено]",
+      "published": "2026-12-04T09:46:32Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "9bf15b1bb840143e",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "South Korea cuts ex-president Yoon’s jail term for drone flights to North",
+      "link": "https://www.scmp.com/news/asia/east-asia/article/3376877/south-korea-cuts-ex-president-yoons-jail-term-drone-flights-north",
+      "normalized_link": "https://www.scmp.com/news/asia/east-asia/article/3376877/south-korea-cuts-ex-president-yoons-jail-term-drone-flights-north",
+      "summary": "A South Korean appeal court on Friday cut former president Yoon Suk-yeol’s sentence by seven years for sending drones into North Korea to “manufacture” a crisis ahead of his disastrous martial law bid. Yoon is already in detention while he appeals against a separate life sentence for leading an insurrection with his martial law declaration in 2024. The drone flights, about two months before Yoon suspended civilian rule, sparked anger in Pyongyang, which also accused the South of dropping...",
+      "published": "2026-12-04T09:45:06Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "c337ccea37baa0da",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Цукерберг может выпустить смартфон быстрее, чем Маск. Компания готова заняться разработкой устройства",
+      "link": "https://www.ixbt.com/news/2026/12/04/cukerberg-mozet-vypustit-smartfon-bystree-cem-mask-kompaniia-gotova-zaniatsia-razrabotkoi-ustroistva.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/cukerberg-mozet-vypustit-smartfon-bystree-cem-mask-kompaniia-gotova-zaniatsia-razrabotkoi-ustroistva.html",
+      "summary": "Подробностей пока нет Компания Meta* Марка Цукерберга готова заняться разработкой устройства, похожего на смартфон, и возобновляет работу над аппаратными проектами, которые ранее были отложены. Эти шаги — часть масштабной реорганизации, в центре которой находится агент на базе искусственного интеллекта под названием Muse. Об этом сообщил Марк Гурман из Bloomberg. Технический директор Эндрю Босворт отметил, что появление Muse сделало более перспективными те продукты — в том числе… [усечено]",
+      "published": "2026-12-04T09:27:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "838a834dee1ce962",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Meta is considering a smartphone as part of its Muse hardware plans",
+      "link": "https://www.gsmarena.com/meta_is_considering_a_smartphone_as_part_of_its_muse_hardware_plans-news-75767.php",
+      "normalized_link": "https://www.gsmarena.com/meta_is_considering_a_smartphone_as_part_of_its_muse_hardware_plans-news-75767.php",
+      "summary": "Meta has spent years building a computing platform to cut its reliance on Apple and Google, investing heavily in AR and VR, and has shipped increasingly popular smart glasses. But it never managed to put together an ecosystem that could rival the big smartphone makers. Today, Bloomberg's Mark Gurman reports that Meta is now open to a \"smartphone-like\" device, with its Muse AI agent at its center. This week the company launched the $299 Muse Charm, which has a roughly 2-inch screen… [усечено]",
+      "published": "2026-12-04T09:14:02Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "71fbd0456b5f0a81",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "9070 мАч, Snapdragon 8 Elite Gen 5 и 185 Гц. Redmi K100 Pro и Redmi K100 Pro Max пользуются огромным спросом",
+      "link": "https://www.ixbt.com/news/2026/12/04/9070-mac-snapdragon-8-elite-gen-5-i-185-gc-redmi-k100-pro-i-redmi-k100-pro-max-polzuiutsia-ogromnym-sprosom.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/9070-mac-snapdragon-8-elite-gen-5-i-185-gc-redmi-k100-pro-i-redmi-k100-pro-max-polzuiutsia-ogromnym-sprosom.html",
+      "summary": "Это первые флагманы суббренда Xiaomi с миллионом активаций во второй половине 2026 Серия Redmi K100 Pro преодолела отметку в 1,25 млн активаций, став первым флагманским семейством суббренда Xiaomi, которому удалось достичь миллиона во второй половине 2026 года. Об этом сообщил Digital Chat Station. Результат примечателен и тем, что смартфоны продаются в относительно дорогом сегменте. Средняя цена Redmi K100 Pro превышает 3900 юаней (около 550 долларов), а Redmi K100 Pro Max — 4600… [усечено]",
+      "published": "2026-12-04T09:04:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "a6aa69c3231a0bdf",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Jensen Huang grilling, Kim state visit, China economy meeting",
+      "link": "https://www.scmp.com/plus/tech/tech-war/article/3376860/jensen-huang-grilling-kim-state-visit-china-economy-meeting",
+      "normalized_link": "https://www.scmp.com/plus/tech/tech-war/article/3376860/jensen-huang-grilling-kim-state-visit-china-economy-meeting",
+      "summary": "United States senators battered Nvidia chief executive Jensen Huang in three hours of public testimony on Thursday over his relationship with an alleged Chinese spy and security lapses that helped restricted artificial intelligence (AI) chips reach China. Huang told the Senate Banking Committee that he continued an affair with the alleged spy, Alice Huang, even after she came under suspicion for diverting high-end chips to China. He also said he didn’t believe he needed to report the...",
+      "published": "2026-12-04T09:00:14Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "ef37dab4e533129f",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "На снежные склоны с комфортом: «Яндекс Go» добавил трансферы к горнолыжным курортам",
+      "link": "https://www.ixbt.com/news/2026/12/04/na-sneznye-sklony-s-komfortom-iandeks-go-dobavil-transfery-k-gornolyznym-kurortam.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/na-sneznye-sklony-s-komfortom-iandeks-go-dobavil-transfery-k-gornolyznym-kurortam.html",
+      "summary": "Пассажиры могут заранее выбрать автомобиль, время подачи и условия перевозки лыжного снаряжения «Яндекс Go» запустил сервис бронирования трансферов к популярным горнолыжным курортам России. Путешественники могут заранее выбрать автомобиль с учётом стоимости поездки, времени подачи и возможности перевозки спортивного снаряжения. Создано в Grok для IXBT.com Заказать трансфер можно в девяти туристических направлениях: Архыз, Домбай, Манжерок, Чемал, Белокуриха, Шерегеш, Таштагол,… [усечено]",
+      "published": "2026-12-04T08:58:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "7d11747c8e4b6ca6",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Indonesia weighs new financial hub near Singapore after US firms show interest",
+      "link": "https://www.scmp.com/week-asia/economics/article/3376864/indonesia-weighs-new-financial-hub-near-singapore-after-us-firms-show-interest",
+      "normalized_link": "https://www.scmp.com/week-asia/economics/article/3376864/indonesia-weighs-new-financial-hub-near-singapore-after-us-firms-show-interest",
+      "summary": "Indonesia is considering setting up an international financial centre (IFC) near Singapore, in a bid to attract more global capital and leverage its neighbour’s reputation as an economic gateway. While the proximity could lead to spillover benefits for Jakarta, economists warned that investor confidence would need to be restored for such an IFC to take flight. At the New Asia Forum in Bali on Thursday, President Prabowo Subianto said Indonesia would consider opening its third IFC if investor...",
+      "published": "2026-12-04T08:57:09Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "e85b7a0c166dc215",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Optimus, подвинься: гуманоидный робот с 76 степенями свободы Xpeng Iron готов к выходу. Цена превысит 44 000 долларов",
+      "link": "https://www.ixbt.com/news/2026/12/04/optimus-podvinsia-gumanoidnyi-robot-s-76-stepeniami-svobody-xpeng-iron-gotov-k-vyxodu-cena-prevysit-44-000-dollarov.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/optimus-podvinsia-gumanoidnyi-robot-s-76-stepeniami-svobody-xpeng-iron-gotov-k-vyxodu-cena-prevysit-44-000-dollarov.html",
+      "summary": "Компания рассчитывает в перспективе зарабатывать на нём больше, чем на продаже автомобилей Глава Xpeng Хэ Сяопэн сообщил, что стоимость человекоподобного робота Iron на китайском рынке составит более 300 000 юаней (около 44 700 долларов). По его оценке, рентабельность этого направления может достигать 50%, а через три-пять лет доходы от продажи роботов способны превзойти выручку автомобильного бизнеса компании. Около 98% выпускаемых устройств планируется поставлять коммерческим… [усечено]",
+      "published": "2026-12-04T08:51:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "c4d31d3cb1e2376e",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Сбер запустил первый в мире ИИ-переводчик непрерывной русской жестовой речи",
+      "link": "https://www.ixbt.com/news/2026/12/04/sber-zapustil-pervyi-v-mire-ii-perevodcik-nepreryvnoi-russkoi-zestovoi-reci.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/sber-zapustil-pervyi-v-mire-ii-perevodcik-nepreryvnoi-russkoi-zestovoi-reci.html",
+      "summary": "Сейчас приложение доступно на Android, версия для iOS ожидается до конца года Сбер представил мобильное приложение « Мира », которое с помощью искусственного интеллекта переводит русский жестовый язык (РЖЯ) в текст и речь. Сервис распознаёт непрерывную последовательность жестов в режиме реального времени и позволяет глухим людям общаться со слышащими без помощи переводчика. Приложение уже бесплатно доступно на Android, а до конца 2026 года появится и на iOS. Создано в Grok для… [усечено]",
+      "published": "2026-12-04T08:35:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "2d05b1a545b3ec93",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Российский «Суперджет» получил отечественный «мозг»: навигация без спутников, связь, предупреждение столкновений и многое другое",
+      "link": "https://www.ixbt.com/news/2026/12/04/rossiiskii-superdzet-polucil-polucil-otecestvennyi-mozg-navigaciia-bez-sputnikov-sviaz-preduprezdenie-stolknovenii-i-mnogoe-drugoe.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/rossiiskii-superdzet-polucil-polucil-otecestvennyi-mozg-navigaciia-bez-sputnikov-sviaz-preduprezdenie-stolknovenii-i-mnogoe-drugoe.html",
+      "summary": "Комплекс включает более 20 новых систем Российский самолёт «Суперджет» получил новый комплекс бортового радиоэлектронного оборудования (БРЭО), созданный на отечественной элементной базе и программном обеспечении. Разработкой занимался концерн «Радиоэлектронные технологии» (КРЭТ), входящий в «Ростех». В состав комплекса вошли более 20 новых изделий и систем, отвечающих за навигацию, связь, управление полётом и безопасность лайнера. Одной из ключевых особенностей оборудования стала… [усечено]",
+      "published": "2026-12-04T08:35:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "011be93278c40d6c",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Маршрут без спутников: автомобили UMO оснастят инерциальной навигацией Яндекса",
+      "link": "https://www.ixbt.com/news/2026/12/04/marsrut-bez-sputnikov-avtomobili-umo-osnastiat-inercialnoi-navigaciei-iandeksa.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/marsrut-bez-sputnikov-avtomobili-umo-osnastiat-inercialnoi-navigaciei-iandeksa.html",
+      "summary": "Система позволит определять местоположение машины и продолжать движение по маршруту при потере спутникового сигнала — в том числе в тоннелях и подземных паркингах В электромобилях UMO 5 и гибридных кроссоверах UMO 8 до конца 2026 года появится система инерциальной навигации. Она позволит встроенному «Яндекс Навигатору» продолжать определять местоположение машины и прокладывать маршрут даже при потере спутникового сигнала. Об этом сообщила пресс-служба «Яндекс Электро». Источник… [усечено]",
+      "published": "2026-12-04T08:25:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "3114274a77797405",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Владелец Samsung Galaxy S23 установил свежее обновление One UI и получил зеленую полосу на экране",
+      "link": "https://www.ixbt.com/news/2026/12/04/samsung-galaxy-s23-i-s23-fe-mogut-polucit-zelenye-polosy-na-ekrane-posle-svezego-obnovleniia-one-ui.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/samsung-galaxy-s23-i-s23-fe-mogut-polucit-zelenye-polosy-na-ekrane-posle-svezego-obnovleniia-one-ui.html",
+      "summary": "Смартфону уже более трех лет, поэтому заменить экран не получится Пользователь Galaxy S23 по имени Самид Ликха (Samidh Leekha) опубликовал видеозапись , на которой на экране смартфона появляется вертикальная зелёная полоса после установки обновления One UI (версия не уточняется). Источник изображения: Изображение сгенерировано в Nano Banana 2 По его словам, до обновления дефекта не было. Пользователь также утверждает, что Samsung India отказалась бесплатно менять дисплей, поскольку… [усечено]",
+      "published": "2026-12-04T08:18:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "57effd306a63e9e6",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "iQOO tells the design story of the iQOO 16s",
+      "link": "https://www.gsmarena.com/iqoo_16s_vector_grey_design_story-news-75771.php",
+      "normalized_link": "https://www.gsmarena.com/iqoo_16s_vector_grey_design_story-news-75771.php",
+      "summary": "iQOO will launch the iQOO 16s in Malaysia and Russia next week, followed by India. iQOO Malaysia revealed that the iQOO 16s will come in Vector Grey and Shadow Black, while Russian retailers revealed its specs. Today, iQOO's Indian branch shared the design story of the iQOO 16s' Vector Grey model. The Vector Grey model's back panel features patterned cutouts. It's made of a single piece of cold-carved glass that underwent 33 precision cutting and polishing processes to create a 3D… [усечено]",
+      "published": "2026-12-04T08:11:02Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "9c35216eca64e8ca",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Впервые в истории нейросети научились создавать видео в Dolby Vision. Пионером стала Kling AI",
+      "link": "https://www.ixbt.com/news/2026/12/04/vpervye-v-istorii-neiroseti-naucilis-sozdavat-video-v-dolby-vision-pionerom-stala-kling-ai.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/vpervye-v-istorii-neiroseti-naucilis-sozdavat-video-v-dolby-vision-pionerom-stala-kling-ai.html",
+      "summary": "У создателей контента теперь больше свободы Компания Kling AI объявила о внедрении технологии Dolby Vision в свой сервис генерации видео с помощью искусственного интеллекта. По заявлению разработчиков, это первый случай интеграции Dolby Vision непосредственно в платформу для создания ИИ-видео. Теперь пользователи смогут выбирать соответствующий формат прямо в процессе генерации роликов. Источник изображения: UniverseIce // Kling AI //… [усечено]",
+      "published": "2026-12-04T08:10:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "265d20c9c7fc36c8",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "US$126m aid deal widens US-Philippine military alliance into economic partnership",
+      "link": "https://www.scmp.com/week-asia/economics/article/3376854/us126m-aid-deal-widens-us-philippine-military-alliance-economic-partnership",
+      "normalized_link": "https://www.scmp.com/week-asia/economics/article/3376854/us126m-aid-deal-widens-us-philippine-military-alliance-economic-partnership",
+      "summary": "Washington’s US$126 million aid deal with the Philippines signals a push to broaden their long-standing military alliance into an economic partnership, analysts say, with the funding lending substance to earlier investment pledges. The five-year agreement will support US-Philippine initiatives such as the Luzon Economic Corridor, while strengthening supply chains in strategic sectors such as critical minerals and digital technologies. While the deal does not constitute direct infrastructure...",
+      "published": "2026-12-04T08:04:17Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "460e285933074991",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Seoul hopes to land Unesco taekwondo heritage spot after North Korea wins one",
+      "link": "https://www.scmp.com/news/asia/east-asia/article/3376853/seoul-hopes-land-unesco-taekwondo-heritage-spot-after-north-korea-wins-one",
+      "normalized_link": "https://www.scmp.com/news/asia/east-asia/article/3376853/seoul-hopes-land-unesco-taekwondo-heritage-spot-after-north-korea-wins-one",
+      "summary": "South ⁠Korea is seeking recognition for ⁠taekwondo on Unesco’s list of ⁠intangible cultural heritage, the country’s ambassador to the UN cultural organisation said, after North Korea secured a listing for the traditional Korean martial art. Seoul’s Unesco ambassador Kim Ji-hee said in a statement that the country’s version ‌of taekwondo was “living heritage” practised in more than 200 countries and had been an official Olympic sport since the 2000 Sydney Games. Citing a Unesco committee’s...",
+      "published": "2026-12-04T08:03:37Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "1e6735533ff75b7b",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Starlink нового поколения со встроенным аккумулятором. SpaceX расширила возможности предзаказов на Mini 2",
+      "link": "https://www.ixbt.com/news/2026/12/04/starlink-novogo-pokoleniia-so-vstroennym-akkumuliatorom-spacex-rassirila-vozmoznosti-predzakazov-na-mini-2.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/starlink-novogo-pokoleniia-so-vstroennym-akkumuliatorom-spacex-rassirila-vozmoznosti-predzakazov-na-mini-2.html",
+      "summary": "Опубликовано новое видео SpaceX представила рекламный ролик нового портативного терминала Starlink Mini 2, главной особенностью которого стал собственный аккумулятор. Производитель называет его Starlink нового поколения. Источник изображения: Starlink // https://x.com/Starlink/status/2128572196725674488 Устройство позволяет пользоваться спутниковым интернетом вдали от электросети и рассчитано на путешествия, кемпинг и работу в местах без традиционной инфраструктуры связи. Встроенная… [усечено]",
+      "published": "2026-12-04T08:01:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "ff36d6331332e774",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Без iPhone и интернета: Сбер запустил оплату «Вжух» часами Apple Watch",
+      "link": "https://www.ixbt.com/news/2026/12/04/bez-iphone-i-interneta-sber-zapustil-oplatu-vzux-casami-apple-watch.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/bez-iphone-i-interneta-sber-zapustil-oplatu-vzux-casami-apple-watch.html",
+      "summary": "Сервис работает на терминалах Сбера и других банков, поддерживающих технологию Сбер запустил оплату покупок с помощью Apple Watch через технологию «Вжух». Теперь владельцы умных часов могут расплачиваться на кассах без смартфона, банковской карты и подключения к интернету. Для совершения платежа достаточно открыть приложение на часах и поднести их к терминалу. Источник изображения: ИИ ChatGPT // https://chatgpt.com Сервис работает на двух миллионах биометрических терминалов Сбера по… [усечено]",
+      "published": "2026-12-04T07:56:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "b4bf2063442f8482",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Не просто крупнейший завод по производству чипов, а самое большое здание в мире: Terafab показали вживую на видео",
+      "link": "https://www.ixbt.com/news/2026/12/04/ne-prosto-krupneisii-zavod-po-proizvodstvu-cipov-a-samoe-bolsoe-zdanie-v-mire-terafab-budet-vypuskat-1-mln-kremnievyx-plastin-v-mesiac.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/04/ne-prosto-krupneisii-zavod-po-proizvodstvu-cipov-a-samoe-bolsoe-zdanie-v-mire-terafab-budet-vypuskat-1-mln-kremnievyx-plastin-v-mesiac.html",
+      "summary": "Завод будет выпускать 1 млн кремниевых пластин в месяц Tesla раскрыла новые подробности проекта Terafab — гигантского комплекса по производству полупроводников, который компания развивает в Техасе совместно со SpaceX. Источник изображения: Tesla // https://x.com/Tesla/status/2128606123565748272 На предприятии Giga Texas установку производственного оборудования планируют начать в первой половине 2027 года. Первые тестовые чипы рассчитывают получить примерно в июне того же года, а… [усечено]",
+      "published": "2026-12-04T07:48:00Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "5c3f136c6d71df40",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Xiaomi 18 reportedly isn't coming to India",
+      "link": "https://www.gsmarena.com/xiaomi_18_reportedly_isnt_coming_to_india-news-75769.php",
+      "normalized_link": "https://www.gsmarena.com/xiaomi_18_reportedly_isnt_coming_to_india-news-75769.php",
+      "summary": "A few hours ago, Xiaomi officially revealed the design and camera specs for the upcoming Xiaomi 18, which is going to be unveiled in China later this month. It will of course join the already available Xiaomi 18 Pro and Xiaomi 18 Pro Max. A tipster on X has some bad news for you if you're interested in the Xiaomi 18 and are in India. Apparently, the phone will not be sold over there. It's unclear why, but past rumors have also said that the Xiaomi 18 Pro Max won't make it to India… [усечено]",
+      "published": "2026-12-04T07:07:02Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "32241a04b151dbbd",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Malaysian police arrest 13 mule account holders in sextortion crackdown",
+      "link": "https://www.scmp.com/news/asia/southeast-asia/article/3376832/malaysian-police-arrest-13-mule-account-holders-sextortion-crackdown",
+      "normalized_link": "https://www.scmp.com/news/asia/southeast-asia/article/3376832/malaysian-police-arrest-13-mule-account-holders-sextortion-crackdown",
+      "summary": "Malaysian police have arrested 13 suspected mule account holders in connection with sexual extortion cases involving losses amounting to 66,819 ringgit (US$15,938). Johor police chief Commissioner Ab Rahaman Arsad said the suspects, seven men and six women, all locals, were arrested during an operation dubbed “Ops Bugil” on Tuesday. “The operation was carried out in Johor, Melaka, Selangor, Kuala Lumpur, Pahang, Sarawak and Penang,” Ab Rahaman said in a statement. “Following the… [усечено]",
+      "published": "2026-12-04T06:48:51Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "d282475719bacf70",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Thailand faces familiar questions on gun control after deadly Suphan Buri mall attack",
+      "link": "https://www.scmp.com/week-asia/people/article/3376827/thailand-faces-familiar-questions-gun-control-after-deadly-suphan-buri-mall-attack",
+      "normalized_link": "https://www.scmp.com/week-asia/people/article/3376827/thailand-faces-familiar-questions-gun-control-after-deadly-suphan-buri-mall-attack",
+      "summary": "A disturbed young man, a gun and a fatal rampage – Thailand is once again confronting the depressingly familiar aftermath of another shooting in a nation where weapons are easily attainable. Stressed by university studies, a 20-year-old man allegedly took a pistol from his father’s locked drawer on Thursday afternoon, entered the Robinson mall in Suphan Buri, central Thailand, and opened fire, killing a pregnant woman and wounding a 10-year-old. The shooting spree was captured on the shopping...",
+      "published": "2026-12-04T06:04:29Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "a21dc0d36ddc0e8c",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Apple announces its 2026 App Store Award winners",
+      "link": "https://www.gsmarena.com/apple_announces_its_2026_app_store_award_winners-news-75770.php",
+      "normalized_link": "https://www.gsmarena.com/apple_announces_its_2026_app_store_award_winners-news-75770.php",
+      "summary": "Apple announced the finalists for this year's App Store Awards back in mid-November, and said the winners would follow in the coming weeks. Now, the company has named the 17 apps and games that made the cut from that list of 45, selected by App Store editors from around the world. Starting with the apps, (Not Boring) Camera is iPhone App of the Year - a colorful camera app with playful effects, designed to help you try more creative shooting techniques. It also works with Siri AI for… [усечено]",
+      "published": "2026-12-04T06:04:02Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "cb70f168d25bf04b",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Samsung Galaxy S27 series prices for Europe leak",
+      "link": "https://www.gsmarena.com/samsung_galaxy_s27_series_specs_and_pricing_details_leak-news-75764.php",
+      "normalized_link": "https://www.gsmarena.com/samsung_galaxy_s27_series_specs_and_pricing_details_leak-news-75764.php",
+      "summary": "Today a new leak has detailed the rumored specs and Greek prices for Samsung's upcoming Galaxy S27 series. The phones are said to be announced in February and go on sale at the end of the same month, later than some recent rumors of a January reveal. That would be similar to the timing of this year's Galaxy S26 series, which was announced in late February. The Galaxy S27 Ultra is rumored to have a 6.9-inch Dynamic LTPO AMOLED 2X screen with an improved Privacy Display. The upgrade is… [усечено]",
+      "published": "2026-12-04T05:02:02Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "994bc17c4bd24de2",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "What Philippine coffee tax outrage reveals about industry’s brewing woes",
+      "link": "https://www.scmp.com/week-asia/people/article/3376747/what-philippine-coffee-tax-outrage-reveals-about-industrys-brewing-woes",
+      "normalized_link": "https://www.scmp.com/week-asia/people/article/3376747/what-philippine-coffee-tax-outrage-reveals-about-industrys-brewing-woes",
+      "summary": "Joab Jorge, owner and head roaster of Dream Latte, a cafe in Bataan, about 135km (84 miles) northwest of Manila, has noticed the usual throngs of coffee-goers thinning out. Rising costs across the Philippines have forced his shop to raise prices, even as customers tighten their budgets. That pressure explains why Jorge was livid when a liquor industry executive proposed taxing coffee last week, citing younger Filipinos’ growing preference for the drink over alcohol. His anger was… [усечено]",
+      "published": "2026-12-04T05:00:14Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "5456aa5794d44a59",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Alleged OnePlus Turbo 7 appears on Geekbench, reveals its chipset",
+      "link": "https://www.gsmarena.com/alleged_oneplus_turbo_7_appears_on_geekbench_reveals_its_chipset-news-75760.php",
+      "normalized_link": "https://www.gsmarena.com/alleged_oneplus_turbo_7_appears_on_geekbench_reveals_its_chipset-news-75760.php",
+      "summary": "A OnePlus phone with the model number PYN110 has appeared in the Geekbench online database today, and the device is being rumored to be the vanilla Turbo 7. The phone actually appears in two Geekbench 7.1.0 runs, one scoring 1,145 in single-core and 3,725 in multi-core and the other 1,142 and 3,675, respectively. Both show a MediaTek MT6881 chipset, which matches the Dimensity 7500, with a CPU boasting four cores at 2.60GHz and four at 2.00GHz. The prototype in question has 12GB of… [усечено]",
+      "published": "2026-12-04T04:31:02Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "d596f0d273f775c4",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Fatal gold mine flood exposes why Indonesia’s crackdown is failing",
+      "link": "https://www.scmp.com/week-asia/politics/article/3376763/fatal-gold-mine-flood-exposes-why-indonesias-crackdown-failing",
+      "normalized_link": "https://www.scmp.com/week-asia/politics/article/3376763/fatal-gold-mine-flood-exposes-why-indonesias-crackdown-failing",
+      "summary": "A second deadly mining disaster this year in Indonesia’s West Java has laid bare the challenges facing President Prabowo Subianto’s administration in stamping out illegal mining. Analysts say factors perpetuating the activity include high profits, entrenched business networks and job scarcity. While Jakarta has stepped up efforts to curb an illicit industry that deprives the state of substantial revenue, observers warn that enforcement operations alone are unlikely to dismantle the wider...",
+      "published": "2026-12-04T04:00:18Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "aebdc8672737339b",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Sara Duterte rejects charges in ‘politicised’ impeachment trial",
+      "link": "https://www.scmp.com/news/asia/southeast-asia/article/3376798/philippines-sara-duterte-testifies-impeachment-trial-fight-political-future",
+      "normalized_link": "https://www.scmp.com/news/asia/southeast-asia/article/3376798/philippines-sara-duterte-testifies-impeachment-trial-fight-political-future",
+      "summary": "Philippine Vice-President Sara Duterte took the stand on Friday in an impeachment trial that she described as politicised and damaging, in a long-awaited appearance before a Senate court that could kill off her hopes of becoming president. Duterte, the front runner in opinion polls ahead of the 2028 election, rejected ‌the charge of amassing unexplained wealth while as vice-president and said the high-profile trial was part of “a pattern of political persecution”. Security was tight… [усечено]",
+      "published": "2026-12-04T03:19:02Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "1014174b0a6ed8de",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Omdia: wearable market rebounded in Q3, screen-less bands became the next big thing",
+      "link": "https://www.gsmarena.com/omdia_wearable_market_rebounded_in_q3_screenless_bands_became_the_next_big_thing-news-75756.php",
+      "normalized_link": "https://www.gsmarena.com/omdia_wearable_market_rebounded_in_q3_screenless_bands_became_the_next_big_thing-news-75756.php",
+      "summary": "The global wearable market has rebounded, reports Omdia. It had a rough start to the year with flat performance in the first quarter, then a 2% drop in the next quarter. But the third quarter brings a 2.9% increase year-on-year (YoY) to a total of 56.2 million units shipped across the three categories: basic bands, basic watches and smartwatches. Interestingly, the recent trend of screen-less bands has proven particularly popular – the likes of the Whoop band, the Fitbit Air, the… [усечено]",
+      "published": "2026-12-04T03:04:02Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "b3aa82a483fb28eb",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Mortgages, fraud, ghosts: South Korea’s housing trauma becomes horror hits",
+      "link": "https://www.scmp.com/news/asia/east-asia/article/3376791/mortgages-fraud-ghosts-south-koreas-housing-trauma-becomes-horror-hits",
+      "normalized_link": "https://www.scmp.com/news/asia/east-asia/article/3376791/mortgages-fraud-ghosts-south-koreas-housing-trauma-becomes-horror-hits",
+      "summary": "A young couple, one a customer service representative and the other a logistics centre worker, finally save enough money to rent a home together. But after falling victim to a rental deposit fraud scheme, they find themselves with nowhere to go except flats where a toilet sits right inside the entrance or next to the kitchen sink. The bizarre living conditions threaten the couple’s love, which had once made even simply breathing beside each other feel like happiness. This is the… [усечено]",
+      "published": "2026-12-04T02:07:13Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "0a21b3130ecf2453",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "North Korea’s money-printing spree deepens China trade reliance",
+      "link": "https://www.scmp.com/week-asia/economics/article/3376724/north-koreas-money-printing-spree-deepens-china-trade-reliance",
+      "normalized_link": "https://www.scmp.com/week-asia/economics/article/3376724/north-koreas-money-printing-spree-deepens-china-trade-reliance",
+      "summary": "North Korea’s push to reassert state control over its economy by raising workers’ wages roughly 20-fold has triggered sharp market inflation and a steep depreciation of its currency. A recent report by the Bank of Korea’s Economic Research Institute showed the average market price of rice from January to September reached 31,000 North Korean won per kilogram, more than five times that recorded three years earlier. The US dollar was trading at around 59,000 won, an increase of more… [усечено]",
+      "published": "2026-12-04T02:00:23Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "50a34e80d0e604d6",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Instagram stops recommending unlabeled realistic AI content",
+      "link": "https://www.gsmarena.com/instagram_stops_recommending_unlabeled_realistic_ai_content-news-75757.php",
+      "normalized_link": "https://www.gsmarena.com/instagram_stops_recommending_unlabeled_realistic_ai_content-news-75757.php",
+      "summary": "Instagram has been labeling AI-generated posts since 2024, either when creators disclose that they used AI or when it detects industry-standard signals that it was involved. Earlier this year, it also started testing an opt-in AI creator badge for accounts that frequently post this kind of content. Now the company is making unlabeled realistic AI content ineligible to appear in recommendations, and in some cases applying that same limit to the profiles that post it. The change is… [усечено]",
+      "published": "2026-12-04T01:31:02Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "e89f99a29972edf6",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Samsung's PlayConnect helps you stay in touch with gaming friends and game-related news",
+      "link": "https://www.gsmarena.com/samsungs_playconnect_helps_you_stay_in_touch_with_gaming_friends_and_gamerelated_news-news-75763.php",
+      "normalized_link": "https://www.gsmarena.com/samsungs_playconnect_helps_you_stay_in_touch_with_gaming_friends_and_gamerelated_news-news-75763.php",
+      "summary": "Samsung announced a brand-new feature that comes with One UI 9.5 and helps gamers stay connected and keep track of new game updates. It's called PlayConnect, although it was originally called PlayOn Agent in previous builds of the One UI 9.5 beta software. It's available for testing only on Galaxy S26 devices in South Korea, running One UI 9.5 beta. The PlayConnect feature works with select games and integrates them with some of Samsung's first-party apps that come pre-installed with… [усечено]",
+      "published": "2026-12-04T00:02:01Z",
+      "collected_at": "2026-12-05T03:18:51Z"
+    },
+    {
+      "publication_id": "7599c262b63c2088",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Why a higher snow leopard count does not mean the cats are safe",
+      "link": "https://www.scmp.com/week-asia/health-environment/article/3376725/why-higher-snow-leopard-count-does-not-mean-cats-are-safe",
+      "normalized_link": "https://www.scmp.com/week-asia/health-environment/article/3376725/why-higher-snow-leopard-count-does-not-mean-cats-are-safe",
+      "summary": "A new global assessment shows the estimated number of mature snow leopards has risen, but scientists warn the figure reflects better survey methods rather than a population recovery, as mounting threats push the elusive big cats towards danger. The International Union for Conservation of Nature (IUCN) estimates there are between 5,352 and 7,006 mature snow leopards worldwide in 2026, up from a previous range of 3,920 to 6,390. The big cats remain listed as “vulnerable” on the IUCN Red List of...",
+      "published": "2026-12-04T00:00:20Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "ae18748216c159ff",
+      "source_id": "energy_today",
+      "source_name": "Energy Today",
+      "feed_url": "https://energytoday.pro/feed/",
+      "independence_group": "energy_today",
+      "dedupe_group": "ru_oil_gas",
+      "topics": [
+        "oil_gas",
+        "energy"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Британский системный оператор лишился директора и нуждается в «изменениях»",
+      "link": "https://energytoday.pro/novosti-rynka/britanskij-sistemnyj-operator-lishilsya-direktora-i-nuzhdaetsya-v-izmeneniyah",
+      "normalized_link": "https://energytoday.pro/novosti-rynka/britanskij-sistemnyj-operator-lishilsya-direktora-i-nuzhdaetsya-v-izmeneniyah",
+      "summary": "В четверг генеральный директор государственного оператора энергетической системы Великобритании (NESO) Финтан Слай подал в отставку на фоне предупреждений о том,…",
+      "published": "2026-12-03T23:27:04Z",
+      "collected_at": "2026-12-05T03:18:34Z"
+    },
+    {
+      "publication_id": "f224f9d36d9d13d4",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "How India’s dream of great power taints relations with China",
+      "link": "https://www.scmp.com/opinion/asia-opinion/article/3376459/how-indias-dream-great-power-taints-relations-china",
+      "normalized_link": "https://www.scmp.com/opinion/asia-opinion/article/3376459/how-indias-dream-great-power-taints-relations-china",
+      "summary": "Two recent events have drawn heated discussion in India’s media. First, the leaders of China, Russia and the United States met in Shenzhen for their first-ever summit. Second, a Pakistani astronaut arrived at China’s space station aboard the Shenzhou-24 crewed spacecraft. Both relate to a debate in Indian society over the direction of foreign policy. India sees itself as a global power and world teacher. Its elites believe India must take part in global governance as a global power.… [усечено]",
+      "published": "2026-12-03T21:30:08Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "18ee9037af1fd901",
+      "source_id": "energy_today",
+      "source_name": "Energy Today",
+      "feed_url": "https://energytoday.pro/feed/",
+      "independence_group": "energy_today",
+      "dedupe_group": "ru_oil_gas",
+      "topics": [
+        "oil_gas",
+        "energy"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Будапешт будет готов остаться без российского газа к ноябрю следующего года",
+      "link": "https://energytoday.pro/novosti-rynka/budapesht-budet-gotov-ostatsya-bez-rossijskogo-gaza-k-noyabryu-sleduyushhego-goda",
+      "normalized_link": "https://energytoday.pro/novosti-rynka/budapesht-budet-gotov-ostatsya-bez-rossijskogo-gaza-k-noyabryu-sleduyushhego-goda",
+      "summary": "Об этом заявил министр экономического развития и энергетики Иштван Капитани. Технически, но это не цель, а диверсификация рисков. «В газовой…",
+      "published": "2026-12-03T18:27:16Z",
+      "collected_at": "2026-12-05T03:18:34Z"
+    },
+    {
+      "publication_id": "737d2927086cd267",
+      "source_id": "energy_today",
+      "source_name": "Energy Today",
+      "feed_url": "https://energytoday.pro/feed/",
+      "independence_group": "energy_today",
+      "dedupe_group": "ru_oil_gas",
+      "topics": [
+        "oil_gas",
+        "energy"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Honda будет производить в Индии электромобиль с ценей от ₽1,7 млн",
+      "link": "https://energytoday.pro/transport-i-infrastruktura/honda-budet-proizvodit-v-indii-elektromobil-s-czenej-ot-%e2%82%bd17-mln",
+      "normalized_link": "https://energytoday.pro/transport-i-infrastruktura/honda-budet-proizvodit-v-indii-elektromobil-s-czenej-ot-%e2%82%bd17-mln",
+      "summary": "Honda Cars India объявила о начале производства своего нового электрического внедорожника Alpha на заводе в Тапукаре. Автомобиль будет представлен сначала…",
+      "published": "2026-12-03T17:19:36Z",
+      "collected_at": "2026-12-05T03:18:34Z"
+    },
+    {
+      "publication_id": "614ac0f00d463ecc",
+      "source_id": "energy_today",
+      "source_name": "Energy Today",
+      "feed_url": "https://energytoday.pro/feed/",
+      "independence_group": "energy_today",
+      "dedupe_group": "ru_oil_gas",
+      "topics": [
+        "oil_gas",
+        "energy"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Электросети Финляндии не справляются в подключением ЦОДов",
+      "link": "https://energytoday.pro/novosti-rynka/elektroseti-finlyandii-ne-spravlyayutsya-v-podklyucheniem-czodov",
+      "normalized_link": "https://energytoday.pro/novosti-rynka/elektroseti-finlyandii-ne-spravlyayutsya-v-podklyucheniem-czodov",
+      "summary": "После внесения изменений в законодательство центры обработки данных смогут быстрее подключаться к электросети в районах с обильным производством электроэнергии и…",
+      "published": "2026-12-03T15:45:56Z",
+      "collected_at": "2026-12-05T03:18:34Z"
+    },
+    {
+      "publication_id": "b443e365374cb967",
+      "source_id": "energy_today",
+      "source_name": "Energy Today",
+      "feed_url": "https://energytoday.pro/feed/",
+      "independence_group": "energy_today",
+      "dedupe_group": "ru_oil_gas",
+      "topics": [
+        "oil_gas",
+        "energy"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Hyundai Engineering планирует построить и управлять сетью из 250 000 зарядных станций для электромобилей по всей Южной Корее к 2035 году",
+      "link": "https://energytoday.pro/transport-i-infrastruktura/hyundai-engineering-planiruet-postroit-i-upravlyat-setyu-iz-250-000-zaryadnyh-stanczij-dlya-elektromobilej-po-vsej-yuzhnoj-koree-k-2035-godu",
+      "normalized_link": "https://energytoday.pro/transport-i-infrastruktura/hyundai-engineering-planiruet-postroit-i-upravlyat-setyu-iz-250-000-zaryadnyh-stanczij-dlya-elektromobilej-po-vsej-yuzhnoj-koree-k-2035-godu",
+      "summary": "В прошлом месяце компания приобрела сеть станций быстрой зарядки E-Pit у HMG, а также корейскую компанию Korea Electric Vehicle Charging…",
+      "published": "2026-12-03T15:15:41Z",
+      "collected_at": "2026-12-05T03:18:34Z"
+    },
+    {
+      "publication_id": "1913a95fae9a61ee",
+      "source_id": "energy_today",
+      "source_name": "Energy Today",
+      "feed_url": "https://energytoday.pro/feed/",
+      "independence_group": "energy_today",
+      "dedupe_group": "ru_oil_gas",
+      "topics": [
+        "oil_gas",
+        "energy"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Рост цен на электроэнергию в Европе ставит неудобные вопросы о выгоде EV",
+      "link": "https://energytoday.pro/transport-i-infrastruktura/rost-czen-na-elektroenergiyu-v-evrope-stavit-neudobnye-voprosy-o-vygode-ev",
+      "normalized_link": "https://energytoday.pro/transport-i-infrastruktura/rost-czen-na-elektroenergiyu-v-evrope-stavit-neudobnye-voprosy-o-vygode-ev",
+      "summary": "Период снижения выработки ВИЭ в Европе продолжается. Сегодня в Нидерландах для домохозяйств с тарифом, привязанным к биржевой цене, кВт·ч достигал…",
+      "published": "2026-12-03T15:06:04Z",
+      "collected_at": "2026-12-05T03:18:34Z"
+    },
+    {
+      "publication_id": "31c866bab95bbb34",
+      "source_id": "energy_today",
+      "source_name": "Energy Today",
+      "feed_url": "https://energytoday.pro/feed/",
+      "independence_group": "energy_today",
+      "dedupe_group": "ru_oil_gas",
+      "topics": [
+        "oil_gas",
+        "energy"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Армения заинтересована возможностью строительства новой АЭС по формату, аналогичному Казахстанскому проекту",
+      "link": "https://energytoday.pro/novosti-rynka/armeniya-zainteresovana-vozmozhnostyu-stroitelstva-novoj-aes-po-formatu-analogichnomu-kazahstanskomu-proektu",
+      "normalized_link": "https://energytoday.pro/novosti-rynka/armeniya-zainteresovana-vozmozhnostyu-stroitelstva-novoj-aes-po-formatu-analogichnomu-kazahstanskomu-proektu",
+      "summary": "«Я сказал, что мы заинтересованы в строительстве АЭС в формате, как в Казахстане, где АЭС строит международный консорциум*. Мы серьезно…",
+      "published": "2026-12-03T15:04:40Z",
+      "collected_at": "2026-12-05T03:18:34Z"
+    },
+    {
+      "publication_id": "e35109cb25014828",
+      "source_id": "energy_today",
+      "source_name": "Energy Today",
+      "feed_url": "https://energytoday.pro/feed/",
+      "independence_group": "energy_today",
+      "dedupe_group": "ru_oil_gas",
+      "topics": [
+        "oil_gas",
+        "energy"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "В Латвии обязали АЗС транслировать цены регулятору в момент изменения",
+      "link": "https://energytoday.pro/novosti-rynka/v-latvii-obyazali-azs-translirovat-czeny-regulyatoru-v-moment-izmeneniya",
+      "normalized_link": "https://energytoday.pro/novosti-rynka/v-latvii-obyazali-azs-translirovat-czeny-regulyatoru-v-moment-izmeneniya",
+      "summary": "Сейм Литвы обязал автозаправочные станции страны публиковать цены на топливо в режиме реального времени с января 2027 года. В четверг…",
+      "published": "2026-12-03T15:04:15Z",
+      "collected_at": "2026-12-05T03:18:34Z"
+    },
+    {
+      "publication_id": "e4a7bd2bedfb85b2",
+      "source_id": "eia_today",
+      "source_name": "EIA — Today in Energy",
+      "feed_url": "https://www.eia.gov/rss/todayinenergy.xml",
+      "independence_group": "eia",
+      "dedupe_group": "eia_us_energy",
+      "topics": [
+        "oil_gas",
+        "energy"
+      ],
+      "tier": 1,
+      "reliability": "high",
+      "title": "Natural gas generation set summer record as renewables gained market share",
+      "link": "https://www.eia.gov/todayinenergy/detail.php?id=68564",
+      "normalized_link": "https://www.eia.gov/todayinenergy/detail.php?id=68564",
+      "summary": "U.S. electric power sector generation reached a record high this summer (June–September), in part because record-high temperatures led to increased space cooling demand. Increases in generation from natural gas and renewables met the elevated demand.",
+      "published": "2026-12-03T14:00:00Z",
+      "collected_at": "2026-12-05T03:18:34Z"
+    },
+    {
+      "publication_id": "4fc3f25a224fc142",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Thai mall shooting: gunman kills pregnant woman, injures boy",
+      "link": "https://www.scmp.com/news/asia/southeast-asia/article/3376771/thai-mall-shooting-gunman-kills-pregnant-woman-injures-boy",
+      "normalized_link": "https://www.scmp.com/news/asia/southeast-asia/article/3376771/thai-mall-shooting-gunman-kills-pregnant-woman-injures-boy",
+      "summary": "A gunman opened fire in a shopping centre in Thailand on Thursday, killing a pregnant woman and wounding a 10-year-old child, a first responder said. The 20-year-old suspect was arrested in the mall in Suphan Buri province north of Bangkok, with senior police official Thongchai Kiatsutee saying that “from our initial talks with him, he was stressed out about family problems and that led to the shooting”. The 26-year-old woman, who was two months pregnant, died in hospital after being… [усечено]",
+      "published": "2026-12-03T13:55:55Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "b0f6f1ee8646532a",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Indonesia rights group urges restraint after deadly Papua riots",
+      "link": "https://www.scmp.com/news/asia/southeast-asia/article/3376768/indonesia-rights-group-urges-restraint-after-deadly-papua-riots",
+      "normalized_link": "https://www.scmp.com/news/asia/southeast-asia/article/3376768/indonesia-rights-group-urges-restraint-after-deadly-papua-riots",
+      "summary": "Indonesia’s human rights commission urged restraint on Thursday following the deaths of at least 13 people, including a policeman, in riots linked to the independence ambitions of the country’s easternmost Papua island. Violence has been reported in Papua and elsewhere in Indonesia in recent days following an attack on a university residence in Kendari on Sulawesi island. The residence was set alight on Tuesday, killing one student from Papua and injuring several others, according to… [усечено]",
+      "published": "2026-12-03T13:42:29Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "97fbb1fcf967d259",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "How Modi paired women’s quotas with a map redraw in India to box in rivals",
+      "link": "https://www.scmp.com/week-asia/politics/article/3376755/how-modi-paired-womens-quotas-map-redraw-india-box-rivals",
+      "normalized_link": "https://www.scmp.com/week-asia/politics/article/3376755/how-modi-paired-womens-quotas-map-redraw-india-box-rivals",
+      "summary": "Indian Prime Minister Narendra Modi has gained a political reprieve with a parliamentary victory that could reshape electoral representation in the world’s largest democracy, even as his government grapples with mounting youth discontent over jobs and the rising cost of living. India’s upper house on Thursday approved sweeping reforms to expand parliamentary seats by roughly half, redraw electoral boundaries and pave the way for women to occupy a third of legislative seats. The move sets the...",
+      "published": "2026-12-03T11:53:05Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "00dd8bdee4f3e85e",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "An AI crocodile picture in Singapore sparked alarm and jail time – what are other cases?",
+      "link": "https://www.scmp.com/week-asia/health-environment/article/3376754/ai-crocodile-picture-singapore-sparked-alarm-and-jail-time-what-are-other-cases",
+      "normalized_link": "https://www.scmp.com/week-asia/health-environment/article/3376754/ai-crocodile-picture-singapore-sparked-alarm-and-jail-time-what-are-other-cases",
+      "summary": "A man whose AI-generated crocodile image caused Singapore authorities to halt water activities and launch a search for the non-existent animal was sentenced to five weeks’ jail on Thursday. Myanmar national Ye Lin, 30, used Gemini to add a crocodile to a photo he had taken at Pandan Reservoir on August 20, CNA reported. The work permit holder, then a landscaper for a contractor with the national water agency PUB, claimed he had seen a crocodile at the reservoir and showed his colleague the...",
+      "published": "2026-12-03T11:45:44Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "36ba8001cca05503",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Indonesia’s Prabowo warns of more firings in anti-corruption drive, defends tough reforms",
+      "link": "https://www.scmp.com/week-asia/people/article/3376742/indonesias-prabowo-defends-tough-reforms-warns-more-firings-anti-corruption-drive",
+      "normalized_link": "https://www.scmp.com/week-asia/people/article/3376742/indonesias-prabowo-defends-tough-reforms-warns-more-firings-anti-corruption-drive",
+      "summary": "Indonesia’s President Prabowo Subianto on Thursday mounted the strongest defence yet of his policies, including explaining his recent spate of firings of top officials, even as he warned that more such moves were on the cards. More than two years at the helm had taught him to put aside personal feelings and come down hard on officials to weed out corruption and inefficiency, he said. “I have fired a four-star police general. I don’t know how many others will follow. Maybe six, or… [усечено]",
+      "published": "2026-12-03T10:20:59Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "d14824bb15139b7f",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Kim state visit underscores rebound in China-North Korea ties",
+      "link": "https://www.scmp.com/plus/news/china/diplomacy/article/3376735/kim-state-visit-underscores-rebound-china-north-korea-ties",
+      "normalized_link": "https://www.scmp.com/plus/news/china/diplomacy/article/3376735/kim-state-visit-underscores-rebound-china-north-korea-ties",
+      "summary": "North Korean leader Kim Jong-un completed his first state visit to China on Thursday, having reached an agreement with Chinese President Xi Jinping to further deepen relations between the two nations. “It is the primary task of my country and a firm choice of the party and the republic to strengthen and develop North Korea-China ties,” Kim told Xi on Tuesday, according to North Korean news agency KCNA. The two leaders met again the following day before Kim left for North Korea on his armoured...",
+      "published": "2026-12-03T09:37:08Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "a7de81552fe6fc50",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Malaysia sounds ‘Mossad’ alarm, but is it really the target?",
+      "link": "https://www.scmp.com/week-asia/politics/article/3376732/malaysia-sounds-mossad-alarm-it-really-target",
+      "normalized_link": "https://www.scmp.com/week-asia/politics/article/3376732/malaysia-sounds-mossad-alarm-it-really-target",
+      "summary": "Malaysia has stepped up security along its northern border and in waters off its east coast after Prime Minister Anwar Ibrahim warned of a surge in operations by Israel’s Mossad spy agency in neighbouring countries. Security analysts have questioned whether Israeli-linked land deals in Thailand are evidence of espionage, saying past cases in Kuala Lumpur suggest Israel’s focus is on people linked to Hamas. Speaking in Penang on Sunday, Anwar claimed Mossad was operating from bases in...",
+      "published": "2026-12-03T09:32:06Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "57c1fa1be20bc824",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "‘China risk’ won’t halt Southeast Asia’s data centre boom",
+      "link": "https://www.scmp.com/opinion/asia-opinion/article/3376672/china-risk-wont-halt-southeast-asias-data-centre-boom",
+      "normalized_link": "https://www.scmp.com/opinion/asia-opinion/article/3376672/china-risk-wont-halt-southeast-asias-data-centre-boom",
+      "summary": "Nowhere is the geopolitical fallout from the Nvidia spying scandal more apparent than in Southeast Asia’s booming data centre market. On November 16, the US Commerce Department announced new rules aimed at closing one of the biggest loopholes in America’s export control regime. The workaround had allowed Chinese hyperscalers and artificial intelligence (AI) labs to access advanced memory chips remotely by renting computing power from data centres and cloud providers overseas. In a sign of the...",
+      "published": "2026-12-03T08:30:08Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "2f806133cfcabdf2",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "South Korean tourists grab luxury goods in Japan as weak yen stretches wallets",
+      "link": "https://www.scmp.com/news/asia/east-asia/article/3376713/south-korean-tourists-grab-luxury-goods-japan-weak-yen-stretches-wallets",
+      "normalized_link": "https://www.scmp.com/news/asia/east-asia/article/3376713/south-korean-tourists-grab-luxury-goods-japan-weak-yen-stretches-wallets",
+      "summary": "June Kim, an office worker in her early 30s, makes at least four trips to Japan each year, usually to Tokyo, for both work and leisure. When she travelled on business in November, the weak yen persuaded her to stay an extra week, turning a work trip into an extended shopping holiday. “The yen has been so weak lately that I decided to extend my stay. I finally bought some of the high-priced things I’d had my eye on for a while, and even made a special trip to an outlet mall,” she… [усечено]",
+      "published": "2026-12-03T08:00:56Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "05ec93a7a66f91a4",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "‘Prudent’ Cambodia delays UN least developed country exit for firmer trade footing",
+      "link": "https://www.scmp.com/week-asia/economics/article/3376711/prudent-cambodia-delays-un-least-developed-country-exit-firmer-trade-footing",
+      "normalized_link": "https://www.scmp.com/week-asia/economics/article/3376711/prudent-cambodia-delays-un-least-developed-country-exit-firmer-trade-footing",
+      "summary": "Cambodia’s decision to delay graduation from the UN’s least developed country (LDC) category until 2029 is a pragmatic move to shield its economy from global uncertainties, analysts say, warning that US tariffs pose a greater threat than the eventual loss of preferential trade treatment. They urge Phnom Penh to use the extra time to diversify its export markets, strengthen economic resilience and brace for stiffer global competition – despite being better-positioned for graduation than...",
+      "published": "2026-12-03T08:00:06Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "1d01a8f35928ef6a",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Japan boosts counterstrike with harder-to-intercept missiles at Hokkaido base",
+      "link": "https://www.scmp.com/news/asia/east-asia/article/3376683/japan-boosts-counterstrike-harder-intercept-missiles-hokkaido-base",
+      "normalized_link": "https://www.scmp.com/news/asia/east-asia/article/3376683/japan-boosts-counterstrike-harder-intercept-missiles-hokkaido-base",
+      "summary": "The defence ministry said on Thursday that long-range missiles with counterstrike capabilities will be deployed at a Ground Self-Defence Force base in Hokkaido on December 11 as Japan strengthens its defences. The deployment of the Type-25 Hyper Velocity Gliding Projectile at Camp Kamifurano comes as the country ramps up its capability to strike enemy bases in self-defence, a major shift within the bounds of its pacifist constitution. The ministry said in a plan released last year that the...",
+      "published": "2026-12-03T06:40:07Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "886c43ab44f7bad7",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Promise of high pay pulls some rescued Malaysians back into scam hubs",
+      "link": "https://www.scmp.com/news/asia/southeast-asia/article/3376679/promise-high-pay-pulls-some-rescued-malaysians-back-scam-hubs",
+      "normalized_link": "https://www.scmp.com/news/asia/southeast-asia/article/3376679/promise-high-pay-pulls-some-rescued-malaysians-back-scam-hubs",
+      "summary": "Lucrative pay continues to draw some Malaysians to overseas scam syndicates despite having been rescued two or three times, according to Foreign Minister Mohamad Hasan. Mohamad said police were now interviewing Malaysians brought home to establish whether they had fallen victim to job scams or had knowingly gone abroad to work for the syndicates. “We cannot simply assume that all of them have been cheated. There have been two or three cases where police found that they had gone there… [усечено]",
+      "published": "2026-12-03T05:39:51Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "96aff482aba773eb",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "‘Betrayal of trust’: paper leak scandal rocks Malaysia’s SPM exam",
+      "link": "https://www.scmp.com/week-asia/people/article/3376670/betrayal-trust-paper-leak-scandal-rocks-malaysias-spm-exam",
+      "normalized_link": "https://www.scmp.com/week-asia/people/article/3376670/betrayal-trust-paper-leak-scandal-rocks-malaysias-spm-exam",
+      "summary": "More than 400,000 Malaysian students have been forced to retake six subjects in the national school-leaving examination after three teachers allegedly leaked question papers in a security breach that officials called a “betrayal of trust”. Mathematics, history, biology, business studies, science and physics papers for the Malaysian Certificate of Education (SPM) were compromised in the incident linked to an exam strongroom in the northern state of Perak, affecting 420,828 registered...",
+      "published": "2026-12-03T04:42:32Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    },
+    {
+      "publication_id": "12b97ec8296f1ebd",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Philippines’ Sara Duterte tipped to deliver ‘drag-me-to-hell’ speech at impeachment trial",
+      "link": "https://www.scmp.com/week-asia/people/article/3376664/philippines-sara-duterte-tipped-deliver-drag-me-hell-speech-impeachment-trial",
+      "normalized_link": "https://www.scmp.com/week-asia/people/article/3376664/philippines-sara-duterte-tipped-deliver-drag-me-hell-speech-impeachment-trial",
+      "summary": "Philippine Vice-President Sara Duterte-Carpio is set to testify on Friday in an impeachment trial that could determine her political fate and drastically alter power dynamics in the country. Analysts believe the 48-year-old daughter of former leader Rodrigo Duterte will use her testimony before a nationwide audience to attack President Ferdinand Marcos Jnr and political allies deemed to have abandoned her. Duterte-Carpio would deliver a “drag-me-to-hell kind of speech”, lawyer and political...",
+      "published": "2026-12-03T04:10:18Z",
+      "collected_at": "2026-12-05T03:18:52Z"
+    }
+  ]
+}
