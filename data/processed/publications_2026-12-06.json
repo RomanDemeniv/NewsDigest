@@ -1,0 +1,1874 @@
+{
+  "schema_version": 1,
+  "publications": [
+    {
+      "publication_id": "923203818078b834",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "South Korean minister nominee apologises over ‘dirtiest’ Singaporeans comment",
+      "link": "https://www.scmp.com/news/asia/east-asia/article/3376998/south-korean-minister-nominee-apologises-over-dirtiest-singaporeans-comment",
+      "normalized_link": "https://www.scmp.com/news/asia/east-asia/article/3376998/south-korean-minister-nominee-apologises-over-dirtiest-singaporeans-comment",
+      "summary": "South Korea’s nominee for interior minister apologised on Sunday for past comments describing Singapore as home to the world’s “dirtiest races”. Lawmaker Han Jun-ho, a former television anchor, was nominated by President Lee Jae Myung to lead the ministry responsible for public safety and policies supporting foreign residents. Local media reported on Friday that Han made the remarks about Singapore during a 2011 interview with a blog run by broadcaster MBC. “Singapore is home to people of...",
+      "published": "2026-12-06T02:35:03Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "527208faf13041c9",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "В Ugreen подсчитали: новый походный адаптер Nexode на 65 Вт работает более чем в 200 странах — у него четыре встроенные вилки",
+      "link": "https://www.ixbt.com/news/2026/12/06/v-ugreen-podscitali-novyi-poxodnyi-adapter-nexode-na-65-vt-rabotaet-bolee-cem-v-200-stranax-u-nego-cetyre-vstroennye-vilki.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/06/v-ugreen-podscitali-novyi-poxodnyi-adapter-nexode-na-65-vt-rabotaet-bolee-cem-v-200-stranax-u-nego-cetyre-vstroennye-vilki.html",
+      "summary": "И три порта USB Компания Ugreen представила на международном рынке универсальное зарядное устройство Nexode 65W Universal Travel Charger (X575). Адаптер оснащён четырьмя встроенными типами вилок — американской, европейской, британской и австралийской. Чтобы переключиться между ними, достаточно повернуть нижнюю часть корпуса. Источник изображения: Ugreen Store на Amazon // https://www.amazon.com/dp/B0HMHQBNVQ?lv=shuf&tag=nbcnewsnet-20&channelId=1&plpRedirect=mhFallback Устройство… [усечено]",
+      "published": "2026-12-06T02:01:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "dec8e1420826d6ce",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "ИИ Claude диагностировал неисправность автомобиля по двухминутной аудиозаписи",
+      "link": "https://www.ixbt.com/news/2026/12/06/ii-claude-diagnostiroval-neispravnost-avtomobilia-po-dvuxminutnoi-audiozapisi.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/06/ii-claude-diagnostiroval-neispravnost-avtomobilia-po-dvuxminutnoi-audiozapisi.html",
+      "summary": "Механик подтвердил «диагноз» Владелец автомобиля услышал странный низкий гул во время движения и решил выяснить его причину с помощью искусственного интеллекта. Пользователь Reddit под ником poetry_in_shm рассказал на форуме, что записал двухминутное аудио во время поездки на скорости около 32 км/ч, а затем загрузил его в Claude. Источник изображения: ИИ Gemini // https://gemini.google.com/ Владелец описал звук как низкое пульсирующее гудение. Claude, работавший на модели Opus 5.5… [усечено]",
+      "published": "2026-12-06T01:53:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "2fbb21121fa59de8",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Физики придумали, как усиливать сигналы для квантового интернета без квантовой памяти",
+      "link": "https://www.ixbt.com/news/2026/12/06/fiziki-pridumali-kak-usilivat-signaly-dlia-kvantovogo-interneta-bez-kvantovoi-pamiati.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/06/fiziki-pridumali-kak-usilivat-signaly-dlia-kvantovogo-interneta-bez-kvantovoi-pamiati.html",
+      "summary": "Передавать квантовые данные на большие расстояния станет проще Исследователи из австралийского Университета Гриффита разработали способ усиления квантовых сигналов в оптоволоконных сетях без использования ячеек долговременной квантовой памяти. По словам учёных, это может упростить создание глобального квантового интернета и снизить стоимость его инфраструктуры. Источник изображения: ИИ Gemini // https://gemini.google.com/ Одна из главных проблем квантовой связи — постепенное… [усечено]",
+      "published": "2026-12-06T01:46:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "dcce744f4f6936d6",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Магнит без внешнего поля: учёные обнаружили необычный вид магнетизма, который может изменить электронику",
+      "link": "https://www.ixbt.com/news/2026/12/06/magnit-bez-vnesnego-polia-ucenye-obnaruzili-neobycnyi-vid-magnetizma-kotoryi-mozet-izmenit-elektroniku.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/06/magnit-bez-vnesnego-polia-ucenye-obnaruzili-neobycnyi-vid-magnetizma-kotoryi-mozet-izmenit-elektroniku.html",
+      "summary": "Физики экспериментально подтвердили необычный магнетизм, предсказанный всего три года назад Международная группа исследователей получила экспериментальные подтверждения существования необычной формы магнетизма — так называемого p-волнового магнетизма. Его особенность заключается в том, что магнитные моменты атомов закручиваются по спирали, но при этом материал не создаёт внешнего магнитного поля. Открытие может помочь в разработке новых типов микросхем, магнитной памяти и… [усечено]",
+      "published": "2026-12-06T01:40:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "67d0e64e99773550",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Настоящий монстр автономности от Honor — Honor Power 3 получит батарею на 14 000 мА·ч",
+      "link": "https://www.ixbt.com/news/2026/12/06/nastoiashhii-monstr-avtonomnosti-ot-honor-honor-power-3-polucit-batareiu-na-14-000-mac.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/06/nastoiashhii-monstr-avtonomnosti-ot-honor-honor-power-3-polucit-batareiu-na-14-000-mac.html",
+      "summary": "Емкость больше, чем у многих пауэрбанков В Сети появились новые подробности о смартфоне Honor Power 3. По данным китайского инсайдера Fixed Focus Digital, новинка получит аккумулятор ёмкостью 14 000 мА·ч и платформу D8550 Ultra. Очевидно, речь о SoC MediaTek Dimensity 8550 Ultra. То есть производительность будет на уровне нынешних субфлагманов. Источник изображения: Honor/ИИ Gemini // https://www.honor.com/cn/phones/honor-power2/ Инсайдер также ранее сообщал, что дизайн смартфона… [усечено]",
+      "published": "2026-12-06T01:30:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "d4ecac681e010dfb",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Крупнейшую плавучую ветроэлектростанцию в мире построят у берегов Шотландии: 265 турбин обеспечат электричеством 6 млн домов",
+      "link": "https://www.ixbt.com/news/2026/12/06/krupneisuiu-plavucuiu-vetroelektrostanciiu-v-mire-postroiat-u-beregov-sotlandii-265-turbin-obespecat-elektricestvom-6-mln-domov.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/06/krupneisuiu-plavucuiu-vetroelektrostanciiu-v-mire-postroiat-u-beregov-sotlandii-265-turbin-obespecat-elektricestvom-6-mln-domov.html",
+      "summary": "Мощность составит 3,6 ГВт Правительство Шотландии одобрило строительство крупной плавучей ветроэлектростанции Ossian в Северном море, примерно в 80 км от побережья Абердиншира. После завершения проект сможет вырабатывать до 3,6 ГВт электроэнергии — этого, по оценкам разработчиков, хватит для обеспечения электричеством до шести миллионов домов в год. Источник изображения: ИИ Gemini // https://gemini.google.com/ Ветропарк займёт территорию около 858 км². На ней планируется установить… [усечено]",
+      "published": "2026-12-06T01:17:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "f754d100ed53674d",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Как Land Cruiser, только для Луны: Toyota показала вездеход Lunar Cruiser",
+      "link": "https://www.ixbt.com/news/2026/12/06/kak-land-cruiser-tolko-dlia-luny-toyota-pokazala-vezdexod-lunar-cruiser.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/06/kak-land-cruiser-tolko-dlia-luny-toyota-pokazala-vezdexod-lunar-cruiser.html",
+      "summary": "Lunar Cruiser стал ближе к серии Toyota представила новые изображения пилотируемого лунного вездехода Lunar Cruiser. Их показали 4 декабря на симпозиуме Space Exploration Symposium 2026. Компания разрабатывает машину совместно с Японским агентством аэрокосмических исследований (JAXA). Обновленные изображения отражают прогресс проекта. Источник изображения: Toyota // https://global.toyota/en/mobility/technology/lunarcruiser/20261204.html Lunar Cruiser — герметичный ровер,… [усечено]",
+      "published": "2026-12-06T00:55:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "6b0c8580021cb76f",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Все 6 двигателей Raptor 3 отработали минуту: SpaceX провела полный прожиг Starship S43",
+      "link": "https://www.ixbt.com/news/2026/12/06/vse-6-dvigatelei-raptor-3-otrabotali-minutu-spacex-provela-polnyi-prozig-starship-s43.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/06/vse-6-dvigatelei-raptor-3-otrabotali-minutu-spacex-provela-polnyi-prozig-starship-s43.html",
+      "summary": "Запуск корабля может состояться через две недели SpaceX успешно провела огневое испытание корабля Starship S43, предназначенного для 16-го испытательного полёта. Во время теста одновременно работали все шесть двигателей. Прожиг продолжался около минуты и, судя по предварительным данным, прошёл штатно. Источник изображения: SpaceX // https://x.com/SpaceX/status/2129052493070123304 После испытания корабль отправят обратно на производственную площадку для завершающей подготовки к… [усечено]",
+      "published": "2026-12-06T00:43:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "2647e3ad0bbe5dfb",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Илон Маск срочно ищет ускорители Nvidia GB300 для Grok",
+      "link": "https://www.ixbt.com/news/2026/12/06/ilon-mask-srocno-ishhet-uskoriteli-nvidia-gb300-dlia-grok.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/06/ilon-mask-srocno-ishhet-uskoriteli-nvidia-gb300-dlia-grok.html",
+      "summary": "Но оборудование «на бумаге» не подходит Илон Маск заявил, что SpaceX срочно требуется дополнительная вычислительная мощность для запуска ИИ-модели Grok. Компания готова арендовать серверы с ускорителями Nvidia GB300, которые уже введены в эксплуатацию. Это позволит направить всю свободную мощность суперкомпьютера Colossus 2 на обучение моделей, а не на их работу с пользовательскими запросами. Источник изображения: Nvidia // https://www.nvidia.com/en-us/data-center/gb300-nvl72/… [усечено]",
+      "published": "2026-12-06T00:30:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "7b5f108f5a41300e",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Китай завершил испытания поезда CR450, который разгоняется до 453 км/ч",
+      "link": "https://www.ixbt.com/news/2026/12/06/kitai-zaversil-ispytaniia-poezda-cr450-kotoryi-razgoniaetsia-do-453-kmc.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/06/kitai-zaversil-ispytaniia-poezda-cr450-kotoryi-razgoniaetsia-do-453-kmc.html",
+      "summary": "Это будет самый быстрый в мире поезд из числа серийных составов на обычных железнодорожных колёсах Китай завершил основные испытания нового высокоскоростного поезда CR450, который после выхода на маршруты может стать самым быстрым в мире среди серийных пассажирских поездов на обычных железнодорожных колёсах. Его плановая эксплуатационная скорость составит 400 км/ч, а во время испытаний состав, по сообщениям китайских СМИ, разгонялся до 453 км/ч. Источник изображения: China Railway… [усечено]",
+      "published": "2026-12-06T00:18:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "7c807405a29dd8df",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Физики нашли способ отражать свет не в пространстве, а во времени",
+      "link": "https://www.ixbt.com/news/2026/12/06/fiziki-nasli-sposob-otrazat-svet-ne-v-prostranstve-a-vo-vremeni.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/06/fiziki-nasli-sposob-otrazat-svet-ne-v-prostranstve-a-vo-vremeni.html",
+      "summary": "Зеркало не понадобилось Физики впервые экспериментально продемонстрировали временное отражение света на оптических частотах. В отличие от привычного отражения от зеркала или границы двух материалов, здесь свет меняет направление не из-за препятствия в пространстве, а вследствие резкого изменения свойств среды, через которую он распространяется. Источник изображения: ИИ Gemini // https://gemini.google.com/ Обычное отражение возникает, когда свет встречает границу материалов с разными… [усечено]",
+      "published": "2026-12-06T00:09:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "2aabbbc6bcbd00f7",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Instagram is rolling out a recommendation-free feed for US teens",
+      "link": "https://www.gsmarena.com/instagram_is_rolling_out_a_recommendationfree_feed_for_us_teens-news-75789.php",
+      "normalized_link": "https://www.gsmarena.com/instagram_is_rolling_out_a_recommendationfree_feed_for_us_teens-news-75789.php",
+      "summary": "Instagram brought back its chronological Following feed in 2022, showing only posts from accounts you follow with the newest first, but there was no way to make it the default, so you'd still land on the algorithm-based Home feed every time you opened the app. Now US teens are getting a version of it for both Home and Reels, and this time it can be made the default. If a teen's account is supervised, their parent or guardian can set the Following feed as the default experience every… [усечено]",
+      "published": "2026-12-06T00:08:02Z",
+      "collected_at": "2026-12-06T03:07:53Z"
+    },
+    {
+      "publication_id": "927a024e297af8a3",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "India’s drone makers race to build a home-grown attack fleet",
+      "link": "https://www.scmp.com/week-asia/politics/article/3376898/indias-drone-makers-race-build-home-grown-attack-fleet",
+      "normalized_link": "https://www.scmp.com/week-asia/politics/article/3376898/indias-drone-makers-race-build-home-grown-attack-fleet",
+      "summary": "India’s security forces have been closely watching the lighter, faster and cheaper drones changing modern warfare, from the Strait of Hormuz to Ukraine’s front lines against Russia. Tensions with neighbouring Pakistan, which is expanding its own drone arsenal, have only sharpened that focus. The Indian Army plans to buy 540 indigenous jet-powered kamikaze drones under a 20 billion-rupee (US$220 million) programme, with 11 home-grown manufacturers taking part in trials for what will be the...",
+      "published": "2026-12-06T00:00:12Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "a06ce5712a40069d",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "13 портов, зарядка ноутбука мощностью 120 Вт и три 4K-экрана: Ugreen обновила док-станцию Revodok Pro",
+      "link": "https://www.ixbt.com/news/2026/12/06/13-portov-zariadka-noutbuka-moshhnostiu-120-vt-i-tri-4k-ekrana-ugreen-obnovila-dok-stanciiu-revodok-pro.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/06/13-portov-zariadka-noutbuka-moshhnostiu-120-vt-i-tri-4k-ekrana-ugreen-obnovila-dok-stanciiu-revodok-pro.html",
+      "summary": "И она относительно недорогая — $110 Ugreen выпустила обновлённую док-станцию Revodok Pro 85425. Как и предшественница CM681, она имеет 13 портов, но получила несколько улучшений, включая более мощную зарядку и скоростной Ethernet. Источник изображения: Ugreen Store на Amazon // https://www.amazon.com/dp/B0GQ4LSB3H?lv=shuf&tag=nbcnewsnet-20&channelId=1&plpRedirect=mhFallback Главное нововведение — поддержка питания мощностью до 140 Вт на входе и зарядки подключённого ноутбука… [усечено]",
+      "published": "2026-12-05T23:58:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "5d0b327ebc84191e",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "У Китая появился свой турбовентиляторный двигатель с тягой 9 тонн — это аналог российского ПД-8 для «Суперджета»",
+      "link": "https://www.ixbt.com/news/2026/12/06/u-kitaia-poiavilsia-svoi-turboventiliatornyi-dvigatel-s-tiagoi-9-tonn-eto-analog-rossiiskogo-pd-8-dlia-superdzeta.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/06/u-kitaia-poiavilsia-svoi-turboventiliatornyi-dvigatel-s-tiagoi-9-tonn-eto-analog-rossiiskogo-pd-8-dlia-superdzeta.html",
+      "summary": "Двигатель получил интеллектуальную систему управления Китайская корпорация авиационных двигателей (AECC) представила новый турбовентиляторный двигатель средней тяги на международной авиакосмической выставке Airshow China. Силовая установка полностью создана в Китае. Заявленная тяга базовой версии составляет около 9000 кгс, а в зависимости от модификации может варьироваться от 8000 до 10 000 кгс. Судя по опубликованным данных, это аналог российского двигателя ПД-8, используемого в… [усечено]",
+      "published": "2026-12-05T23:42:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "6238664bb9f73a3d",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Впервые Volkswagen начинает поставлять машины китайской сборки в Северную Америку. Первая модель — Lamando GTS — в Мексике в 2,5 раза дороже, чем в КНР",
+      "link": "https://www.ixbt.com/news/2026/12/06/vpervye-volkswagen-nacinaet-postavliat-masiny-kitaiskoi-sborki-v-severnuiu-ameriku-pervaia-model-lamando-gts-v-meksike-v-25-raza-doroze-cem-v-knr.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/06/vpervye-volkswagen-nacinaet-postavliat-masiny-kitaiskoi-sborki-v-severnuiu-ameriku-pervaia-model-lamando-gts-v-meksike-v-25-raza-doroze-cem-v-knr.html",
+      "summary": "Volkswagen Lamando GTS в Мексике, но пока не в США Volkswagen начал продажи китайского лифтбэка Lamando GTS в Мексике. Это первый случай, когда концерн экспортирует легковой автомобиль китайского производства на рынок Северной Америки. Первая партия машин уже отправлена из Китая мексиканским дилерам. В США модель пока не появится из-за высоких пошлин на китайские автомобили и ограничений на импорт китайских технологий. Источник изображения: Volkswagen //… [усечено]",
+      "published": "2026-12-05T23:31:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "a9dddc9a0b49747c",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Qualcomm придумала, как заставить смартфон перегреваться еще быстрее: новый ИИ-чип с потреблением 8 Вт разогревает смартфон до критической температуры за 86 секунд",
+      "link": "https://www.ixbt.com/news/2026/12/06/qualcomm-pridumala-kak-zastavit-smartfon-peregrevatsia-eshhe-bystree-novyi-ii-cip-s-potrebleniem-8-vt-razogrevaet-smartfon-do-kriticeskoi-temperatury-za-86-sekund.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/06/qualcomm-pridumala-kak-zastavit-smartfon-peregrevatsia-eshhe-bystree-novyi-ii-cip-s-potrebleniem-8-vt-razogrevaet-smartfon-do-kriticeskoi-temperatury-za-86-sekund.html",
+      "summary": "CPN3050 добавит в смартфоны память уровня HBM Qualcomm разрабатывает отдельный ИИ-чип для смартфонов, который получит собственную высокоскоростную память. По данным Notebookcheck, это будет ускоритель CPN3050 (кодовое название — Firewheel). Сама Qualcomm, как утверждается, описывает пропускную способность его встроенной памяти как сопоставимую с HBM — памятью, которую обычно используют в мощных ускорителях и видеокартах. Источник изображения: ИИ Gemini // https://gemini.google.com/ В… [усечено]",
+      "published": "2026-12-05T23:20:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "f8e8014cf7df41f2",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Неубиваемые умные часы с экраном AMOLED, возможностью погружения на глубину 45 метров, IP69 и офлайн-навигацией за $210. Представлены Kospet Tank T5 и Tank M5",
+      "link": "https://www.ixbt.com/news/2026/12/06/neubivaemye-umnye-casy-s-ekranom-amoled-vozmoznostiu-pogruzeniia-na-glubinu-45-metrov-ip69-i-oflain-navigaciei-za-210-predstavleny-kospet-tank-t5-i-tank-m5.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/06/neubivaemye-umnye-casy-s-ekranom-amoled-vozmoznostiu-pogruzeniia-na-glubinu-45-metrov-ip69-i-oflain-navigaciei-za-210-predstavleny-kospet-tank-t5-i-tank-m5.html",
+      "summary": "По сути, одни и те же умные часы, различаются они только экранами, габаритами и массой Компания Kospet представила две новые модели защищённых умных часов — Tank T5 и Tank M5. Они пришли на смену моделям Tank T4 и M4 и получили практически одинаковую начинку, но отличаются дизайном и формой дисплея. Kospet Tank T5 // Источник изображения: Kospet // https://kospet.com/products/kospet-tank-t5-smartwatch Tank T5 выполнены в классическом круглом корпусе и оснащены 1,43-дюймовым экраном… [усечено]",
+      "published": "2026-12-05T23:06:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "6a3670cd24acdd57",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "SpaceX получила гигантские топливные баки для Starship (их сделали в Индии)",
+      "link": "https://www.ixbt.com/news/2026/12/06/spacex-polucila-gigantskie-toplivnye-baki-dlia-starship-ix-sdelali-v-indii.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/06/spacex-polucila-gigantskie-toplivnye-baki-dlia-starship-ix-sdelali-v-indii.html",
+      "summary": "43 метра в длину и 1500 кубометров объёма Индийская компания INOXCVA поставила SpaceX первые два гигантских криогенных резервуара для наземной инфраструктуры ракеты Starship. Это крупнейшие горизонтальные вакуумно-изолированные ёмкости для ракетного топлива, изготовленные на заводе. Каждый бак имеет длину около 43 метров, объём примерно 1500 кубометров и массу порядка 400 тонн. Источник изображения: ИИ Gemini // https://gemini.google.com/ Резервуары предназначены для хранения… [усечено]",
+      "published": "2026-12-05T22:48:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "ab37fd781265d5da",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "SpaceX меняет географию производства Starlink — производство «тарелок» спутниковой связи могут наладить во Вьетнаме",
+      "link": "https://www.ixbt.com/news/2026/12/06/spacex-meniaet-geografiiu-proizvodstva-starlink-proizvodstvo-tarelok-sputnikovoi-sviazi-mogut-naladit-vo-vetname.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/06/spacex-meniaet-geografiiu-proizvodstva-starlink-proizvodstvo-tarelok-sputnikovoi-sviazi-mogut-naladit-vo-vetname.html",
+      "summary": "Вероятно, речь идет о сборке систем для международного рынка, а производство в США сохранится для внутреннего рынка SpaceX рассматривает Вьетнам как одну из ключевых площадок своей глобальной производственной сети. Компания намерена наладить в стране выпуск оборудования для спутникового интернета Starlink и использовать её в качестве экспортного центра для поставок на международные рынки. Источник изображения: Starlink //… [усечено]",
+      "published": "2026-12-05T22:38:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "921cc513fd397d02",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Lada Azimut разобрали до винтика — нашли китайские детали и японские подушки безопасности",
+      "link": "https://www.ixbt.com/news/2026/12/06/lada-azimut-razobrali-do-vintika-nasli-kitaiskie-detali-i-iaponskie-poduski-bezopasnosti.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/06/lada-azimut-razobrali-do-vintika-nasli-kitaiskie-detali-i-iaponskie-poduski-bezopasnosti.html",
+      "summary": "Azimut — действительно новый уровень для Lada В Сети появился ролик с разборкой новейшего кроссовера Lada Azimut до винтика — выполнил это «Клубный сервис». Как рассказал ведущий Илья Свиридов, автомобиль обошёлся почти в 2,5 млн рублей, то есть куплен Azimut в максимальной комплектации, с 1,8-литровым мотором и вариатором. Источник изображения: Клубный сервис, скриншот // https://www.youtube.com/watch?v=0Uepoq9Dtgs При осмотре разобранного кузова автор отметил аккуратную прокладку… [усечено]",
+      "published": "2026-12-05T22:27:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "697801fa51d33d42",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "В США готовят к запуску портативный ядерный реактор Kaleidos — он должен выдать 1 МВт тепловой мощности",
+      "link": "https://www.ixbt.com/news/2026/12/06/v-ssa-gotoviat-k-zapusku-portativnyi-iadernyi-reaktor-kaleidos-on-dolzen-vydat-1-mvt-teplovoi-moshhnosti.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/06/v-ssa-gotoviat-k-zapusku-portativnyi-iadernyi-reaktor-kaleidos-on-dolzen-vydat-1-mvt-teplovoi-moshhnosti.html",
+      "summary": "На полной мощности он должен проработать не менее 150 часов Американская компания Radiant получила разрешение Министерства энергетики США (DOE) на подготовку к запуску своего компактного ядерного реактора Kaleidos. Испытания пройдут в Национальной лаборатории Айдахо (INL). Следующий этап — загрузка ядерного топлива, после которой начнётся программа из пяти этапов, рассчитанная на проверку установки вплоть до полной мощности. Источник изображения: Radiant COO Tori Shivanandan в… [усечено]",
+      "published": "2026-12-05T22:05:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "6150e6f0dba9f9a4",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Nikon releases Z70 APS-C camera with 41MP sensor with 120fps burst capture",
+      "link": "https://www.gsmarena.com/nikon_releases_z70_apsc_camera_with_41mp_sensor_with_120fps_burst_capture-news-75787.php",
+      "normalized_link": "https://www.gsmarena.com/nikon_releases_z70_apsc_camera_with_41mp_sensor_with_120fps_burst_capture-news-75787.php",
+      "summary": "Nikon has announced the Z70, the company's latest mirrorless hybrid camera that prioritizes high resolution stills with fast continuous capture, while also including RAW video capture. The Nikon Z70 has a new 41MP APS-C (or DX in old Nikon parlance) back-illuminated CMOS sensor, which Nikon claims is the world's highest resolution for a sensor in this size. The sensor is capable of a fast readout, resulting in approximately 120fps burst capture with auto focus, allowing you to… [усечено]",
+      "published": "2026-12-05T21:06:02Z",
+      "collected_at": "2026-12-06T03:07:53Z"
+    },
+    {
+      "publication_id": "e52d2a1d3a595baf",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Вышло ПО ZeroHook, которое без всякого разгона может увеличить производительность в играх вплоть до 34%",
+      "link": "https://www.ixbt.com/news/2026/12/05/vyslo-po-zerohook-kotoroe-bez-vsiakogo-razgona-mozet-uvelicit-proizvoditelnost-v-igrax-vplot-do-34.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/vyslo-po-zerohook-kotoroe-bez-vsiakogo-razgona-mozet-uvelicit-proizvoditelnost-v-igrax-vplot-do-34.html",
+      "summary": "Но обычно прирост на 5-10% У геймеров появился новый инструмент, позволяющий выжать больше производительности из их компьютеров. Приложение ZeroHook с открытым исходным кодом, как говорит автор, позволяет повысить производительность в играх порой более чем на 30%. При этом речь вообще не идёт о разгоне, лимитах мощности или хотя бы каких-то аппаратных характеристиках. Всё что делает эта программа касается исключительно программной части. Если точнее, ПО работает за счет блокировки… [усечено]",
+      "published": "2026-12-05T19:41:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "a755dcc876a49628",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "9-10 декабря у Меркурия разделятся 2 космических аппарата одной миссии BepiColombo",
+      "link": "https://www.ixbt.com/news/2026/12/05/9-10-dekabria-u-merkuriia-razdeliatsia-2-kosmiceskix-apparata-odnoi-missii-bepicolombo.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/9-10-dekabria-u-merkuriia-razdeliatsia-2-kosmiceskix-apparata-odnoi-missii-bepicolombo.html",
+      "summary": "После 8 лет совместного полёта BepiColombo станет двумя самостоятельными орбитальными аппаратами. MPO и Mio должны разделиться, после чего начнут подготовку к отдельным научным исследованиям Меркурия Европейский и японский космические аппараты Mercury Planetary Orbiter (MPO) и Mio миссии BepiColombo должны разделиться в ночь с 9 на 10 декабря 2026 года. После 8 лет совместного путешествия к Меркурию они начнут работать независимо друг от друга. Это сделает BepiColombo первой миссией,… [усечено]",
+      "published": "2026-12-05T19:27:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "fc1a047963ef97fb",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Внутри Nvidia создаётся собственная структура разведки, где будут работать бывшие американские разведчики",
+      "link": "https://www.ixbt.com/news/2026/12/05/vnutri-nvidia-sozdaetsia-sobstvennaia-struktura-razvedki-gde-budut-rabotat-byvsie-amerikanskie-razvedciki.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/vnutri-nvidia-sozdaetsia-sobstvennaia-struktura-razvedki-gde-budut-rabotat-byvsie-amerikanskie-razvedciki.html",
+      "summary": "Похоже, это ответ на текущий кризис Выступая в Сенате США глава Nvidia Дженсен Хуанг, кроме прочего, рассказал, что внутри компании ранее была создана структура, которую фактически можно назвать разведкой. Причём работают там реальные бывшие разведчики. К сожалению, неясно, когда эта структура была создана. Некоторые источники формулируют новость так, как будто она существовала и ранее, а некоторые утверждают, что это новое подразделение, которое формируется прямо сейчас на фоне… [усечено]",
+      "published": "2026-12-05T19:21:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "1f1243d25422984e",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Снова энтузиасты сделали всё вместо Nvidia. Новый мод повышает производительность DLSS на видеокартах RTX 20/30",
+      "link": "https://www.ixbt.com/news/2026/12/05/snova-entuziasty-sdelali-vse-vmesto-nvidia-novyi-mod-povysaet-proizvoditelnost-dlss-na-videokartax-rtx-2030.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/snova-entuziasty-sdelali-vse-vmesto-nvidia-novyi-mod-povysaet-proizvoditelnost-dlss-na-videokartax-rtx-2030.html",
+      "summary": "Вплоть до 20% Энтузиасты продолжают улучшать программные решения AMD и Nvidia благодаря ИИ-инструментам. Теперь вот технология DLSS стала работать существенно быстрее на старых видеокартах RTX. Мод DLSSG for SM86, который обеспечивает неофициальную поддержку генерации кадров DLSS на старых видеокартах GeForce RTX, был обновлён до версии 0.4.3, которая повышает производительность на моделях линеек RTX 20 и RTX 30. Источник изображения: Videocardz //… [усечено]",
+      "published": "2026-12-05T18:55:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "303272677f7cfd0e",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Настольным процессорам до двух ядер, а мобильным — до 12. Появились подробности об iGPU у Intel Nova Lake",
+      "link": "https://www.ixbt.com/news/2026/12/05/nastolnym-processoram-do-dvux-iader-a-mobilnym-do-12-poiavilis-podrobnosti-ob-igpu-u-intel-nova-lake.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/nastolnym-processoram-do-dvux-iader-a-mobilnym-do-12-poiavilis-podrobnosti-ob-igpu-u-intel-nova-lake.html",
+      "summary": "Анонс в следующем году Грядущие процессоры Intel Nova Lake для мобильного сегмента снова получат мощный iGPU в случае топовых моделей, а вот настольные модели таким похвастаться не смогут. Согласно свежим данным, настольные CPU ограничатся графическим ядром на архитектуре Xe3 всего с 2 ядрами. Это немного, но обычным настольным моделям вполне достаточно. Что касается мобильных, как и у текущих Panther Lake, новинки предложат до 12 ядер, но уже на архитектуре Xe3P, то есть версии Xe3,… [усечено]",
+      "published": "2026-12-05T18:48:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "96f35a16cbf93d08",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Microsoft наконец-то объяснила, почему «Проводник» в Windows 11 нередко работал медленно и плохо",
+      "link": "https://www.ixbt.com/news/2026/12/05/microsoft-nakonec-to-obieiasnila-pocemu-provodnik-v-windows-11-neredko-rabotal-medlenno-i-ploxo.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/microsoft-nakonec-to-obieiasnila-pocemu-provodnik-v-windows-11-neredko-rabotal-medlenno-i-ploxo.html",
+      "summary": "Заодно исправили 80% всех проблем Компания Microsoft наконец-то объяснила, откуда брались все эти проблемы с производительностью «Проводника» в Windows 11. Сделала она это после того, как, по её же словам, исправила более 80% всех проблем. Ян ЛеГроу, корпоративный вице-президент Microsoft по операционным системам, объяснил, что проблемы с производительностью проводника файлов в значительной степени связаны с накоплением операций в основном потоке пользовательского интерфейса. Поток… [усечено]",
+      "published": "2026-12-05T18:30:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "23a1a75df996ec1d",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Blue Origin впервые испытала ступень New Glenn на стенде, построенном для лунных ракет Saturn V",
+      "link": "https://www.ixbt.com/news/2026/12/05/blue-origin-vpervye-ispytala-stupen-new-glenn-na-stende-postroennom-dlia-lunnyx-raket-saturn-v.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/blue-origin-vpervye-ispytala-stupen-new-glenn-na-stende-postroennom-dlia-lunnyx-raket-saturn-v.html",
+      "summary": "Компания переоборудовала исторический стенд B-2 в Космическом центре NASA имени Стенниса всего за 5 месяцев. Оба двигателя BE-3U второй ступени проработали 15 секунд, а сама ракета готовится к возвращению в полёты после аварий Blue Origin провела первое огневое испытание второй ступени GS2 ракеты New Glenn на испытательном стенде B-2 в Космическом центре NASA имени Джона Стенниса в штате Миссисипи. Оба двигателя BE-3U запустили после заполнения и наддува топливных баков. Они… [усечено]",
+      "published": "2026-12-05T18:28:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "27b485012e1c3fa9",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "В криптографии, защищающей интернет, нашли уязвимости. OpenAI и Anthropic выступили с совместным заявлением о находках своих передовых моделей",
+      "link": "https://www.ixbt.com/news/2026/12/05/my-vas-predupredili-openai-i-anthropic-vystupili-s-sovmestnym-zaiavleniem-peredovye-modeli-nasli-uiazvimosti-v-kriptografii-zashhishhaiushhei-internet.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/my-vas-predupredili-openai-i-anthropic-vystupili-s-sovmestnym-zaiavleniem-peredovye-modeli-nasli-uiazvimosti-v-kriptografii-zashhishhaiushhei-internet.html",
+      "summary": "OpenAI и Anthropic экстренно переходят на постквантовую криптографию, и другим советуют поступить точно так же Anthropic и OpenAI заявили, что во время тестирования ещё не выпущенных моделей искусственного интеллекта независимо друг от друга обнаружили слабые места в некоторых криптографических алгоритмах, которые используются для защиты интернета. Проблемы связаны с самой математической основой этих алгоритмов и существовали задолго до появления современных ИИ-моделей. Источник… [усечено]",
+      "published": "2026-12-05T18:14:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "e4012165385ab35a",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Deal: the Samsung Galaxy Z Fold8 is up to $450 off",
+      "link": "https://www.gsmarena.com/deal_the_samsung_galaxy_z_fold8_is_up_to_450_off-news-75783.php",
+      "normalized_link": "https://www.gsmarena.com/deal_the_samsung_galaxy_z_fold8_is_up_to_450_off-news-75783.php",
+      "summary": "Amazon’s Black Friday week started with a solid $350 discount for the Samsung Galaxy Z Fold8. A few days later, the discount increased to $400 off for the base 256GB model and $450 off for the 512GB model. We thought that prices would go back to normal now that the whole Black Friday/Cyber Monday business is over, but they didn’t. Samsung Galaxy Z Fold8 So, if you missed the big sales event, you can still grab the Z Fold8 for well below its MSRP. For what it’s worth, the iPhone Duo… [усечено]",
+      "published": "2026-12-05T18:07:02Z",
+      "collected_at": "2026-12-06T03:07:53Z"
+    },
+    {
+      "publication_id": "88c08c7566c6c53e",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "DOS, Windows 3.1 и Windows 95 подружили с современным «железом»: теперь старые ОС понимают USB4 и NVMe",
+      "link": "https://www.ixbt.com/news/2026/12/05/dos-windows-31-i-windows-95-podruzili-s-sovremennym-zelezom-teper-starye-os-ponimaiut-usb4-i-nvme.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/dos-windows-31-i-windows-95-podruzili-s-sovremennym-zelezom-teper-starye-os-ponimaiut-usb4-i-nvme.html",
+      "summary": "В эксперименте Windows 3.1 запустили на Ryzen 9 9900X Энтузиаст разработал набор драйверов, который позволяет запускать DOS, Windows 3.1 и Windows 9x на современных компьютерах — вплоть до систем на базе AMD Socket AM5. WINDRV обеспечивает поддержку звука, USB и современных накопителей, включая NVMe и устройства с Thunderbolt. Источник изображения: Omores/YouTube // https://www.youtube.com/watch?v=53q9CnBqbSI В набор входят четыре драйвера. WINAUDIO отвечает за звук: поддерживает… [усечено]",
+      "published": "2026-12-05T17:59:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "0061216dfe365a92",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "В России разрабатывают стиральную машину для космонавтов и космический душ",
+      "link": "https://www.ixbt.com/news/2026/12/05/v-rossii-razrabatyvaiut-stiralnuiu-masinu-dlia-kosmonavtov-i-kosmiceskii-dus.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/v-rossii-razrabatyvaiut-stiralnuiu-masinu-dlia-kosmonavtov-i-kosmiceskii-dus.html",
+      "summary": "Правда, в космосе душ будет совсем не таким, как на Земле — без воды В России разрабатывают стиральную машину для космонавтов. Над проектом работают специалисты Балтийского государственного технического университета «Военмех» имени Д. Ф. Устинова в Санкт-Петербурге. Устройство позволит стирать одежду прямо на орбите, сократив расходы на доставку грузов и уменьшив количество отходов. Источник изображения: ИИ Gemini // https://gemini.google.com/ « Без нее все вещи, которые космонавты… [усечено]",
+      "published": "2026-12-05T17:51:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "2f0564affe50f461",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Pakistan says all terrorists killed after 8 hostages die in mining camp attack",
+      "link": "https://www.scmp.com/news/asia/south-asia/article/3376991/pakistan-says-all-terrorists-killed-after-8-hostages-die-mining-camp-attack",
+      "normalized_link": "https://www.scmp.com/news/asia/south-asia/article/3376991/pakistan-says-all-terrorists-killed-after-8-hostages-die-mining-camp-attack",
+      "summary": "Pakistan’s government said Saturday that security forces killed all seven gunmen who attacked a copper and gold mining camp in the southwestern province of Balochistan. The attackers killed eight hostages, including three foreign employees and five Pakistani civilians, the government said. A Pakistani soldier was killed in the ensuing firefight. Pakistan’s foreign ministry said in a statement that the attack resulted “in the tragic loss of lives of one Australian, two South African and five...",
+      "published": "2026-12-05T17:42:49Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "f1571fbaa41cbb8b",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Смартфоны Xiaomi, Oppo и Motorola получили новую функцию Android Tap to Share — Samsung пока осталась за бортом",
+      "link": "https://www.ixbt.com/news/2026/12/05/smartfony-xiaomi-oppo-i-motorola-polucili-novuiu-funkciiu-android-tap-to-share-samsung-poka-ostalas-za-bortom.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/smartfony-xiaomi-oppo-i-motorola-polucili-novuiu-funkciiu-android-tap-to-share-samsung-poka-ostalas-za-bortom.html",
+      "summary": "Tap to Share позволяет обмениваться различными данными по NFC Google опубликовала список Android-смартфонов, которые поддерживают новую функцию Tap to Share. Она позволяет быстро обмениваться контактами, фотографиями, ссылками и другими данными, просто приложив один телефон к другому. Источник изображения: 9to5Google // https://9to5google.com/2026/12/02/android-tap-to-share-list/ Tap to Share — своеобразный ремейк Android Beam, существовавшей в старых версиях Android функции обмена… [усечено]",
+      "published": "2026-12-05T17:39:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "67e708ca22fe839d",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "WhatsApp third-party group chats announced in Europe by Meta",
+      "link": "https://www.gsmarena.com/whatsapp_third_party_group_chats_europe-news-75793.php",
+      "normalized_link": "https://www.gsmarena.com/whatsapp_third_party_group_chats_europe-news-75793.php",
+      "summary": "Last November, Meta announced a “third-party chats” feature for WhatsApp users in the European Union (EU) to comply with the bloc's Digital Markets Act (DMA) interoperability requirements. This let WhatsApp users chat directly with users of Balsio (then called BirdyChat) and Haiket without creating accounts with those apps. Now, Meta has announced third-party group chats for WhatsApp users in the EU. Balsio is Meta's first partner to support WhatsApp's third-party group chats… [усечено]",
+      "published": "2026-12-05T15:07:02Z",
+      "collected_at": "2026-12-06T03:07:53Z"
+    },
+    {
+      "publication_id": "11c234c01f9d945f",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Вот это по-настоящему мини-ПК. В Японии представили компьютер Pico 5 — он весит 430 граммов, оснащен экраном 5,5 дюйма и батареей 4000 мАч",
+      "link": "https://www.ixbt.com/news/2026/12/05/vot-eto-po-nastoiashhemu-mini-pk-v-iaponii-predstavili-kompiuter-pico-5-on-vesit-430-grammov-osnashhen-ekranom-55-diuima-i-batareei-4000-mac.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/vot-eto-po-nastoiashhemu-mini-pk-v-iaponii-predstavili-kompiuter-pico-5-on-vesit-430-grammov-osnashhen-ekranom-55-diuima-i-batareei-4000-mac.html",
+      "summary": "Процессор 8-ядерный, а объем ОЗУ — 16 ГБ Японская компания Tenku представила мини-ПК Pico 5 с 5,5-дюймовым сенсорным экраном и встроенным аккумулятором. Устройство работает под управлением Windows 11 Pro и, в отличие от большинства мини-ПК, может использоваться самостоятельно — без подключения внешнего монитора, клавиатуры и мыши. Источник изображения: Tenku // https://www.tenku-pc.com/tenku-pico5 Pico 5 оснащён IPS-дисплеем с разрешением 1920 × 1080 пикселей. Экран поддерживает… [усечено]",
+      "published": "2026-12-05T13:44:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "c9321e371a687deb",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Galaxy S27 Ultra потеряет одну камеру, но зато получит более яркий экран",
+      "link": "https://www.ixbt.com/news/2026/12/05/galaxy-s27-ultra-poteriaet-odnu-kameru-no-zato-polucit-bolee-iarkii-ekran.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/galaxy-s27-ultra-poteriaet-odnu-kameru-no-zato-polucit-bolee-iarkii-ekran.html",
+      "summary": "Пиковая яркость достигнет 3000 кд/кв.м. Инсайдер Ice Universe сообщил, что будущий флагман Samsung — Galaxy S27 Ultra — получит более яркий дисплей, чем у Galaxy S26 Ultra: яркость увеличится на 400 кд/кв.м. — до 3000 кд/кв.м. Источник изображения: Ice Universe // https://x.com/UniverseIce/status/2129091920102351007 Ранее сообщалось, что Galaxy S27 Ultra утратит один модуль из состава основной камеры — с 3-кратным оптическим зумом. И замены ему не планируется. Вместе с тем, в составе… [усечено]",
+      "published": "2026-12-05T12:57:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "79afe5df3d232e15",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Что на это скажет Илон Маск? Газопровод к гигантскому дата-центру Colossus 2 устроил крупный выброс — и его не стали официально регистрировать",
+      "link": "https://www.ixbt.com/news/2026/12/05/cto-na-eto-skazet-ilon-mask-gazoprovod-k-gigantskomu-data-centru-colossus-2-ustroil-krupnyi-vybros-i-ego-ne-stali-oficialno-registrirovat.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/cto-na-eto-skazet-ilon-mask-gazoprovod-k-gigantskomu-data-centru-colossus-2-ustroil-krupnyi-vybros-i-ego-ne-stali-oficialno-registrirovat.html",
+      "summary": "219 тонн газ попало в атмосферу за 20 минут На газопроводе, который снабжает энергией дата-центр Colossus 2 компании xAI, произошла крупная утечка природного газа. За 20 минут в атмосферу попало около 219 тонн газа, большая часть которого, предположительно, приходилась на метан. По оценкам, такой объём выбросов сопоставим с годовыми выбросами примерно 3900 автомобилей. Источник изображения: ИИ Gemini // https://gemini.google.com/ Инцидент произошёл 5 октября на компрессорной станции… [усечено]",
+      "published": "2026-12-05T12:46:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "e02da44be08a0863",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Россиянин экстремально разогнал Ryzen 5 5600 — на балконе, в -8,5 °C и разместив сборку в детском надувном бассейне",
+      "link": "https://www.ixbt.com/news/2026/12/05/rossiianin-ekstremalno-razognal-ryzen-5-5600-na-balkone-v-85-c-i-razmestiv-sborku-v-detskom-naduvnom-basseine.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/rossiianin-ekstremalno-razognal-ryzen-5-5600-na-balkone-v-85-c-i-razmestiv-sborku-v-detskom-naduvnom-basseine.html",
+      "summary": "Кабели питания и HDMI были протянуты в квартиру через форточку Российский оверклокер, обозначенный ником Fabulous_Network7003 на форуме Reddit, необычным способом разогнал процессор Ryzen 5 5600 — он вынес компьютер на балкон при температуре -8,5 °C и разместил его внутри детского надувного бассейна. Кабели питания и HDMI пришлось протянуть в квартиру через кухонное окно. Источник изображения: Reddit/Fabulous_Network7003 //… [усечено]",
+      "published": "2026-12-05T12:33:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "7fb2f265036b4562",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Учёные создали аккумулятор на витамине B12 — он выдержал 250 циклов зарядки",
+      "link": "https://www.ixbt.com/news/2026/12/05/ucenye-sozdali-akkumuliator-na-vitamine-b12-on-vyderzal-250-ciklov-zariadki.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/ucenye-sozdali-akkumuliator-na-vitamine-b12-on-vyderzal-250-ciklov-zariadki.html",
+      "summary": "Все дело в кобальте Учёные из испанского Университета Кордовы разработали прототип перезаряжаемой цинк-воздушной батареи с использованием витамина B12. В лабораторных испытаниях аккумулятор выдержал до 250 циклов зарядки и разрядки. Источник изображения: ИИ Gemini // https://gemini.google.com/ В отличие от обычных аккумуляторов, цинк-воздушные батареи получают энергию за счет химической реакции между металлическим цинком и кислородом из окружающего воздуха. Поэтому им не нужно… [усечено]",
+      "published": "2026-12-05T12:18:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "d95f4547fc396be9",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Christmas is early: Google announces Android 18 Beta 1, and it's already available for Pixel devices",
+      "link": "https://www.gsmarena.com/google_android_18_beta_1-news-75792.php",
+      "normalized_link": "https://www.gsmarena.com/google_android_18_beta_1-news-75792.php",
+      "summary": "Google took everyone by surprise by announcing the release of Android 18 Beta 1, internally codenamed \"daifuku.\" Google says this build kicks off its bi-weekly Android 18 Beta release cycle, running in parallel with the conclusion of the Android 17 QPR3 Beta program. The company will be \"moving quickly\" from this Beta to its Platform Stability milestone, targeted for February 2027. Google plans to release Android 18 updates in a series of quarterly releases, with the Q2 2027 release… [усечено]",
+      "published": "2026-12-05T12:07:02Z",
+      "collected_at": "2026-12-06T03:07:53Z"
+    },
+    {
+      "publication_id": "8bc81e615fa9f34a",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "QD-MiniLED с 1152 зонами, 420 Гц и цена 360 долларов. Представлен игровой монитор HKC Shield 27Q420B",
+      "link": "https://www.ixbt.com/news/2026/12/05/qd-miniled-s-1152-zonami-420-gc-i-cena-360-dollarov-predstavlen-igrovoi-monitor-hkc-shield-27q420b.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/qd-miniled-s-1152-zonami-420-gc-i-cena-360-dollarov-predstavlen-igrovoi-monitor-hkc-shield-27q420b.html",
+      "summary": "27 дюймов Компания HKC представила игровой монитор Shield 27Q420B, который выделяется панелью IPS с подсветкой QD-MiniLED и стоит при этом 360 долларов. Новинка опирается на панель диагональю 27 дюймов с разрешением 2560 х 1440 пикселей и предлагает 1152 зоны локальной подсветки. Кадровая частота составляет 360 Гц, но показатель можно повысить до 420 Гц. Источник изображения: HKC через Videocardz //… [усечено]",
+      "published": "2026-12-05T12:04:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "db7f899644cf6f64",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Компания AMD выпустила новый процессор Ryzen 5 7525U, который на самом деле является старым и знаковым для рынка",
+      "link": "https://www.ixbt.com/news/2026/12/05/kompaniia-amd-vypustila-novyi-processor-ryzen-5-7525u-kotoryi-na-samom-dele-iavliaetsia-starym-i-znakovym-dlia-rynka.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/kompaniia-amd-vypustila-novyi-processor-ryzen-5-7525u-kotoryi-na-samom-dele-iavliaetsia-starym-i-znakovym-dlia-rynka.html",
+      "summary": "Фактически это чип от Steam Deck Компания AMD выпустила новый мобильный процессор Ryzen 5 7525U, который на самом деле вовсе не новый ни по архитектурам, ни по сути в целом. Более этого, в каком-то смысле это процессор, перевернувший рынок. Ryzen 5 7525U содержит всего четыре ядра, причём на архитектуре Zen 2, работающих с частотой до 3,8 ГГц. В качестве iGPU используется решение с 512 потоковыми процессорами на архитектуре RDNA 2. К слову, это отличает новый чип от близкого по… [усечено]",
+      "published": "2026-12-05T11:30:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "8db8cbb4dde8841b",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Объём менее полулитра, малопроизводительные CPU и возможность установить до 96 ГБ ОЗУ. Представлены новые мини-ПК Gigabyte Brix",
+      "link": "https://www.ixbt.com/news/2026/12/05/obieem-menee-polulitra-maloproizvoditelnye-cpu-i-vozmoznost-ustanovit-do-96-gb-ozu-predstavleny-novye-mini-pk-gigabyte-brix.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/obieem-menee-polulitra-maloproizvoditelnye-cpu-i-vozmoznost-ustanovit-do-96-gb-ozu-predstavleny-novye-mini-pk-gigabyte-brix.html",
+      "summary": "Модели GB-BRC7-350, GB-BRC5-320 и GB-BRC3-304 Компания Gigabyte представила новый мини-ПК на процессорах Intel Wildcat Lake. Новинка доступна в модификациях GB-BRC7-350, GB-BRC5-320 и GB-BRC3-304, отличающихся процессором. Из названий можно догадаться, что речь идёт о Core 7 350, Core 5 320 и Core 3 304, при этом первые два между собой почти не отличаются, а вот последний имеет на одно большое ядро меньше. Новинки формально поддерживают до 96 ГБ ОЗУ, но вряд ли такие конфигурации… [усечено]",
+      "published": "2026-12-05T11:18:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "0bdfb54bf033f08d",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "AMD готовит ответ на Nvidia DLSS 5? Компания работает над технологией нейронного рендеринга",
+      "link": "https://www.ixbt.com/news/2026/12/05/amd-gotovit-otvet-na-nvidia-dlss-5-kompaniia-rabotaet-nad-texnologiei-neironnogo-renderinga.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/amd-gotovit-otvet-na-nvidia-dlss-5-kompaniia-rabotaet-nad-texnologiei-neironnogo-renderinga.html",
+      "summary": "Но пока без подробностей Компания AMD тоже работает над технологией нейронного рендеринга. Об этом в интервью рассказал старший вице-президент и генеральный менеджер подразделения вычислительных систем и графики Джек Хуинь (Jack Huynh). Поэтому, конечно, это работа над нейронным рендерингом, продвинутой графикой, и для меня важно, как сохранить это захватывающее, реалистичное впечатление, но при этом с той частотой кадров, которую ожидают геймеры — Источник изображения: Videocardz //… [усечено]",
+      "published": "2026-12-05T11:05:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "125dbe2d2f91a173",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Ни мощного CPU, ни мощного iGPU, но 96 ГБ ОЗУ и цена 4000 долларов. Таким получился новый мини-ПК Khadas Mind Pro",
+      "link": "https://www.ixbt.com/news/2026/12/05/ni-moshhnogo-cpu-ni-moshhnogo-igpu-no-96-gb-ozu-i-cena-4000-dollarov-takim-polucilsia-novyi-mini-pk-khadas-mind-pro.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/ni-moshhnogo-cpu-ni-moshhnogo-igpu-no-96-gb-ozu-i-cena-4000-dollarov-takim-polucilsia-novyi-mini-pk-khadas-mind-pro.html",
+      "summary": "Цена из-за объёма памяти У компании Intel пока нет аналога процессорам AMD Ryzen AI Max, но производителям ПК это не мешает создавать продукты, которые позиционируются примерно так же. К примеру, компания Khadas готовится выпустить мини-ПК Mind Pro с 96 ГБ ОЗУ и процессором Core Ultra X9 388H. Core Ultra X9 388H, конечно, предлагает лучший в классе iGPU Arc B390, но всё же до производительности Radeon 8060S/8065S ему далековато. Да и процессорная часть уступает топовым Ryzen AI Max.… [усечено]",
+      "published": "2026-12-05T10:56:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "0ca69ba1a1e20c2f",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Нас ждут не только Core Ultra 5/7/9, но и Core Ultra X5/X7/X9. Это всё будут новые процессоры Intel Nova Lake",
+      "link": "https://www.ixbt.com/news/2026/12/05/nas-zdut-ne-tolko-core-ultra-579-no-i-core-ultra-x5x7x9-eto-vse-budut-novye-processory-intel-nova-lake.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/nas-zdut-ne-tolko-core-ultra-579-no-i-core-ultra-x5x7x9-eto-vse-budut-novye-processory-intel-nova-lake.html",
+      "summary": "Ожидается, что представят их в феврале Похоже, теперь стало понятно, как же будут действительно называться будущие процессоры Intel Nova Lake. Ресурс Laptop Information Station опубликовал изображения логотипов новых CPU, которые раскрывают названия. Точнее, не названия каждой модели конкретно, а вид названий линейки. Нас ждут обычные Core Ultra 5/7/9 и новые для настольного сегмента Core Ultra X5/X7/X9. Последние будут выделяться большим кешем bLLC. То есть топовая модель 4990X , о… [усечено]",
+      "published": "2026-12-05T10:51:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "9873319126a65278",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Россияне активно пересаживаются на гибриды: продажи выросли на 110%, самая популярная модель — отечественный Evolute i-Space",
+      "link": "https://www.ixbt.com/news/2026/12/05/rossiiane-aktivno-peresazivaiutsia-na-gibridy-prodazi-vyrosli-na-110-samaia-populiarnaia-model-otecestvennyi-evolute-i-space.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/rossiiane-aktivno-peresazivaiutsia-na-gibridy-prodazi-vyrosli-na-110-samaia-populiarnaia-model-otecestvennyi-evolute-i-space.html",
+      "summary": "В топ-3 также входят Voyah Free и Geely EX5 EM-R В России заметно выросли продажи подключаемых гибридов. За январь — ноябрь 2026 года было реализовано 76,4 тысячи автомобилей, это на 110% больше, чем за аналогичный период прошлого года (37,4 тысячи машин). Источник изображения: Evolute // https://www.evolute.ru/models/i-space-new Доля подключаемых гибридов на российском авторынке достигла 6,5%. Лидером среди производителей стала Geely: за 11 месяцев компания продала 15 543… [усечено]",
+      "published": "2026-12-05T10:48:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "6fd81f76dea0e6f7",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Intel может представить совершенно новые CPU Nova Lake и очередную инкарнацию Raptor Lake одновременно в феврале",
+      "link": "https://www.ixbt.com/news/2026/12/05/intel-mozet-predstavit-soversenno-novye-cpu-nova-lake-i-ocerednuiu-inkarnaciiu-raptor-lake-odnovremenno-v-fevrale.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/intel-mozet-predstavit-soversenno-novye-cpu-nova-lake-i-ocerednuiu-inkarnaciiu-raptor-lake-odnovremenno-v-fevrale.html",
+      "summary": "Мероприятие пройдёт в конце февраля Компания Intel может представить настольные процессоры Nova Lake и Raptor Lake Next одновременно в начале следующего года. Согласно свежим данным инсайдера Jaykihn, в случае новых Nova Lake нас ждёт сразу вся линейка одночиплетных CPU с количеством ядер от 6 до 28. В рамках этой линейки также будут и процессоры с огромным кешем bLLC, причём именно они поступят в продажу самыми первыми. Источник изображения: Videocardz //… [усечено]",
+      "published": "2026-12-05T10:42:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "51fbac0dea8bfbe6",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "И Turbo, и Pro. Инсайдер раскрыл характеристики OnePlus Turbo 7 Pro — батарея 10 000 мАч, зарядка 100 Вт, камера 200 Мп, защита IP69 и даже встроенный вентилятор",
+      "link": "https://www.ixbt.com/news/2026/12/05/i-turbo-i-pro-insaider-raskryl-xarakteristiki-oneplus-turbo-7-pro-batareia-10-000-mac-zariadka-100-vt-kamera-200-mp-zashhita-ip69-i-daze-vstroennyi-ventiliator.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/i-turbo-i-pro-insaider-raskryl-xarakteristiki-oneplus-turbo-7-pro-batareia-10-000-mac-zariadka-100-vt-kamera-200-mp-zashhita-ip69-i-daze-vstroennyi-ventiliator.html",
+      "summary": "А вот платформа — прошлогодняя Инсайдер Дебаян Рой раскрыл характеристики будущего смартфона OnePlus Turbo 7 Pro (релиз этой модели, а также других моделей серии состоится в Китае в текущем месяце). Первый тизер линейки OnePlus Turbo 7 // Источник изображения: OnePlus // https://www.weibo.com/3871046669/RtTgKkeJx По данным информатора, смартфон получит аккумулятор емкостью около 10 000 мАч и 100-ваттную зарядку. Основная камера будет представлена как минимум двумя модулями, в… [усечено]",
+      "published": "2026-12-05T10:11:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "09598360c1775296",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "SpaceX запустила 126-ю ракету Falcon 9 за год. На этот раз — без Starlink",
+      "link": "https://www.ixbt.com/news/2026/12/05/spacex-zapustila-126-iu-raketu-falcon-9-za-god-na-etot-raz-bez-starlink.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/spacex-zapustila-126-iu-raketu-falcon-9-za-god-na-etot-raz-bez-starlink.html",
+      "summary": "SpaceX вывела на орбиту четыре радиолокационных спутника и один секретный аппарат SpaceX запустила с космодрома на мысе Канаверал во Флориде ракету Falcon 9 с пятью спутниками. Четыре из них предназначены для наблюдения за Землёй с помощью радиолокации, а назначение пятого аппарата не раскрывается. Источник изображения: SpaceX // https://x.com/SpaceX/status/2128885257378099676 Старт состоялся 4 декабря в 7:55 утра по местному времени (15:55 по Москве). На орбиту отправились два… [усечено]",
+      "published": "2026-12-05T09:56:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "b584606a95339cde",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Китай провел ювелирную операцию в космосе: зонд «Тяньвэнь-2» успешно собрал образцы грунта с астероида Камоалева — их доставят на Землю в 2027 году",
+      "link": "https://www.ixbt.com/news/2026/12/05/kitai-provel-iuvelirnuiu-operaciiu-v-kosmose-zond-tianven-2-uspesno-sobral-obrazcy-grunta-s-asteroida-kamoaleva-ix-dostaviat-na-zemliu-v-2027-godu.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/kitai-provel-iuvelirnuiu-operaciiu-v-kosmose-zond-tianven-2-uspesno-sobral-obrazcy-grunta-s-asteroida-kamoaleva-ix-dostaviat-na-zemliu-v-2027-godu.html",
+      "summary": "Несмотря на сложное вращение 2016 HO3 миссия завершилась успешно Китайский аппарат «Тяньвэнь-2» успешно собрал образцы грунта с астероида Камоалева (2016 HO3). Об этом сообщило Китайское национальное космическое управление (CNSA). Миссия стала первой в истории попыткой забора проб с такого небольшого объекта. Источник изображения: CNSA (опубликовано ITHome) // https://www.ithome.com/1/037/487.htm Операция прошла 5 декабря 2026 года. На высоте около 30 метров аппарат самостоятельно… [усечено]",
+      "published": "2026-12-05T09:44:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "a5ce3ed250dceaf0",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Huawei становится китайской Nvidia: компания готовит мощный ускоритель Ascend 980 384 ГБ HBM, который кое в чем превзойдет Nvidia Rubin",
+      "link": "https://www.ixbt.com/news/2026/12/05/huawei-stanovitsia-kitaiskoi-nvidia-kompaniia-gotovit-moshhnyi-uskoritel-ascend-980-384-gb-hbm-kotoryi-koe-v-cem-prevzoidet-nvidia-rubin.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/huawei-stanovitsia-kitaiskoi-nvidia-kompaniia-gotovit-moshhnyi-uskoritel-ascend-980-384-gb-hbm-kotoryi-koe-v-cem-prevzoidet-nvidia-rubin.html",
+      "summary": "А уже в 2027 году выйдет Ascend 960DT с 288 ГБ памяти HBM Huawei готовит новые ускорители искусственного интеллекта, которые должны составить конкуренцию решениям Nvidia в центрах обработки данных. Речь об Ascend 960DT и более мощном Ascend 980. В них Huawei сделает ставку не столько на вычислительную производительность, сколько на объём памяти и скорость обмена данными. Источник изображения: ИИ Gemini // https://gemini.google.com/ Ascend 960DT представят в первом квартале 2027 года.… [усечено]",
+      "published": "2026-12-05T09:31:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "d9590d96dbffbf12",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Один поток может тормозить другой. Intel нашла новую проблему в процессорах Core, исправления пока нет",
+      "link": "https://www.ixbt.com/news/2026/12/05/odin-potok-mozet-tormozit-drugoi-intel-nasla-novuiu-problemu-v-processorax-core-ispravleniia-poka-net.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/odin-potok-mozet-tormozit-drugoi-intel-nasla-novuiu-problemu-v-processorax-core-ispravleniia-poka-net.html",
+      "summary": "Проблема затрагивает некоторые CPU семейств Alder Lake, Raptor Lake, Raptor Lake Refresh, Meteor Lake и Core Ultra 200U Intel обнаружила ошибку в работе технологии Hyper-Threading, которая затрагивает несколько поколений процессоров Core. При определённых условиях один вычислительный поток может задерживать выполнение инструкций другого потока, работающего на том же физическом ядре. Пока исправления проблемы нет. Источник изображения: Intel (опубликовано Notebookcheck) //… [усечено]",
+      "published": "2026-12-05T09:15:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "80d385b6eeec9d1d",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Oppo Find X10 will get a new color in the UK next week",
+      "link": "https://www.gsmarena.com/oppo_find_x10_olive_green_uk_launch_date-news-75791.php",
+      "normalized_link": "https://www.gsmarena.com/oppo_find_x10_olive_green_uk_launch_date-news-75791.php",
+      "summary": "The Oppo Find X10 is currently available in the UK in three colors: Glacier Blue, Mist Grey, and Glow Coral. On December 10, the Find X10 will get a new color - Olive Green. Oppo hasn't revealed pricing for the Find X10 Olive Green yet, but it will likely cost the same as the other colorways: 12GB/256GB at £1,099 and 12GB/512GB at £1,249. Note that the Glow Coral model comes only in a 12GB/512GB configuration in the UK, so it remains to be seen whether Olive Green will offer two… [усечено]",
+      "published": "2026-12-05T09:07:02Z",
+      "collected_at": "2026-12-06T03:07:53Z"
+    },
+    {
+      "publication_id": "27c65512cf295c8d",
+      "source_id": "ixbt_news",
+      "source_name": "iXBT — новости",
+      "feed_url": "https://www.ixbt.com/export/news.rss",
+      "independence_group": "ixbt",
+      "dedupe_group": "ru_tech",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Honor готовит очень большой и недорогой смартфон: Honor X10 Note получит экран 7,5 дюйма и батарею 8800 мАч",
+      "link": "https://www.ixbt.com/news/2026/12/05/honor-gotovit-ocen-bolsoi-i-nedorogoi-smartfon-honor-x10-note-polucit-ekran-75-diuima-i-batareiu-8800-mac.html",
+      "normalized_link": "https://www.ixbt.com/news/2026/12/05/honor-gotovit-ocen-bolsoi-i-nedorogoi-smartfon-honor-x10-note-polucit-ekran-75-diuima-i-batareiu-8800-mac.html",
+      "summary": "Планшетофоны возвращаются Инсайдер Digital Chat Station раскрыл подробности о новом смартфоне Honor — Honor X10 Note. Новинка выйдет уже в декабре и предложит по-настоящему большой для современных смартфонов экран — с диагональю 7,5 дюйма. Информатор называет устройство «фаблет». Это второе название планшетофонов — смартфонов с экраном диагональю больше 7 дюймов. Источник изображения: Weibo (опубликовано ITHome) // https://www.ithome.com/1/037/459.htm Honor X10 Note получит… [усечено]",
+      "published": "2026-12-05T08:53:00Z",
+      "collected_at": "2026-12-06T03:07:52Z"
+    },
+    {
+      "publication_id": "4c043254c4e91f56",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Deal: the Galaxy S26 Ultra is £460 off and Samsung UK is offering £200 cashback",
+      "link": "https://www.gsmarena.com/deal_the_galaxy_s26_ultra_is_460_off_and_samsung_uk_is_offering_200_cashback-news-75784.php",
+      "normalized_link": "https://www.gsmarena.com/deal_the_galaxy_s26_ultra_is_460_off_and_samsung_uk_is_offering_200_cashback-news-75784.php",
+      "summary": "The Samsung Galaxy S26 Ultra got a great discount at the start of Amazon UK’s Black Friday week – £490 off the 512GB model. Unfortunately, stock ran out pretty quickly. Now, the Ultra has been restocked and Amazon and Samsung have an even better offer. Samsung Galaxy S26 Ultra First, the 256GB model is in stock too for those who don’t need the extra storage – in both cases you get 12GB of RAM. The base model is 34% off (from £1,360 MSRP down to £900), while the 512GB version is 30%… [усечено]",
+      "published": "2026-12-05T06:07:02Z",
+      "collected_at": "2026-12-06T03:07:53Z"
+    },
+    {
+      "publication_id": "08d59d5d369798a6",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Malaysia and Singapore push joint economic zone as US tariffs, chip curbs bite",
+      "link": "https://www.scmp.com/week-asia/politics/article/3376963/malaysia-and-singapore-push-joint-economic-zone-us-tariffs-chip-curbs-bite",
+      "normalized_link": "https://www.scmp.com/week-asia/politics/article/3376963/malaysia-and-singapore-push-joint-economic-zone-us-tariffs-chip-curbs-bite",
+      "summary": "Malaysia and Singapore pledged on Saturday to bolster development of a shared economic zone as a shield against volatile US tariffs, even as both governments continue to hesitate on the final framework governing the ambitious plan. The two neighbours were among 14 countries targeted by fresh US tariffs proposed last week under Section 301 – including up to 20 per cent for Singapore and up to 18 per cent for Malaysia – aimed at addressing what the US trade office described as structural excess...",
+      "published": "2026-12-05T05:43:00Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "5a29c0c6918b088e",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Myanmar’s generals woo foreign capitals, but legitimacy eludes them",
+      "link": "https://www.scmp.com/week-asia/opinion/article/3376876/myanmars-generals-woo-foreign-capitals-legitimacy-eludes-them",
+      "normalized_link": "https://www.scmp.com/week-asia/opinion/article/3376876/myanmars-generals-woo-foreign-capitals-legitimacy-eludes-them",
+      "summary": "In 2021, when Myanmar’s military commander staged a coup, many of the country’s democratically elected leaders fled. Forming a civilian government-in-exile called the National Unity Government, they called on the international community not to recognise the military regime. The United Nations’ expert on human rights in Myanmar recently reiterated this call, saying that recognising the military regime may make it more legitimate. And in recent weeks, the International Court of Justice… [усечено]",
+      "published": "2026-12-05T04:00:09Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "2d574d1a55cbb928",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Huawei's wide Pura flagship said to feature dual periscope cameras",
+      "link": "https://www.gsmarena.com/huaweis_wide_pura_flagship_said_to_feature_dual_periscope_cameras-news-75780.php",
+      "normalized_link": "https://www.gsmarena.com/huaweis_wide_pura_flagship_said_to_feature_dual_periscope_cameras-news-75780.php",
+      "summary": "According to recent rumors, Huawei's successor to the Pura 90 Pro Max will feature a wide display, similar to the Pura X View. The Pura 100 Pro Max is expected to debut in the first half of next year, and a tipster has now shared some details about its camera setup. Tipster Digital Chat Station has revealed the camera specifications of the so-called Pura 100 Pro Max in a Weibo post. Huawei Pura 90 Pro Max The phone is said to feature a quad rear camera setup with two periscope… [усечено]",
+      "published": "2026-12-05T03:01:02Z",
+      "collected_at": "2026-12-06T03:07:53Z"
+    },
+    {
+      "publication_id": "08fb05c84ce315a2",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Japan’s bid to hang a ‘Luffy’ gangster aims to deter a new breed of criminal",
+      "link": "https://www.scmp.com/week-asia/lifestyle-culture/article/3376912/japans-bid-hang-luffy-gangster-aims-deter-new-breed-criminal",
+      "normalized_link": "https://www.scmp.com/week-asia/lifestyle-culture/article/3376912/japans-bid-hang-luffy-gangster-aims-deter-new-breed-criminal",
+      "summary": "Prosecutors in Japan are aiming “to put the fear of god” into the evolving organised crime groups known as tokuryu by demanding the death penalty for a ringleader accused of orchestrating multiple robberies, including one that ended in a death, legal analysts say. Tokuryu – a combination of tokumei, meaning anonymous, and ryudo, or fluid – have emerged in the last decade to challenge traditional yakuza gangs that have long controlled Japan’s underworld. An ongoing trial of some of… [усечено]",
+      "published": "2026-12-05T03:00:17Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "708cc73683082e33",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Pakistan app SheDrives offers women, transgender community safer rides",
+      "link": "https://www.scmp.com/news/asia/south-asia/article/3376950/pakistan-app-shedrives-offers-women-transgender-community-safer-rides",
+      "normalized_link": "https://www.scmp.com/news/asia/south-asia/article/3376950/pakistan-app-shedrives-offers-women-transgender-community-safer-rides",
+      "summary": "Motorbikes, tuk-tuks and minibuses zipped down a tree-lined thoroughfare in northwest Lahore as transgender driver Fari Ayaz received a call through a specialised ride-hailing app in Pakistan, where women often struggle to find safe transport. The app SheDrives connects women drivers with women passengers, including those who are transgender, offering them greater freedom and security. Ayaz, 28, is one of around 20 transgender drivers working with SheDrives in Lahore, alongside more than 600...",
+      "published": "2026-12-05T02:22:19Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "92c74bccb0fdd19e",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Life after the K-pop dream dies for South Korea’s teen hopefuls",
+      "link": "https://www.scmp.com/week-asia/lifestyle-culture/article/3376890/life-after-k-pop-dream-dies-south-koreas-teen-hopefuls",
+      "normalized_link": "https://www.scmp.com/week-asia/lifestyle-culture/article/3376890/life-after-k-pop-dream-dies-south-koreas-teen-hopefuls",
+      "summary": "For three months, Jeon Yoon-jeong felt she was just a few steps away from realising her dream of becoming a K-pop idol. After six years of training at a dance academy regularly visited by scouts from entertainment agencies, the then-19-year-old had been shortlisted as one of four final candidates for a debut line-up. During her final year of high school, she attended only morning classes before making the two-hour journey from her hometown of Incheon to Seoul to begin her trainee… [усечено]",
+      "published": "2026-12-05T02:00:11Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "7e79bacf3d836cab",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "8 dead in Pakistan, 14 injured as militants seize hostages at mining camp",
+      "link": "https://www.scmp.com/news/asia/south-asia/article/3376945/militants-take-hostages-pakistan-mining-camp-raid-including-foreigners",
+      "normalized_link": "https://www.scmp.com/news/asia/south-asia/article/3376945/militants-take-hostages-pakistan-mining-camp-raid-including-foreigners",
+      "summary": "Four civilians, a member of the security forces and three militants were killed after gunmen attacked a camp at a copper and gold mining project in the southwestern Pakistani province of Balochistan, a top government official said on Saturday. About two dozen people, including foreign nationals, were being held hostage. The attacked Reko Diq mining site, around 500km (310 miles) west of the provincial capital Quetta, near Pakistan’s borders with Iran and Afghanistan, was operated by Canada’s...",
+      "published": "2026-12-05T01:07:57Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "168e8000e8ca5a40",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Samsung Galaxy S26 FE vs. Galaxy S26 Plus",
+      "link": "https://www.gsmarena.com/samsung_galaxy_s26_fe_vs_galaxy_s26_plus_battery_camera_price_compared-news-75379.php",
+      "normalized_link": "https://www.gsmarena.com/samsung_galaxy_s26_fe_vs_galaxy_s26_plus_battery_camera_price_compared-news-75379.php",
+      "summary": "Samsung's Galaxy S26 FE promises much of the flagship Galaxy experience at a considerably lower price than the Galaxy S26+. Both phones offer a 6.7-inch OLED screen, a triple-camera setup, a 4,900mAh battery and 45W wired charging, along with Samsung's familiar One UI software. But the similarities only go so far. The Plus has a more advanced display, a newer and more powerful chipset, and several hardware extras the FE lacks. Are those improvements worth paying several hundred bucks… [усечено]",
+      "published": "2026-12-05T00:31:02Z",
+      "collected_at": "2026-12-06T03:07:53Z"
+    },
+    {
+      "publication_id": "4e9e22743b77ca66",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Dirty business: how Thailand became an e-waste dumping ground",
+      "link": "https://www.scmp.com/week-asia/health-environment/article/3376885/dirty-business-how-thailand-became-e-waste-dumping-ground",
+      "normalized_link": "https://www.scmp.com/week-asia/health-environment/article/3376885/dirty-business-how-thailand-became-e-waste-dumping-ground",
+      "summary": "Two Thai men climb out of a pickup truck at the end of a dirt track between a pineapple plantation and a chicken farm. Shredded plastic waste and scrap metal crunch underfoot, pools of viscous orange chemicals ooze from the ground and all around are torn sacks leaking acrid dust. They have arrived at the Khao Mai Kaew dump – a landfill site in Thailand’s Chonburi province that was officially shut down three years ago. Some of the sacks bear Chinese characters. Others are marked as coming from...",
+      "published": "2026-12-05T00:00:10Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "b9e137f04e23781e",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Here's why iPhone 18 production keeps getting delayed",
+      "link": "https://www.gsmarena.com/heres_why_iphone_18_production_keeps_getting_delayed-news-75779.php",
+      "normalized_link": "https://www.gsmarena.com/heres_why_iphone_18_production_keeps_getting_delayed-news-75779.php",
+      "summary": "Back in late November, a tipster on Weibo said mass production of the iPhone 18 and iPhone 18e had been pushed back to around New Year's Day. Today the same tipster says rising memory prices and some decisions by Apple's new CEO, John Ternus, have hit the standard model harder than expected. He says production of the standard iPhone 18 has been delayed several times, and the handset still hasn't entered mass production, and won't before New Year's Day. He didn't elaborate on what… [усечено]",
+      "published": "2026-12-04T22:28:02Z",
+      "collected_at": "2026-12-06T03:07:53Z"
+    },
+    {
+      "publication_id": "b9e50568226d3334",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Amazon's next AI chip is set to use Samsung and SK Hynix HBM memory",
+      "link": "https://www.gsmarena.com/amazons_next_ai_chip_is_set_to_use_samsung_and_sk_hynix_hbm_memory-news-75781.php",
+      "normalized_link": "https://www.gsmarena.com/amazons_next_ai_chip_is_set_to_use_samsung_and_sk_hynix_hbm_memory-news-75781.php",
+      "summary": "Samsung has already been shipping HBM4 to customers since February, and it started sampling the faster, higher-capacity HBM4E in May. Now Nafea Bshara, Amazon's vice president of semiconductor design, has told The Korea Economic Daily that the company is in talks with Samsung and SK Hynix to put HBM4 and HBM4E memory on its next AI chip, Trainium4. Bshara, a co-founder of Amazon's Annapurna Labs chip unit, spoke at AWS re:Invent in Las Vegas. He said Amazon is working with the top… [усечено]",
+      "published": "2026-12-04T20:53:02Z",
+      "collected_at": "2026-12-06T03:07:53Z"
+    },
+    {
+      "publication_id": "46dc6443cb0e0805",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Deal: the Galaxy S26 FE is £240 off and Samsung UK is offering £150 cashback",
+      "link": "https://www.gsmarena.com/deal_the_galaxy_s26_fe_is_240_off_and_samsung_uk_is_offering_150_cashback-news-75785.php",
+      "normalized_link": "https://www.gsmarena.com/deal_the_galaxy_s26_fe_is_240_off_and_samsung_uk_is_offering_150_cashback-news-75785.php",
+      "summary": "The Samsung Galaxy S26 FE is officially priced at £700 on Samsung UK, which is a rather hefty sum for an FE model – especially one that didn’t upgrade all that much compared to the S25 FE. Finally, we found an offer that makes the S26 FE very easy to recommend if you are looking for a mid-ranger. It’s in two steps. First, Amazon UK is offering a 34% discount for the base 128GB model and 31% for the 256GB upgrade. Step two is Samsung UK’s cashback offer – £150 for the S26 FE. Note… [усечено]",
+      "published": "2026-12-04T19:21:02Z",
+      "collected_at": "2026-12-06T03:07:53Z"
+    },
+    {
+      "publication_id": "a68fbf0d95a51c8b",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "A fifth of all iOS apps are now optimized for the iPhone Duo",
+      "link": "https://www.gsmarena.com/a_fifth_of_all_ios_apps_are_now_optimized_for_the_iphone_duo-news-75772.php",
+      "normalized_link": "https://www.gsmarena.com/a_fifth_of_all_ios_apps_are_now_optimized_for_the_iphone_duo-news-75772.php",
+      "summary": "Apple just hit another milestone in its iPhone Duo app optimization push. Just two weeks ago we got confirmation that 200,000 apps were ready to take advantage of the foldable iPhone’s display, Apple SVP of Worldwide Marketing Greg Joswiak verified that the figure has now doubled and stands at over 400,000 apps. This development comes exactly 6 weeks after the Duo became available at the end of October. And now at 400,000+!— Greg Joswiak (@gregjoz) December 4, 2026 This means that… [усечено]",
+      "published": "2026-12-04T17:54:02Z",
+      "collected_at": "2026-12-06T03:07:53Z"
+    },
+    {
+      "publication_id": "33946533c8886b3f",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Qualcomm is working on a dedicated AI chip for phones and tablets, here's when it's coming",
+      "link": "https://www.gsmarena.com/qualcomm_is_working_on_a_dedicated_ai_chip_for_phones_and_tablets_heres_when_its_coming-news-75776.php",
+      "normalized_link": "https://www.gsmarena.com/qualcomm_is_working_on_a_dedicated_ai_chip_for_phones_and_tablets_heres_when_its_coming-news-75776.php",
+      "summary": "Qualcomm's Snapdragon 8 Elite Extreme Gen 6 chipset, which debuted in September, already puts a lot of emphasis on on-device AI. Now the company's CEO, Cristiano Amon, has revealed that Qualcomm will announce a dedicated AI coprocessor at Mobile World Congress in March. Speaking at the UBS Global Technology and AI Conference earlier this week, Amon said the chip will work as a coprocessor for phones and tablets. He described it as a very small chip, small enough to sit in the palm of… [усечено]",
+      "published": "2026-12-04T16:33:02Z",
+      "collected_at": "2026-12-06T03:07:53Z"
+    },
+    {
+      "publication_id": "de8eb39e2331b178",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "South Korean minister nominee slammed for calling Singaporeans world’s ‘filthiest people’",
+      "link": "https://www.scmp.com/week-asia/politics/article/3376927/south-korean-minister-nominee-slammed-calling-singaporeans-worlds-filthiest-people",
+      "normalized_link": "https://www.scmp.com/week-asia/politics/article/3376927/south-korean-minister-nominee-slammed-calling-singaporeans-worlds-filthiest-people",
+      "summary": "A South Korean minister nominee has been criticised over his past comments referring to Singaporeans of various races as “the filthiest people in the world”, with an opposition lawmaker in Seoul calling for his resignation. Interior minister nominee Han Jun-ho was working as an announcer at broadcaster MBC when he made the controversial remarks during an interview in 2011 with an in-house blog run by the company’s public relations department, according to a report by the Korea… [усечено]",
+      "published": "2026-12-04T15:01:46Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "5231c1c7a6b17fce",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Xiaomi 18 seemingly shows up on Geekbench confirming its chipset",
+      "link": "https://www.gsmarena.com/xiaomi_18_seemingly_shows_up_on_geekbench_confirming_its_chipset-news-75773.php",
+      "normalized_link": "https://www.gsmarena.com/xiaomi_18_seemingly_shows_up_on_geekbench_confirming_its_chipset-news-75773.php",
+      "summary": "Xiaomi revealed the design and camera specs of the upcoming Xiaomi 18 yesterday, and confirmed it will be unveiled in China later this month. Today a device with the model number M261DB, which is being rumored to be the vanilla Xiaomi 18, has shown up on Geekbench. It has been tested twice in Geekbench 7 so far. One run scored 3,267 in single-core and 10,563 in multi-core, the other 3,263 and 10,406. Both listings show the Snapdragon 8 Elite Gen 6 chipset, 16GB of RAM, and Android… [усечено]",
+      "published": "2026-12-04T14:06:02Z",
+      "collected_at": "2026-12-06T03:07:53Z"
+    },
+    {
+      "publication_id": "120d1d79c1cbcb93",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "SCMP renews Kadin Indonesia deal to forge closer China-Indonesia business ties",
+      "link": "https://www.scmp.com/week-asia/economics/article/3376920/scmp-renews-kadin-indonesia-deal-forge-closer-china-indonesia-business-ties",
+      "normalized_link": "https://www.scmp.com/week-asia/economics/article/3376920/scmp-renews-kadin-indonesia-deal-forge-closer-china-indonesia-business-ties",
+      "summary": "The South China Morning Post on Friday renewed an agreement with the Indonesian Chamber of Commerce and Industry (Kadin Indonesia) to establish a platform to drive conversations between business leaders of Indonesia and China. Both parties aim to advance connectivity and information sharing by leveraging their networks – the SCMP’s international readership and Kadin Indonesia’s network of enterprises – as Beijing’s economic clout grows in Southeast Asia. The memorandum of understanding was...",
+      "published": "2026-12-04T13:23:03Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "90b096dcc6c960e7",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "vivo S70 series launch date is now official",
+      "link": "https://www.gsmarena.com/vivo_s70_series_launch_date_is_now_official-news-75774.php",
+      "normalized_link": "https://www.gsmarena.com/vivo_s70_series_launch_date_is_now_official-news-75774.php",
+      "summary": "vivo has confirmed the launch date of its S70 series in China, following the opening of blind pre-orders late last month. The company also shared a short teaser video on its social media channels, but kept the phones' designs under wraps. The vivo S70 series will debut in China on December 14, the company confirmed in a Weibo post. The lineup could include the standard vivo S70 and the S70 Flagship Edition, according to the post. The accompanying teaser video also shows one of the… [усечено]",
+      "published": "2026-12-04T13:01:03Z",
+      "collected_at": "2026-12-06T03:07:53Z"
+    },
+    {
+      "publication_id": "30e50dd5398e483d",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "The Western media of malice and the real axis of menace",
+      "link": "https://www.scmp.com/opinion/world-opinion/article/3376576/western-media-malice-and-real-axis-menace",
+      "normalized_link": "https://www.scmp.com/opinion/world-opinion/article/3376576/western-media-malice-and-real-axis-menace",
+      "summary": "There is a new “axis of malice”, at least according to The Economist. Its November 21 cover carries that phrase, obviously meant to evoke the “axis of evil”, the old and discredited term US president George W. Bush used to justify his disastrous war in Iraq. The subtitle reads “The four spoilers menacing the West”, and the graphic depicts four attack drones bearing the flags of North Korea, China, Iran and Russia. I am no military buff, but I have watched enough YouTube clips to know… [усечено]",
+      "published": "2026-12-04T12:30:10Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "fdd77aca8089d292",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "iPhone 20 Pro may get a 3D-printed titanium mid-frame",
+      "link": "https://www.gsmarena.com/iphone_20_pro_may_get_a_3dprinted_titanium_midframe-news-75768.php",
+      "normalized_link": "https://www.gsmarena.com/iphone_20_pro_may_get_a_3dprinted_titanium_midframe-news-75768.php",
+      "summary": "We've already heard that Apple may be bringing titanium back for its 20th-anniversary iPhone 20 Pro models, after switching to aluminum for the iPhone 17 Pro and iPhone 18 Pro. Today a tipster on Weibo says orders of titanium powder for delivery in 2027 have increased significantly, with Apple's anniversary phones listed as one expected use. He also guesses that the top three phone makers may all be testing the material. Last week, the same source claimed that the anniversary Pro… [усечено]",
+      "published": "2026-12-04T11:56:02Z",
+      "collected_at": "2026-12-06T03:07:53Z"
+    },
+    {
+      "publication_id": "67f7e2c58cb636f4",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Thousands in Myanmar protest against Rohingya genocide ruling",
+      "link": "https://www.scmp.com/news/asia/southeast-asia/article/3376902/thousands-myanmar-protest-against-rohingya-genocide-ruling",
+      "normalized_link": "https://www.scmp.com/news/asia/southeast-asia/article/3376902/thousands-myanmar-protest-against-rohingya-genocide-ruling",
+      "summary": "Thousands of nationalist protesters marched through Myanmar’s two largest cities Friday, rallying against a ruling by the United Nations’ top court that the state perpetrated genocide on its Rohingya Muslim minority. Flying Myanmar flags through Yangon, a procession including ranks of robed monks began at a monastery near the country’s holiest Buddhist site, Shwedagon Pagoda, and ended at city hall bellowing the national anthem. Crowds organised by the “Patriotic Myanmar Monks’ Union” and...",
+      "published": "2026-12-04T11:15:07Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "8871a82d669eccde",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "itel launches card-sized feature phone Nano Pro with metal frame and Type-C charging",
+      "link": "https://www.gsmarena.com/itel_nano_pro_features_price_sale_date-news-75775.php",
+      "normalized_link": "https://www.gsmarena.com/itel_nano_pro_features_price_sale_date-news-75775.php",
+      "summary": "Most of you here may know itel as a smartphone brand, but it also offers feature phones, with the latest addition to the lineup being the Nano Pro. The itel Nano Pro is a card-sized compact feature phone with a metal frame, slim design, and an LED-backlit keypad with vibration feedback. It's a single-SIM 2G phone powered by MediaTek's MT6261D processor, with 4MB of RAM and 4MB of onboard storage, expandable to 32GB via a microSD card. It can store up to 1,000 contacts and 500 SMS.… [усечено]",
+      "published": "2026-12-04T10:53:02Z",
+      "collected_at": "2026-12-06T03:07:53Z"
+    },
+    {
+      "publication_id": "4d94f366bb7cd09d",
+      "source_id": "energy_today",
+      "source_name": "Energy Today",
+      "feed_url": "https://energytoday.pro/feed/",
+      "independence_group": "energy_today",
+      "dedupe_group": "ru_oil_gas",
+      "topics": [
+        "oil_gas",
+        "energy"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "В Германии 2/3 электроэнергии из ВИЭ и рекордные цены на электроэнергию",
+      "link": "https://energytoday.pro/novosti-rynka/v-germanii-2-3-elektroenergii-iz-vie-i-rekordnye-czeny-na-elektroenergiyu",
+      "normalized_link": "https://energytoday.pro/novosti-rynka/v-germanii-2-3-elektroenergii-iz-vie-i-rekordnye-czeny-na-elektroenergiyu",
+      "summary": "Доля возобновляемой энергии в производстве электроэнергии в Германии достигла рекордного уровня в третьем квартале года, составив 65,4% Да, экологи будет…",
+      "published": "2026-12-04T10:28:00Z",
+      "collected_at": "2026-12-06T03:07:50Z"
+    },
+    {
+      "publication_id": "d2e72464d0c3b729",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Why Trump’s tariff ‘pressure tactic’ offers India slim gains at steep political cost",
+      "link": "https://www.scmp.com/week-asia/economics/article/3376888/why-trumps-tariff-pressure-tactic-offers-india-slim-gains-steep-political-cost",
+      "normalized_link": "https://www.scmp.com/week-asia/economics/article/3376888/why-trumps-tariff-pressure-tactic-offers-india-slim-gains-steep-political-cost",
+      "summary": "India is facing fresh pressure from US President Donald Trump to conclude a long-pending trade deal, but analysts say giving more concessions to secure lower tariffs could be politically and economically costly. US Trade Representative Jamieson Greer announced proposed tariffs on imports from 14 major trading partners, including India, the EU, China and Vietnam, on November 25. Washington has proposed reducing India’s duties from 25 per cent to 17 per cent if a trade deal can be… [усечено]",
+      "published": "2026-12-04T09:46:32Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "9bf15b1bb840143e",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "South Korea cuts ex-president Yoon’s jail term for drone flights to North",
+      "link": "https://www.scmp.com/news/asia/east-asia/article/3376877/south-korea-cuts-ex-president-yoons-jail-term-drone-flights-north",
+      "normalized_link": "https://www.scmp.com/news/asia/east-asia/article/3376877/south-korea-cuts-ex-president-yoons-jail-term-drone-flights-north",
+      "summary": "A South Korean appeal court on Friday cut former president Yoon Suk-yeol’s sentence by seven years for sending drones into North Korea to “manufacture” a crisis ahead of his disastrous martial law bid. Yoon is already in detention while he appeals against a separate life sentence for leading an insurrection with his martial law declaration in 2024. The drone flights, about two months before Yoon suspended civilian rule, sparked anger in Pyongyang, which also accused the South of dropping...",
+      "published": "2026-12-04T09:45:06Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "838a834dee1ce962",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Meta is considering a smartphone as part of its Muse hardware plans",
+      "link": "https://www.gsmarena.com/meta_is_considering_a_smartphone_as_part_of_its_muse_hardware_plans-news-75767.php",
+      "normalized_link": "https://www.gsmarena.com/meta_is_considering_a_smartphone_as_part_of_its_muse_hardware_plans-news-75767.php",
+      "summary": "Meta has spent years building a computing platform to cut its reliance on Apple and Google, investing heavily in AR and VR, and has shipped increasingly popular smart glasses. But it never managed to put together an ecosystem that could rival the big smartphone makers. Today, Bloomberg's Mark Gurman reports that Meta is now open to a \"smartphone-like\" device, with its Muse AI agent at its center. This week the company launched the $299 Muse Charm, which has a roughly 2-inch screen… [усечено]",
+      "published": "2026-12-04T09:14:02Z",
+      "collected_at": "2026-12-06T03:07:53Z"
+    },
+    {
+      "publication_id": "a6aa69c3231a0bdf",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Jensen Huang grilling, Kim state visit, China economy meeting",
+      "link": "https://www.scmp.com/plus/tech/tech-war/article/3376860/jensen-huang-grilling-kim-state-visit-china-economy-meeting",
+      "normalized_link": "https://www.scmp.com/plus/tech/tech-war/article/3376860/jensen-huang-grilling-kim-state-visit-china-economy-meeting",
+      "summary": "United States senators battered Nvidia chief executive Jensen Huang in three hours of public testimony on Thursday over his relationship with an alleged Chinese spy and security lapses that helped restricted artificial intelligence (AI) chips reach China. Huang told the Senate Banking Committee that he continued an affair with the alleged spy, Alice Huang, even after she came under suspicion for diverting high-end chips to China. He also said he didn’t believe he needed to report the...",
+      "published": "2026-12-04T09:00:14Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "7d11747c8e4b6ca6",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Indonesia weighs new financial hub near Singapore after US firms show interest",
+      "link": "https://www.scmp.com/week-asia/economics/article/3376864/indonesia-weighs-new-financial-hub-near-singapore-after-us-firms-show-interest",
+      "normalized_link": "https://www.scmp.com/week-asia/economics/article/3376864/indonesia-weighs-new-financial-hub-near-singapore-after-us-firms-show-interest",
+      "summary": "Indonesia is considering setting up an international financial centre (IFC) near Singapore, in a bid to attract more global capital and leverage its neighbour’s reputation as an economic gateway. While the proximity could lead to spillover benefits for Jakarta, economists warned that investor confidence would need to be restored for such an IFC to take flight. At the New Asia Forum in Bali on Thursday, President Prabowo Subianto said Indonesia would consider opening its third IFC if investor...",
+      "published": "2026-12-04T08:57:09Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "57effd306a63e9e6",
+      "source_id": "gsmarena_news",
+      "source_name": "GSMArena — новости и обзоры",
+      "feed_url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "independence_group": "gsmarena",
+      "dedupe_group": "global_gadgets",
+      "topics": [
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "iQOO tells the design story of the iQOO 16s",
+      "link": "https://www.gsmarena.com/iqoo_16s_vector_grey_design_story-news-75771.php",
+      "normalized_link": "https://www.gsmarena.com/iqoo_16s_vector_grey_design_story-news-75771.php",
+      "summary": "iQOO will launch the iQOO 16s in Malaysia and Russia next week, followed by India. iQOO Malaysia revealed that the iQOO 16s will come in Vector Grey and Shadow Black, while Russian retailers revealed its specs. Today, iQOO's Indian branch shared the design story of the iQOO 16s' Vector Grey model. The Vector Grey model's back panel features patterned cutouts. It's made of a single piece of cold-carved glass that underwent 33 precision cutting and polishing processes to create a 3D… [усечено]",
+      "published": "2026-12-04T08:11:02Z",
+      "collected_at": "2026-12-06T03:07:53Z"
+    },
+    {
+      "publication_id": "265d20c9c7fc36c8",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "US$126m aid deal widens US-Philippine military alliance into economic partnership",
+      "link": "https://www.scmp.com/week-asia/economics/article/3376854/us126m-aid-deal-widens-us-philippine-military-alliance-economic-partnership",
+      "normalized_link": "https://www.scmp.com/week-asia/economics/article/3376854/us126m-aid-deal-widens-us-philippine-military-alliance-economic-partnership",
+      "summary": "Washington’s US$126 million aid deal with the Philippines signals a push to broaden their long-standing military alliance into an economic partnership, analysts say, with the funding lending substance to earlier investment pledges. The five-year agreement will support US-Philippine initiatives such as the Luzon Economic Corridor, while strengthening supply chains in strategic sectors such as critical minerals and digital technologies. While the deal does not constitute direct infrastructure...",
+      "published": "2026-12-04T08:04:17Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "460e285933074991",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Seoul hopes to land Unesco taekwondo heritage spot after North Korea wins one",
+      "link": "https://www.scmp.com/news/asia/east-asia/article/3376853/seoul-hopes-land-unesco-taekwondo-heritage-spot-after-north-korea-wins-one",
+      "normalized_link": "https://www.scmp.com/news/asia/east-asia/article/3376853/seoul-hopes-land-unesco-taekwondo-heritage-spot-after-north-korea-wins-one",
+      "summary": "South ⁠Korea is seeking recognition for ⁠taekwondo on Unesco’s list of ⁠intangible cultural heritage, the country’s ambassador to the UN cultural organisation said, after North Korea secured a listing for the traditional Korean martial art. Seoul’s Unesco ambassador Kim Ji-hee said in a statement that the country’s version ‌of taekwondo was “living heritage” practised in more than 200 countries and had been an official Olympic sport since the 2000 Sydney Games. Citing a Unesco committee’s...",
+      "published": "2026-12-04T08:03:37Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "4305b681adcbbcc6",
+      "source_id": "cbr_press",
+      "source_name": "Банк России — пресс-релизы",
+      "feed_url": "https://www.cbr.ru/rss/RssPress",
+      "independence_group": "cbr",
+      "dedupe_group": "ru_macro",
+      "topics": [
+        "economy"
+      ],
+      "tier": 1,
+      "reliability": "high",
+      "title": "Фигурное катание: красота, застывшая в металле (04.12.2026)",
+      "link": "https://www.cbr.ru/press/PR?file=639319727784436789COINS.htm",
+      "normalized_link": "https://www.cbr.ru/press/PR?file=639319727784436789COINS.htm",
+      "summary": "Банк России 7 декабря 2026 года выпускает в обращение памятную серебряную монету номиналом 3 рубля «Фигурное катание» серии «Российский спорт» (каталожный № 5111-0548). Фигурное катание – это спорт, в котором сила встречается с грацией, а труд превращается в настоящее искусство. Здесь каждый прыжок, каждое вращение – точность, а выступление – красивая история, которая завораживает миллионы зрителей. В 1908 году фигурное катание стало первым зимним видом спорта в олимпийской… [усечено]",
+      "published": "2026-12-04T07:17:00Z",
+      "collected_at": "2026-12-06T03:07:51Z"
+    },
+    {
+      "publication_id": "32241a04b151dbbd",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Malaysian police arrest 13 mule account holders in sextortion crackdown",
+      "link": "https://www.scmp.com/news/asia/southeast-asia/article/3376832/malaysian-police-arrest-13-mule-account-holders-sextortion-crackdown",
+      "normalized_link": "https://www.scmp.com/news/asia/southeast-asia/article/3376832/malaysian-police-arrest-13-mule-account-holders-sextortion-crackdown",
+      "summary": "Malaysian police have arrested 13 suspected mule account holders in connection with sexual extortion cases involving losses amounting to 66,819 ringgit (US$15,938). Johor police chief Commissioner Ab Rahaman Arsad said the suspects, seven men and six women, all locals, were arrested during an operation dubbed “Ops Bugil” on Tuesday. “The operation was carried out in Johor, Melaka, Selangor, Kuala Lumpur, Pahang, Sarawak and Penang,” Ab Rahaman said in a statement. “Following the… [усечено]",
+      "published": "2026-12-04T06:48:51Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "d282475719bacf70",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Thailand faces familiar questions on gun control after deadly Suphan Buri mall attack",
+      "link": "https://www.scmp.com/week-asia/people/article/3376827/thailand-faces-familiar-questions-gun-control-after-deadly-suphan-buri-mall-attack",
+      "normalized_link": "https://www.scmp.com/week-asia/people/article/3376827/thailand-faces-familiar-questions-gun-control-after-deadly-suphan-buri-mall-attack",
+      "summary": "A disturbed young man, a gun and a fatal rampage – Thailand is once again confronting the depressingly familiar aftermath of another shooting in a nation where weapons are easily attainable. Stressed by university studies, a 20-year-old man allegedly took a pistol from his father’s locked drawer on Thursday afternoon, entered the Robinson mall in Suphan Buri, central Thailand, and opened fire, killing a pregnant woman and wounding a 10-year-old. The shooting spree was captured on the shopping...",
+      "published": "2026-12-04T06:04:29Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "994bc17c4bd24de2",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "What Philippine coffee tax outrage reveals about industry’s brewing woes",
+      "link": "https://www.scmp.com/week-asia/people/article/3376747/what-philippine-coffee-tax-outrage-reveals-about-industrys-brewing-woes",
+      "normalized_link": "https://www.scmp.com/week-asia/people/article/3376747/what-philippine-coffee-tax-outrage-reveals-about-industrys-brewing-woes",
+      "summary": "Joab Jorge, owner and head roaster of Dream Latte, a cafe in Bataan, about 135km (84 miles) northwest of Manila, has noticed the usual throngs of coffee-goers thinning out. Rising costs across the Philippines have forced his shop to raise prices, even as customers tighten their budgets. That pressure explains why Jorge was livid when a liquor industry executive proposed taxing coffee last week, citing younger Filipinos’ growing preference for the drink over alcohol. His anger was… [усечено]",
+      "published": "2026-12-04T05:00:14Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "d596f0d273f775c4",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Fatal gold mine flood exposes why Indonesia’s crackdown is failing",
+      "link": "https://www.scmp.com/week-asia/politics/article/3376763/fatal-gold-mine-flood-exposes-why-indonesias-crackdown-failing",
+      "normalized_link": "https://www.scmp.com/week-asia/politics/article/3376763/fatal-gold-mine-flood-exposes-why-indonesias-crackdown-failing",
+      "summary": "A second deadly mining disaster this year in Indonesia’s West Java has laid bare the challenges facing President Prabowo Subianto’s administration in stamping out illegal mining. Analysts say factors perpetuating the activity include high profits, entrenched business networks and job scarcity. While Jakarta has stepped up efforts to curb an illicit industry that deprives the state of substantial revenue, observers warn that enforcement operations alone are unlikely to dismantle the wider...",
+      "published": "2026-12-04T04:00:18Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    },
+    {
+      "publication_id": "aebdc8672737339b",
+      "source_id": "scmp_news",
+      "source_name": "South China Morning Post (SCMP)",
+      "feed_url": "https://www.scmp.com/rss/3/feed",
+      "independence_group": "scmp",
+      "dedupe_group": "asia_news",
+      "topics": [
+        "economy",
+        "tech"
+      ],
+      "tier": 3,
+      "reliability": "medium",
+      "title": "Sara Duterte rejects charges in ‘politicised’ impeachment trial",
+      "link": "https://www.scmp.com/news/asia/southeast-asia/article/3376798/philippines-sara-duterte-testifies-impeachment-trial-fight-political-future",
+      "normalized_link": "https://www.scmp.com/news/asia/southeast-asia/article/3376798/philippines-sara-duterte-testifies-impeachment-trial-fight-political-future",
+      "summary": "Philippine Vice-President Sara Duterte took the stand on Friday in an impeachment trial that she described as politicised and damaging, in a long-awaited appearance before a Senate court that could kill off her hopes of becoming president. Duterte, the front runner in opinion polls ahead of the 2028 election, rejected ‌the charge of amassing unexplained wealth while as vice-president and said the high-profile trial was part of “a pattern of political persecution”. Security was tight… [усечено]",
+      "published": "2026-12-04T03:19:02Z",
+      "collected_at": "2026-12-06T03:07:54Z"
+    }
+  ]
+}
