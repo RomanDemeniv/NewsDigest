@@ -108,6 +108,7 @@ from .publication import (
     date_precision as _publication_date_precision,
     domain_from_url,
 )
+from .publishing_metadata import build_issue_metadata
 
 __all__ = [
     "ANALYTICAL_SYSTEM_PROMPT",
@@ -4063,6 +4064,8 @@ def render_issue_markdown(
     *,
     include_front_matter: bool = True,
     include_service_section: bool = True,
+    outlet_names: Mapping[str, str] | None = None,
+    secondary_topics: Mapping[str, Sequence[str]] | None = None,
 ) -> str:
     """Отрендерить AnalyticalIssue напрямую, без пула публикаций.
 
@@ -4081,6 +4084,13 @@ def render_issue_markdown(
             (статус, ограничения охвата, расхождения). В производственном
             выпуске он не публикуется: там ограничения оформляет модуль
             статуса.
+        outlet_names: Известные названия изданий по ID источника (пакет 4.4).
+            Неизвестный источник показывается доменом: интерфейс не
+            придумывает название издания.
+        secondary_topics: Дополнительные тематические метки по ID события.
+            Обычно не передаются: они выводятся из ``evidence``. Параметр
+            нужен локальному предпросмотру, который передаёт уже собранный
+            реестр источников вместо полного результата обогащения.
     """
     from .analytics import (
         TOPIC_TITLES,
@@ -4103,9 +4113,26 @@ def render_issue_markdown(
 
     lines: list[str] = []
     if include_front_matter:
+        # Издательские метаданные пакета 4.2: картина дня, статус, направления
+        # и карточки событий с источниками. Сбой сбора метаданных не должен
+        # лишать выпуск публикации: тогда остаётся прежний front matter, а сайт
+        # показывает выпуск в режиме совместимости.
+        try:
+            extra = build_issue_metadata(
+                issue,
+                registry,
+                outlets=outlet_names,
+                secondary_topics=secondary_topics,
+                evidence=evidence,
+            )
+        except Exception:  # noqa: BLE001 — метаданные не должны ломать выпуск
+            extra = None
         lines.append(
             build_front_matter(
-                issue_date, front_events, lead_index=lead_index
+                issue_date,
+                front_events,
+                lead_index=lead_index,
+                extra=extra,
             ).rstrip()
         )
 

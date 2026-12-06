@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none" stroke="#6f7c8c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="oil-title">
+  <title id="oil-title">Нефть и газ: буровая вышка и трубопровод</title>
+  <line x1="60" y1="292" x2="580" y2="292" stroke-opacity="0.55"/>
+  <path d="M150 292 L192 118 L234 292"/>
+  <path d="M164 250 L220 250 M174 210 L210 210 M183 172 L201 172"/>
+  <path d="M150 292 L192 214 L234 292"/>
+  <line x1="178" y1="118" x2="206" y2="118"/>
+  <line x1="192" y1="118" x2="192" y2="100"/>
+  <path d="M252 308 H520" stroke-width="6"/>
+  <path d="M300 308 V288 H360 V308 M400 308 V288 H460 V308"/>
+  <circle cx="380" cy="308" r="14"/>
+  <path d="M380 294 V274" stroke-opacity="0.7"/>
+  <path d="M470 150 C470 150 500 190 500 208 A30 30 0 0 1 440 208 C440 190 470 150 470 150 Z" stroke="#4a90e2" fill="#4a90e2" fill-opacity="0.16"/>
+  <path d="M540 260 H556 M540 244 H556 M540 276 H556" stroke-opacity="0.6"/>
+</svg>

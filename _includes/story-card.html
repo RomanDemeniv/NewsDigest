@@ -1,0 +1,260 @@
+{%- comment -%}
+  Карточка новости с двумя уровнями чтения.
+
+  Краткий уровень всегда виден: тема, тип информации, заголовок, суть,
+  ключевые цифры, значимость и последствия, основной источник и число
+  дополнительных источников.
+  Раскрываемый уровень даёт аналитику, контекст и механизм, заявления и
+  прогнозы, неопределённость, контрольные точки, визуализации, служебные
+  метаданные и дополнительные источники.
+
+  Краткий уровень главной страницы компактнее: он берёт подготовленный
+  `summary_brief` (сокращение только целыми предложениями и только без
+  потери оговорок), показывает не больше двух ключевых цифр и не повторяет
+  полный текст. Если безопасного сокращения нет, выводится исходный анонс —
+  предложение никогда не обрывается. Полная информация остаётся на странице
+  выпуска.
+
+  Повторы не создаются: суть уже содержит факты, поэтому отдельный список
+  фактов выводится только тогда, когда суть построена на заявлении или
+  прогнозе. Основной источник не повторяется в перечне дополнительных.
+
+  Параметры:
+    story       — событие из page.events;
+    variant     — lead | main | additional | brief;
+    link_url    — ссылка на выпуск (для главной страницы);
+    details     — "full", чтобы показать раскрываемый уровень;
+    brief       — "true", чтобы использовать сокращённый анонс и две цифры;
+    media       — "off", чтобы не выводить изображение.
+{%- endcomment -%}
+{%- assign story = include.story -%}
+{%- assign variant = include.variant | default: "main" -%}
+{%- assign with_details = false -%}
+{%- if include.details == "full" -%}{%- assign with_details = true -%}{%- endif -%}
+{%- assign with_media = true -%}
+{%- if include.media == "off" -%}{%- assign with_media = false -%}{%- endif -%}
+{%- assign compact = false -%}
+{%- if include.brief == "true" -%}{%- assign compact = true -%}{%- endif -%}
+{%- assign summary_text = story.summary -%}
+{%- if compact and story.summary_brief -%}{%- assign summary_text = story.summary_brief -%}{%- endif -%}
+{%- assign consequences_text = story.consequences -%}
+{%- if compact and story.consequences_brief -%}{%- assign consequences_text = story.consequences_brief -%}{%- endif -%}
+<article class="story story--{{ variant }}{% if compact %} story--brief{% endif %}" id="{{ story.id }}" data-event-id="{{ story.id }}" data-topics="{% if story.topics %}{{ story.topics | join: ' ' }}{% else %}{{ story.topic }}{% endif %}">
+  <header class="story-head">
+    <p class="story-kicker">
+      <span class="story-topic">{% include topic-name.html id=story.topic %}</span>
+      {%- unless compact -%}
+      {%- if story.topics and story.topics.size > 1 -%}
+      {%- for code in story.topics -%}
+      {%- if forloop.index0 > 0 -%}
+      <span class="story-topic story-topic--extra">{% include topic-name.html id=code %}</span>
+      {%- endif -%}
+      {%- endfor -%}
+      {%- endif -%}
+      {%- endunless -%}
+      {%- if story.info_type_label %}<span class="story-type">{{ story.info_type_label | escape }}</span>{% endif -%}
+      {%- if story.confidence %}<span class="badge" title="Степень подтверждения">{{ story.confidence.label | escape }}</span>{% endif -%}
+    </p>
+    {%- if variant == "lead" %}
+    <h2 class="story-title">
+      {%- if include.link_url %}<a href="{{ include.link_url }}">{{ story.title | escape }}</a>{% else %}{{ story.title | escape }}{% endif -%}
+    </h2>
+    {%- else %}
+    <h3 class="story-title">
+      {%- if include.link_url %}<a href="{{ include.link_url }}">{{ story.title | escape }}</a>{% else %}{{ story.title | escape }}{% endif -%}
+    </h3>
+    {%- endif %}
+  </header>
+
+  {%- if with_media -%}
+  {%- include media.html image=story.image alt=story.title caption=story.image_caption illustration=story.illustration -%}
+  {%- endif %}
+
+  {%- if summary_text %}
+  <p class="story-summary">{{ summary_text | escape }}</p>
+  {%- endif %}
+
+  {%- if story.figures and story.figures.size > 0 %}
+  <ul class="story-figures" aria-label="Ключевые цифры">
+    {%- if compact %}
+    {%- for figure in story.figures limit: 2 %}
+    <li>{{ figure | escape }}</li>
+    {%- endfor %}
+    {%- assign hidden_figures = story.figures.size | minus: 2 %}
+    {%- if hidden_figures > 0 %}
+    <li class="figure-more">ещё {{ hidden_figures }}</li>
+    {%- endif %}
+    {%- else %}
+    {%- for figure in story.figures %}
+    <li>{{ figure | escape }}</li>
+    {%- endfor %}
+    {%- endif %}
+  </ul>
+  {%- endif %}
+
+  {%- if consequences_text %}
+  <p class="story-consequence">
+    <span class="label">Значимость и последствия</span>
+    {{ consequences_text | escape }}
+  </p>
+  {%- endif %}
+
+  {%- if story.primary_source %}
+  <p class="story-source">
+    <span class="label">Основной источник</span>
+    {%- if story.primary_source.url -%}
+    <a href="{{ story.primary_source.url }}" rel="noopener noreferrer" target="_blank">{{ story.primary_source.name | escape }}</a>
+    {%- else -%}
+    {{ story.primary_source.name | escape }}
+    {%- endif -%}
+    {%- if story.primary_source.outlet and story.primary_source.domain %} <span class="source-domain">{{ story.primary_source.domain | escape }}</span>{% endif -%}
+    {%- if story.primary_source.date %} <time datetime="{{ story.primary_source.date }}">{{ story.primary_source.date | date: "%d.%m.%Y" }}</time>{% endif -%}
+    <span class="story-source-access">{{ story.primary_source.access_label | escape }}</span>
+    {%- if story.additional_label %} <span class="story-source-more">{{ story.additional_label | escape }}</span>{% endif -%}
+  </p>
+  {%- endif %}
+
+  {%- if with_details %}
+  <details class="story-more">
+    <summary>
+      <span class="story-more-open">Подробный разбор и источники</span>
+      <span class="story-more-close">Свернуть разбор</span>
+    </summary>
+    <div class="story-detail">
+      {%- if story.visuals and story.visuals.size > 0 %}
+      <div class="story-visuals">
+        {%- for chart in story.visuals %}
+        {%- include viz.html chart=chart %}
+        {%- endfor %}
+      </div>
+      {%- endif %}
+
+      {%- if story.analysis %}
+      <section class="story-block">
+        <h4>Аналитический вывод NewsDigest</h4>
+        <ul>
+          {%- for item in story.analysis %}
+          <li>{{ item | escape }}</li>
+          {%- endfor %}
+        </ul>
+      </section>
+      {%- endif %}
+
+      {%- if story.context %}
+      <section class="story-block">
+        <h4>Контекст и механизм</h4>
+        <p>{{ story.context | escape }}</p>
+      </section>
+      {%- endif %}
+
+      {%- if story.statements %}
+      <section class="story-block">
+        <h4>Заявления и прогнозы</h4>
+        <ul class="story-statements">
+          {%- for statement in story.statements %}
+          <li><span class="statement-kind">{{ statement.label | escape }}</span>{{ statement.text | escape }}</li>
+          {%- endfor %}
+        </ul>
+      </section>
+      {%- endif %}
+
+      {%- if story.facts %}
+      <section class="story-block">
+        <h4>Подтверждённые факты</h4>
+        <ul>
+          {%- for fact in story.facts %}
+          <li>{{ fact | escape }}</li>
+          {%- endfor %}
+        </ul>
+      </section>
+      {%- endif %}
+
+      {%- if story.uncertainty %}
+      <section class="story-block story-block--warning">
+        <h4>Неопределённость</h4>
+        <p>{{ story.uncertainty | escape }}</p>
+      </section>
+      {%- endif %}
+
+      {%- if story.checkpoints %}
+      <section class="story-block">
+        <h4>Контрольные точки</h4>
+        <ul>
+          {%- for checkpoint in story.checkpoints %}
+          <li>{{ checkpoint | escape }}</li>
+          {%- endfor %}
+        </ul>
+      </section>
+      {%- endif %}
+
+      {%- if story.personal_relevance %}
+      <section class="story-block">
+        <h4>Персональная польза</h4>
+        <p>{{ story.personal_relevance | escape }}</p>
+      </section>
+      {%- endif %}
+
+      {%- if story.limits %}
+      <section class="story-block story-block--warning">
+        <h4>Ограничения материала</h4>
+        <ul>
+          {%- for limit in story.limits %}
+          <li>{{ limit | escape }}</li>
+          {%- endfor %}
+        </ul>
+      </section>
+      {%- endif %}
+
+      {%- if story.additional_sources %}
+      <details class="story-sources">
+        <summary>Дополнительные источники ({{ story.additional_sources.size }})</summary>
+        <ul>
+          {%- for source in story.additional_sources %}
+          <li>
+            {%- if source.url -%}
+            <a href="{{ source.url }}" rel="noopener noreferrer" target="_blank">{{ source.name | escape }}</a>
+            {%- else -%}
+            <span>{{ source.name | escape }}</span>
+            {%- endif -%}
+            {%- if source.outlet and source.domain %} <span class="source-domain">{{ source.domain | escape }}</span>{% endif -%}
+            {%- if source.date %} <time datetime="{{ source.date }}">{{ source.date | date: "%d.%m.%Y" }}</time>{% endif -%}
+            <span class="source-note">{{ source.access_label | escape }}</span>
+            {%- if source.truncated %}<span class="source-note">текст сокращён пределом загрузки</span>{% endif -%}
+          </li>
+          {%- endfor %}
+        </ul>
+      </details>
+      {%- endif %}
+
+      <footer class="story-meta">
+        <dl>
+          {%- if story.event_date %}
+          <dt>Дата события</dt>
+          <dd><time datetime="{{ story.event_date }}">{{ story.event_date | date: "%d.%m.%Y" }}</time></dd>
+          {%- endif %}
+          {%- if story.period %}
+          <dt>Период</dt>
+          <dd>{{ story.period | escape }}</dd>
+          {%- endif %}
+          {%- if story.publication_date %}
+          <dt>Публикация</dt>
+          <dd><time datetime="{{ story.publication_date }}">{{ story.publication_date | date: "%d.%m.%Y" }}</time></dd>
+          {%- endif %}
+          {%- if story.format %}
+          <dt>Формат</dt>
+          <dd>{{ story.format | escape }}{% if story.significance %} · S = {{ story.significance }}{% if story.significance_basis == "recalculated" %} (пересчитана){% endif %}{% endif %}</dd>
+          {%- endif %}
+          {%- if story.confidence %}
+          <dt>Подтверждение</dt>
+          <dd>{{ story.confidence.label | escape }}{% if story.confidence.rationale %} — {{ story.confidence.rationale | escape }}{% endif %}</dd>
+          {%- endif %}
+          {%- if story.readiness %}
+          <dt>Готовность</dt>
+          <dd>{{ story.readiness.label | escape }}{% if story.readiness.rationale %} — {{ story.readiness.rationale | escape }}{% endif %}</dd>
+          {%- endif %}
+        </dl>
+      </footer>
+    </div>
+  </details>
+  {%- endif %}
+</article>

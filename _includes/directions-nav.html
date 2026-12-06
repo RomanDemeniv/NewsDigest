@@ -1,0 +1,22 @@
+{%- comment -%}
+  Навигация по восьми направлениям. Список берётся из метаданных выпуска:
+  направление без материалов в выпуске остаётся видимым, но не становится
+  ссылкой — интерфейс не ведёт в пустую выдачу.
+{%- endcomment -%}
+<ul class="directions">
+  {%- for direction in include.dirs %}
+  <li class="direction{% if direction.count == 0 %} is-empty{% endif %}">
+    {%- if direction.count > 0 %}
+    <a href="{{ include.base | relative_url }}#topic-{{ direction.id }}">
+      <span>{% include topic-name.html id=direction.id %}</span>
+      <span class="direction-count">{{ direction.count }}</span>
+    </a>
+    {%- else %}
+    <span>
+      <span>{% include topic-name.html id=direction.id %}</span>
+      <span class="direction-count">0</span>
+    </span>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ul>

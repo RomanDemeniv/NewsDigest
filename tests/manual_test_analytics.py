@@ -855,13 +855,17 @@ class ArchiveIntegrationTest(unittest.TestCase):
         self.assertIn("digest-back", text)
 
     def test_index_uses_liquid_rules(self) -> None:
-        """Главная страница отбирает только digest.md и сортирует по пути."""
+        """Главная страница отбирает выпуски и сортирует их по пути.
+
+        После пакета 4.2 выпуски выбираются по шаблону ``digest``, а не по
+        пути: страница архивного выпуска остаётся одной и той же, но
+        локальный предпросмотр интерфейса получает собственные страницы
+        выпусков без копирования архивных правил.
+        """
         text = (PROJECT_ROOT / "index.html").read_text(encoding="utf-8")
 
         self.assertTrue(text.startswith("---\n"), "Нет front matter в index.html")
-        self.assertIn("where_exp", text)
-        self.assertIn("item.name == 'digest.md'", text)
-        self.assertIn("item.path contains 'archive/'", text)
+        self.assertIn('where: "layout", "digest"', text)
         self.assertIn('sort: "path"', text)
         self.assertIn("reverse", text)
 

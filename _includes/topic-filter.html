@@ -1,0 +1,43 @@
+{%- comment -%}
+  Тематическая навигация выпуска: фильтр по восьми направлениям.
+
+  По умолчанию видны все материалы. Кнопки показывают число материалов
+  направления; материал с дополнительными метками остаётся одной карточкой
+  и находится по любому из своих направлений. Никакой второй копии
+  материала не создаётся.
+
+  Без JavaScript кнопки остаются недоступными, а список материалов показан
+  целиком: страница не теряет содержимое. Счётчики при этом остаются
+  видны. Идентификаторы `topic-<код>` — стабильные адреса тематических
+  разделов: с главной страницы на них ведут ссылки направлений.
+
+  Параметры:
+    directions — массив направлений выпуска (`id`, `count`, `ids`);
+    total      — общее число материалов выпуска.
+{%- endcomment -%}
+{%- assign total = include.total | plus: 0 -%}
+{%- if include.directions and include.directions.size > 0 -%}
+<section class="section topic-filter-section" id="directions" aria-labelledby="topic-filter-title">
+  <div class="section-head">
+    <h2 id="topic-filter-title">Направления выпуска</h2>
+    <p class="section-note">Показаны все материалы. Выберите направление, чтобы оставить только его материалы. Материал может входить в несколько направлений.</p>
+  </div>
+  <div class="topic-filter" role="group" aria-label="Фильтр материалов по направлениям" data-topic-filter-group>
+    <button class="topic-filter-button is-active" type="button" id="topic-all" data-topic-filter="all" aria-pressed="true" disabled>
+      <span class="topic-filter-label">Все материалы</span>
+      <span class="topic-filter-count">{{ total }}</span>
+    </button>
+    {%- for direction in include.directions %}
+    <button class="topic-filter-button{% if direction.count == 0 %} is-empty{% endif %}" type="button" id="topic-{{ direction.id }}" data-topic-filter="{{ direction.id }}" aria-pressed="false" disabled>
+      <span class="topic-filter-label">{% include topic-name.html id=direction.id %}</span>
+      <span class="topic-filter-count">{{ direction.count }}</span>
+    </button>
+    {%- endfor %}
+  </div>
+  <p class="topic-filter-status" data-topic-status aria-live="polite">Показаны все материалы: {{ total }}.</p>
+  <p class="topic-filter-empty" data-topic-empty hidden>В этом выпуске нет материалов выбранного направления. Другие направления доступны в фильтре.</p>
+  <noscript>
+    <p class="section-note">Фильтр по направлениям работает с включённым JavaScript. Сейчас показаны все материалы выпуска.</p>
+  </noscript>
+</section>
+{%- endif -%}

@@ -1,0 +1,11 @@
+{%- comment -%}
+  Статус выпуска. Показывается только по опубликованным метаданным: у
+  старых Markdown-выпусков их нет, поэтому статус честно помечается как
+  неуказанный, а не додумывается.
+{%- endcomment -%}
+{%- assign issue = include.issue -%}
+{%- if issue.status -%}
+<span class="pill pill--{{ issue.status }}">{{ issue.status_label | escape }}</span>
+{%- else -%}
+<span class="pill pill--unknown">статус не указан</span>
+{%- endif -%}

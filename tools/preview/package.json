@@ -1,0 +1,11 @@
+﻿{
+  "name": "newsdigest-preview",
+  "private": true,
+  "type": "module",
+  "description": "Локальный рендер Liquid-шаблонов NewsDigest (Jekyll + GitHub Pages).",
+  "dependencies": {
+    "liquidjs": "^10.21.1",
+    "js-yaml": "^4.1.0",
+    "marked": "^15.0.6"
+  }
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none" stroke="#6f7c8c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="auto-title">
+  <title id="auto-title">Автомобили и автотехнологии: электромобиль у зарядной станции</title>
+  <line x1="60" y1="292" x2="580" y2="292" stroke-opacity="0.55"/>
+  <path d="M108 292 V246 C108 236 116 228 126 228 H142 C152 228 160 222 168 212 L206 166 C212 158 222 154 232 154 H352 C362 154 372 158 378 166 L414 212 C422 222 432 228 442 228 H460 C470 228 478 236 478 246 V292"/>
+  <path d="M204 214 H376" stroke-opacity="0.5"/>
+  <line x1="240" y1="154" x2="240" y2="212" stroke-opacity="0.5"/>
+  <line x1="318" y1="154" x2="318" y2="212" stroke-opacity="0.5"/>
+  <circle cx="196" cy="292" r="30"/>
+  <circle cx="392" cy="292" r="30"/>
+  <circle cx="196" cy="292" r="10" stroke-opacity="0.6"/>
+  <circle cx="392" cy="292" r="10" stroke-opacity="0.6"/>
+  <path d="M540 292 V150 H500 V292" stroke="#4a90e2"/>
+  <path d="M528 176 L512 216 H530 L514 252 L548 204 H530 L542 176 Z" stroke="#4a90e2" fill="#4a90e2" fill-opacity="0.16"/>
+  <path d="M478 246 H500" stroke-dasharray="6 8" stroke-opacity="0.6"/>
+</svg>

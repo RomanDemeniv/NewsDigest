@@ -1,0 +1,95 @@
+{%- comment -%}
+  Один компонент визуализации: сравнение, доли, временной ряд или этапы.
+
+  Данные приходят готовыми из src/visuals.py: значения, шкала, геометрия ряда
+  и основание величины (факт / оценка / прогноз / цель) уже посчитаны.
+  Шаблон только рисует, а не арифметизирует: это позволяет проверять
+  геометрию тестом, а не глазами.
+
+  Если данных нет, включение не выводит ничего. Пустых рамок и фиктивных
+  графиков не бывает: вместо диаграммы шаблон показывает обычный числовой
+  блок или текст.
+
+  Параметры:
+    chart — описание графика из front matter (page.visuals.charts или
+            story.visuals).
+{%- endcomment -%}
+{%- assign chart = include.chart -%}
+{%- if chart -%}
+<figure class="viz viz--{{ chart.kind }}"{% if chart.id %} id="viz-{{ chart.id }}"{% endif %}>
+  <figcaption class="viz-head">
+    {%- if chart.title %}<span class="viz-title">{{ chart.title | escape }}</span>{% endif -%}
+    <span class="viz-basis viz-basis--{{ chart.basis }}">{{ chart.basis_label | escape }}</span>
+  </figcaption>
+
+  {%- case chart.kind -%}
+
+  {%- when "comparison" -%}
+  <ul class="viz-bars">
+    {%- for row in chart.rows %}
+    <li class="viz-bar">
+      <span class="viz-bar-label">{{ row.label | escape }}</span>
+      <span class="viz-bar-track" aria-hidden="true"><span class="viz-bar-fill" style="--w: {{ row.percent }}%"></span></span>
+      <span class="viz-bar-value">{{ row.display }}{% if chart.unit %} <span class="viz-unit">{{ chart.unit }}</span>{% endif %}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+
+  {%- when "share" -%}
+  <div class="viz-share" aria-hidden="true">
+    {%- for segment in chart.segments %}
+    <span class="viz-segment viz-tone-{{ forloop.index0 | modulo: 5 }}" style="--w: {{ segment.percent }}%"></span>
+    {%- endfor %}
+  </div>
+  <ul class="viz-legend">
+    {%- for segment in chart.segments %}
+    <li class="viz-legend-item">
+      <span class="viz-swatch viz-tone-{{ forloop.index0 | modulo: 5 }}" aria-hidden="true"></span>
+      <span class="viz-legend-label">{{ segment.label | escape }}</span>
+      <span class="viz-legend-value">{{ segment.display }} ({{ segment.percent_display }}%)</span>
+    </li>
+    {%- endfor %}
+  </ul>
+
+  {%- when "series" -%}
+  <div class="viz-series">
+    <svg class="viz-series-svg" viewBox="0 0 100 40" role="img" aria-label="{{ chart.title | escape }}: значения перечислены под графиком" focusable="false">
+      <line class="viz-axis" x1="0" y1="{{ chart.baseline }}" x2="100" y2="{{ chart.baseline }}" vector-effect="non-scaling-stroke"></line>
+      <polygon class="viz-area" points="{{ chart.area }}"></polygon>
+      <polyline class="viz-line" points="{{ chart.polyline }}" vector-effect="non-scaling-stroke"></polyline>
+      {%- for point in chart.points %}
+      <circle class="viz-dot" cx="{{ point.x }}" cy="{{ point.y }}" r="1.2"></circle>
+      {%- endfor %}
+    </svg>
+    <ul class="viz-series-values">
+      {%- for point in chart.points %}
+      <li>
+        <span class="viz-series-label">{{ point.label | escape }}</span>
+        <span class="viz-series-value">{{ point.display }}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+
+  {%- when "steps" -%}
+  <ol class="viz-steps">
+    {%- for step in chart.steps %}
+    <li class="viz-step viz-step--{{ step.state }}">
+      <span class="viz-step-marker" aria-hidden="true"></span>
+      <span class="viz-step-body">
+        <span class="viz-step-label">{{ step.label | escape }}</span>
+        {%- if step.date_display %}<span class="viz-step-date">{{ step.date_display | escape }}</span>{% endif -%}
+        {%- if step.state_label %}<span class="viz-step-state">{{ step.state_label | escape }}</span>{% endif -%}
+        {%- if step.note %}<span class="viz-step-note">{{ step.note | escape }}</span>{% endif -%}
+      </span>
+    </li>
+    {%- endfor %}
+  </ol>
+
+  {%- endcase -%}
+
+  {%- if chart.note %}
+  <p class="viz-note">{{ chart.note | escape }}</p>
+  {%- endif %}
+</figure>
+{%- endif -%}

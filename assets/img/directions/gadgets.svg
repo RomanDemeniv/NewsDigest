@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none" stroke="#6f7c8c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="gadgets-title">
+  <title id="gadgets-title">Потребительская электроника: смартфон и ноутбук</title>
+  <rect x="132" y="92" width="118" height="212" rx="18"/>
+  <rect x="150" y="118" width="82" height="152" rx="6" stroke-opacity="0.7"/>
+  <line x1="178" y1="286" x2="204" y2="286" stroke-opacity="0.7"/>
+  <line x1="164" y1="132" x2="218" y2="132" stroke-opacity="0.35"/>
+  <path d="M296 204 H560 V288 H296 Z" stroke="#4a90e2"/>
+  <path d="M286 288 H570" stroke="#4a90e2"/>
+  <rect x="446" y="120" width="72" height="72" rx="16" stroke-opacity="0.8"/>
+  <circle cx="482" cy="156" r="18" stroke-opacity="0.55"/>
+  <path d="M318 236 H400 M318 258 H460" stroke-opacity="0.45"/>
+  <circle cx="118" cy="120" r="10" stroke-opacity="0.4"/>
+</svg>

@@ -762,6 +762,7 @@ def build_front_matter(
     events: list[dict[str, Any]] | None = None,
     *,
     lead_index: int | None = 0,
+    extra: Mapping[str, Any] | None = None,
 ) -> str:
     """Собрать YAML front matter для Jekyll.
 
@@ -776,6 +777,10 @@ def build_front_matter(
         lead_index: Индекс события, назначенного ведущим. ``None`` —
             ведущее событие не назначается (выпуск выходит без лидера).
             По умолчанию ведущим становится первое допущенное событие.
+        extra: Дополнительные издательские метаданные (пакет 4.2): картина
+            дня, статус, направления, карточки событий и источники. Ключи
+            добавляются, но никогда не переопределяют обязательные поля
+            выше: старые архивы и новые выпуски читаются одним шаблоном.
 
     Возвращает:
         Блок front matter, завершённый пустой строкой перед текстом выпуска.
@@ -813,6 +818,11 @@ def build_front_matter(
         "highlights": highlights,
         "topics": topics,
     }
+    if extra:
+        # Обязательные ключи не переопределяются: расширение метаданных не
+        # должно менять контракт старых шаблонов.
+        for key, value in extra.items():
+            data.setdefault(key, value)
     body = yaml.safe_dump(
         data,
         allow_unicode=True,

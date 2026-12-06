@@ -1,14 +1,146 @@
 ---
 layout: default
 ---
+{%- assign events = page.events -%}
+{%- if events and events.size > 0 -%}
+{%- assign lead_story = events | where: "role", "lead" | first -%}
+{%- assign main_stories = events | where: "role", "main" -%}
+{%- assign additional_stories = events | where: "role", "additional" -%}
+<article class="wrap issue">
+  <header class="issue-head">
+    <a class="issue-back" href="{{ '/archive/' | relative_url }}">← Все выпуски</a>
+    {%- if page.preview %}
+    <p class="preview-banner">
+      {{ page.preview_label | escape }}. Экспериментальные материалы в публикацию не входят.
+    </p>
+    {%- endif %}
+    <h1 class="issue-title">Выпуск от {{ page.date | date: "%d.%m.%Y" }}</h1>
+    <div class="issue-facts">
+      <p><span class="label">Статус</span>{% include status.html issue=page %}</p>
+      {%- if page.stats %}
+      <p>Материалов: {{ page.stats.materials }} · Источников: {{ page.stats.sources }}</p>
+      {%- endif %}
+      {%- if page.window %}
+      <p><span class="label">Окно публикаций</span>{{ page.window | escape }}</p>
+      {%- endif %}
+    </div>
+  </header>
 
+  {%- if page.day_picture %}
+  <section class="day-picture" aria-labelledby="day-picture-title">
+    <h2 id="day-picture-title">Картина дня</h2>
+    <p>{{ page.day_picture | escape }}</p>
+    <p class="day-picture-note">Сводка по проверенным материалам выпуска.</p>
+  </section>
+  {%- endif %}
+
+  {%- if page.directions %}
+  {%- include topic-filter.html directions=page.directions total=events.size %}
+  {%- endif %}
+
+  <section class="section" id="main-block" aria-labelledby="main-title">
+    <div class="section-head">
+      <h2 id="main-title">Основной блок</h2>
+      <p class="section-note">Ведущее событие и ключевые материалы выпуска.</p>
+    </div>
+
+    {%- if lead_story %}
+    {%- include story-card.html story=lead_story variant="lead" details="full" %}
+    {%- else %}
+    <div class="notice notice--accent">
+      <h2>Ведущее событие не назначено</h2>
+      <p>
+        Ни один материал не отвечает одновременно требованиям значимости,
+        подтверждения и готовности к публикации. Основной блок выходит без
+        искусственного лидера.
+      </p>
+    </div>
+    {%- endif %}
+    {%- if main_stories.size > 0 %}
+    <div class="stories stories--after-lead">
+      {%- for story in main_stories %}
+      {%- include story-card.html story=story variant="main" details="full" %}
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </section>
+
+  {%- if additional_stories.size > 0 %}
+  <section class="section" id="additional" aria-labelledby="additional-title">
+    <div class="section-head">
+      <h2 id="additional-title">Дополнительные материалы</h2>
+      <p class="section-note">{{ additional_stories.size }} {% include plural.html n=additional_stories.size one="материал" few="материала" many="материалов" %} вне основного блока.</p>
+    </div>
+    <div class="stories stories--compact">
+      {%- for story in additional_stories %}
+      {%- include story-card.html story=story variant="additional" details="full" %}
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if page.visuals.indicators or page.visuals.charts %}
+  <details class="section issue-visuals" id="issue-visuals">
+    <summary class="issue-visuals-summary">
+      <span class="issue-visuals-title">Цифры выпуска</span>
+      <span class="issue-visuals-hint">Показатели и графики по структурированным данным выпуска</span>
+    </summary>
+    <div class="issue-visuals-body">
+      {%- if page.visuals.indicators %}
+      {%- include viz-indicators.html items=page.visuals.indicators %}
+      {%- endif %}
+      {%- if page.visuals.charts %}
+      <div class="viz-grid">
+        {%- for chart in page.visuals.charts %}
+        {%- include viz.html chart=chart %}
+        {%- endfor %}
+      </div>
+      <p class="section-note">Графики строятся только по сопоставимым данным выпуска. Факт, оценка, прогноз и целевой показатель различаются.</p>
+      {%- endif %}
+    </div>
+  </details>
+  {%- endif %}
+
+  {%- if page.checkpoints %}
+  <section class="section" id="checkpoints" aria-labelledby="checkpoints-title">
+    <div class="section-head">
+      <h2 id="checkpoints-title">Горизонт событий</h2>
+      <p class="section-note">Контрольные точки выпуска.</p>
+    </div>
+    <ul class="checkpoints">
+      {%- for checkpoint in page.checkpoints %}
+      <li>{{ checkpoint | escape }}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  {%- if page.limits and page.limits.size > 0 %}
+  <section class="issue-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Ограничения выпуска</h2>
+    <ul>
+      {%- for limit in page.limits %}
+      <li>{{ limit | escape }}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+</article>
+{%- else -%}
 <article class="wrap digest">
   <div class="digest-meta">
-    <a class="digest-back" href="{{ '/' | relative_url }}">← NewsDigest</a>
-    <time class="digest-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">
-      {{- page.date | date: "%d.%m.%Y" -}}
-    </time>
+    <a class="digest-back" href="{{ '/archive/' | relative_url }}">← Все выпуски</a>
+    <span class="digest-date">
+      {%- include status.html issue=page -%}
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%d.%m.%Y" }}</time>
+    </span>
   </div>
+
+  <p class="legacy-note">
+    Выпуск опубликован до появления издательских метаданных: статус выпуска,
+    структурные карточки и список источников доступны только в тексте.
+  </p>
 
   {{ content }}
 </article>
+{%- endif -%}

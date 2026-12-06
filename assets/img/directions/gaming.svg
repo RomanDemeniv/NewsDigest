@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none" stroke="#6f7c8c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="gaming-title">
+  <title id="gaming-title">Игровая индустрия: контроллер и экран</title>
+  <rect x="356" y="86" width="180" height="120" rx="10" stroke-opacity="0.75"/>
+  <line x1="356" y1="176" x2="536" y2="176" stroke-opacity="0.45"/>
+  <circle cx="300" cy="238" r="20" stroke-opacity="0.3"/>
+  <path d="M170 210 C170 186 190 176 214 176 H342 C366 176 386 186 386 210 C386 232 372 250 352 250 C338 250 330 240 322 232 H234 C226 240 218 250 204 250 C184 250 170 232 170 210 Z" stroke="#4a90e2" fill="#4a90e2" fill-opacity="0.12"/>
+  <path d="M228 198 H252 M240 186 V230" stroke-width="4"/>
+  <circle cx="330" cy="196" r="7"/>
+  <circle cx="352" cy="212" r="7"/>
+  <circle cx="308" cy="212" r="7"/>
+  <pattern id="game-dots" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.6" fill="#6f7c8c"/>
+  </pattern>
+  <rect x="80" y="120" width="52" height="52" fill="url(#game-dots)" stroke="none"/>
+</svg>

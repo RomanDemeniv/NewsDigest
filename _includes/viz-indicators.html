@@ -1,0 +1,17 @@
+{%- comment -%}
+  Крупные числовые показатели выпуска.
+
+  Значение приходит числом с готовой подписью из src/visuals.py; шаблон не
+  извлекает числа из текста. Если показателей нет, блок не выводится.
+{%- endcomment -%}
+{%- if include.items and include.items.size > 0 -%}
+<ul class="viz-indicators">
+  {%- for item in include.items %}
+  <li class="viz-indicator">
+    <span class="viz-ind-value">{{ item.display }}</span>
+    <span class="viz-ind-label">{{ item.label | escape }}</span>
+    {%- if item.note %}<span class="viz-ind-note">{{ item.note | escape }}</span>{% endif -%}
+  </li>
+  {%- endfor %}
+</ul>
+{%- endif -%}

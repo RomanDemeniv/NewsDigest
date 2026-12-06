@@ -22,8 +22,11 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Any, Mapping, Sequence
+
+import yaml
 
 from .analytical_edition import (
     ISSUE_NOT_READY,
@@ -56,6 +59,9 @@ LIMITS_HEADER = "## Ограничения выпуска"
 
 #: Метка статуса в тексте выпуска.
 STATUS_NOTE = "> **Статус выпуска: {label}.**"
+
+#: Front matter Jekyll: открывающий и закрывающий разделители.
+_FRONT_MATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n", re.DOTALL)
 
 #: Коды этапов для машинной диагностики.
 STAGE_RSS = "rss"
@@ -425,6 +431,44 @@ def evaluate_pipeline_status(facts: PipelineFacts) -> IssueStatus:
     )
 
 
+def _with_status_front_matter(markdown: str, status: IssueStatus) -> str:
+    """Добавить статус и ограничения в front matter выпуска.
+
+    Издательский интерфейс (пакеты 4.2–4.3) берёт дату и статус выпуска из
+    front matter, поэтому готовый текст получает ``status``,
+    ``status_label`` и ``limits``. Обязательные ключи (``layout``, ``title``,
+    ``date``, ``lead``, ``topics``) сохраняются как были; старые выпуски без
+    этого блока просто остаются без метаданных статуса.
+
+    Если front matter нет или он не разбирается как YAML, текст не меняется:
+    выпуск не должен терять публикацию из-за оформления статуса.
+    """
+    if status.status == STATUS_NOT_READY:
+        return markdown
+    match = _FRONT_MATTER.match(markdown)
+    if not match:
+        return markdown
+    try:
+        data = yaml.safe_load(match.group(1))
+    except yaml.YAMLError:
+        return markdown
+    if not isinstance(data, dict):
+        return markdown
+
+    data["status"] = status.status
+    data["status_label"] = status.label
+    data["limits"] = list(status.limits)
+
+    block = yaml.safe_dump(
+        data,
+        allow_unicode=True,
+        sort_keys=False,
+        default_flow_style=False,
+        width=1000,
+    )
+    return f"---\n{block}---\n" + markdown[match.end():]
+
+
 def apply_status_markdown(markdown: str, status: IssueStatus) -> str:
     """Показать статус и ограничения в готовом Markdown-выпуске.
 
@@ -436,6 +480,11 @@ def apply_status_markdown(markdown: str, status: IssueStatus) -> str:
     """
     if status.status == STATUS_NOT_READY:
         return markdown
+
+    # Статус дублируется в front matter: главная страница и карточка
+    # выпуска показывают его без разбора Markdown.
+    markdown = _with_status_front_matter(markdown, status)
+
     if not status.limits:
         return markdown
 

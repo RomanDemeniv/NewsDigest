@@ -1,0 +1,32 @@
+{%- comment -%}
+  Изображение материала: либо проверенная картинка события, либо локальная
+  тематическая иллюстрация направления.
+
+  Иллюстрация — не фотография события. Поэтому у неё всегда есть видимая
+  подпись, а alt-текст называет её тематической иллюстрацией: читатель не
+  должен принять условный рисунок за снимок с места.
+
+  Параметры:
+    image        — путь к картинке события (появляется, когда у события есть
+                   проверенное изображение);
+    alt          — alt-текст картинки события;
+    caption      — подпись картинки события;
+    illustration — описание из метаданных (src, alt, caption, topic);
+    topic        — запасной вариант: код направления для иллюстрации.
+
+  Внешние сервисы и фотобанки не подключаются: источником картинки может быть
+  только собственный файл сайта.
+{%- endcomment -%}
+{%- if include.image -%}
+<figure class="media">
+  <img src="{{ include.image | relative_url }}" alt="{{ include.alt | default: '' | escape }}" loading="lazy" decoding="async">
+  {%- if include.caption %}
+  <figcaption>{{ include.caption | escape }}</figcaption>
+  {%- endif %}
+</figure>
+{%- elsif include.illustration -%}
+<figure class="media media--illustration">
+  <img src="{{ include.illustration.src | relative_url }}" alt="{{ include.illustration.alt | escape }}" width="640" height="360" loading="lazy" decoding="async">
+  <figcaption>{{ include.illustration.caption | escape }}</figcaption>
+</figure>
+{%- endif -%}

@@ -6,3 +6,16 @@ url: "https://romandemeniv.github.io"
 baseurl: "/NewsDigest"
 
 lang: ru
+
+# Локальные материалы проверки интерфейса и инструменты не публикуются:
+# предпросмотр эксперимента, скриншоты, документация и исходники конвейера
+# не должны попасть на сайт.
+exclude:
+  - tools
+  - preview-src
+  - screenshots
+  - docs
+  - tests
+  - src
+  - config
+  - data

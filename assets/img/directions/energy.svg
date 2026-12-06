@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none" stroke="#6f7c8c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="energy-title">
+  <title id="energy-title">Энергетика: опора линии электропередачи и разряд</title>
+  <line x1="60" y1="300" x2="580" y2="300" stroke-opacity="0.55"/>
+  <path d="M160 300 L212 104 L264 300"/>
+  <path d="M176 250 L248 250 M168 292 L256 292 M186 208 L238 208"/>
+  <path d="M160 300 L264 172 M264 300 L160 172" stroke-opacity="0.35"/>
+  <line x1="120" y1="172" x2="304" y2="172"/>
+  <line x1="136" y1="140" x2="288" y2="140"/>
+  <circle cx="126" cy="172" r="6"/>
+  <circle cx="298" cy="172" r="6"/>
+  <circle cx="142" cy="140" r="6"/>
+  <circle cx="282" cy="140" r="6"/>
+  <path d="M120 140 C240 108 340 108 420 132" stroke-opacity="0.6"/>
+  <path d="M126 172 C250 148 350 150 430 176" stroke-opacity="0.6"/>
+  <path d="M470 120 L420 202 H472 L432 272 L540 168 H482 L516 120 Z" stroke="#4a90e2" fill="#4a90e2" fill-opacity="0.16"/>
+</svg>

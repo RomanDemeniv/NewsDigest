@@ -1,0 +1,60 @@
+---
+layout: default
+title: Архив выпусков — NewsDigest
+permalink: /archive/
+---
+{%- comment -%}
+  Страница архива выпусков.
+
+  Выпуски идут в обратной хронологии. Предпросмотры и демонстрационные
+  страницы в архив не попадают: они помечены `preview: true` и отфильтрованы
+  здесь, а production-сборка Jekyll вообще исключает каталог preview-src.
+  Старые выпуски без `stats` и `events` остаются в списке: заголовок берётся
+  из прежнего ключа `lead`, статус честно помечается как неуказанный.
+{%- endcomment -%}
+{%- assign digests = site.pages | where: "layout", "digest" | where_exp: "d", "d.preview != true" | sort: "path" | reverse -%}
+<div class="wrap archive-page">
+  <header class="archive-head">
+    <a class="archive-back" href="{{ '/' | relative_url }}">← На главную</a>
+    <h1>Архив выпусков</h1>
+    {%- if digests.size > 0 %}
+    <p class="archive-lead">
+      {{ digests.size }} {% include plural.html n=digests.size one="выпуск" few="выпуска" many="выпусков" %} по датам. Новые выпуски сверху.
+    </p>
+    <div class="archive-picker">
+      <label for="archive-date">Выпуск по дате</label>
+      <select id="archive-date" data-archive-select>
+        <option value="">Выберите дату</option>
+        {%- for digest in digests %}
+        <option value="{{ digest.url | relative_url }}">{{ digest.date | date: "%d.%m.%Y" }}</option>
+        {%- endfor %}
+      </select>
+      <noscript>
+        <span class="archive-picker-note">Выберите выпуск из списка ниже.</span>
+      </noscript>
+    </div>
+    {%- endif %}
+  </header>
+
+  {%- if digests.size > 0 %}
+  <ol class="archive">
+    {%- for digest in digests %}
+    {%- assign older = nil -%}
+    {%- assign newer = nil -%}
+    {%- unless forloop.last -%}
+    {%- assign older_index = forloop.index0 | plus: 1 -%}
+    {%- assign older = digests[older_index] -%}
+    {%- endunless -%}
+    {%- unless forloop.first -%}
+    {%- assign newer_index = forloop.index0 | minus: 1 -%}
+    {%- assign newer = digests[newer_index] -%}
+    {%- endunless -%}
+    {%- include archive-item.html issue=digest show_neighbors=true older=older newer=newer %}
+    {%- endfor %}
+  </ol>
+  {%- else %}
+  <div class="archive-empty">
+    <p>Выпусков пока нет. Первый выпуск появится здесь после публикации.</p>
+  </div>
+  {%- endif %}
+</div>

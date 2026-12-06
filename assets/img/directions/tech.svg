@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none" stroke="#6f7c8c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="tech-title">
+  <title id="tech-title">Технологии и ИИ: процессор и связи</title>
+  <rect x="244" y="118" width="152" height="124" rx="14" stroke="#4a90e2"/>
+  <rect x="284" y="152" width="72" height="56" rx="8" stroke="#4a90e2" fill="#4a90e2" fill-opacity="0.16"/>
+  <path d="M262 118 V92 M300 118 V92 M340 118 V92 M378 118 V92 M262 242 V268 M300 242 V268 M340 242 V268 M378 242 V268 M244 142 H214 M244 180 H214 M244 218 H214 M396 142 H426 M396 180 H426 M396 218 H426"/>
+  <path d="M214 142 H150 V96 H96 M214 180 H164 V232 M426 142 H492 V96 M426 218 H500 V262 H548"/>
+  <circle cx="96" cy="96" r="7"/>
+  <circle cx="164" cy="232" r="7"/>
+  <circle cx="492" cy="96" r="7"/>
+  <circle cx="548" cy="262" r="7"/>
+  <path d="M320 60 V40 M286 70 V54 M354 70 V54" stroke-opacity="0.55"/>
+</svg>

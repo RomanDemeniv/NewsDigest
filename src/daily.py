@@ -230,7 +230,28 @@ def publish_digest(
     return target
 
 
-def _digest_markdown(issue: AnalyticalIssue, evidence: Any, issue_date: str) -> str:
+def _outlet_names(publications: Any) -> dict[str, str]:
+    """Названия изданий из реестра публикаций по ID источника (пакет 4.4).
+
+    Источники, пришедшие из RSS, имеют в реестре человеческое название
+    ленты; найденные поиском страницы — только домен. Карточка показывает
+    название, когда оно известно, и домен во всех остальных случаях.
+    """
+    names: dict[str, str] = {}
+    for publication in publications or ():
+        publication_id = getattr(publication, "publication_id", None)
+        name = (getattr(publication, "source_name", None) or "").strip()
+        if isinstance(publication_id, str) and publication_id and name:
+            names[publication_id] = name
+    return names
+
+
+def _digest_markdown(
+    issue: AnalyticalIssue,
+    evidence: Any,
+    issue_date: str,
+    publications: Any = None,
+) -> str:
     """Отрендерить выпуск без служебного раздела эксперимента."""
     return render_issue_markdown(
         issue,
@@ -238,6 +259,7 @@ def _digest_markdown(issue: AnalyticalIssue, evidence: Any, issue_date: str) -> 
         issue_date,
         include_front_matter=True,
         include_service_section=False,
+        outlet_names=_outlet_names(publications),
     )
 
 
@@ -374,7 +396,12 @@ def run_new_pipeline(
     render_error: str | None = None
     markdown = ""
     try:
-        markdown = _digest_markdown(issue, evidence, issue_date)
+        markdown = _digest_markdown(
+            issue,
+            evidence,
+            issue_date,
+            getattr(run, "publications", ()),
+        )
     except Exception as exc:  # noqa: BLE001 — рендер не должен терять диагностику
         render_error = f"{type(exc).__name__}: {exc}"
         run.errors["render"] = render_error

@@ -1,0 +1,60 @@
+{%- comment -%}
+  Один выпуск в списке архива.
+
+  Заголовок берётся у ведущего события, если оно есть. У старых выпусков
+  без структурных карточек остаётся прежний ключ `lead`; если нет и его,
+  показывается нейтральная подпись. Статус не додумывается: у выпуска без
+  метаданных он честно помечен как неуказанный.
+
+  Количество материалов выводится только при наличии `stats`: у старого
+  архива этих данных нет, и интерфейс не выдумывает число.
+
+  Параметры:
+    issue          — страница выпуска;
+    show_neighbors — выводить ли ссылки на предыдущий и следующий выпуски;
+    older          — более ранний выпуск (если есть);
+    newer          — более новый выпуск (если есть).
+{%- endcomment -%}
+{%- assign issue = include.issue -%}
+{%- assign lead_event = nil -%}
+{%- if issue.events -%}
+{%- assign lead_event = issue.events | where: "role", "lead" | first -%}
+{%- endif -%}
+{%- assign issue_title = "" -%}
+{%- if lead_event -%}
+{%- assign issue_title = lead_event.title | default: "" -%}
+{%- elsif issue.lead -%}
+{%- assign issue_title = issue.lead.title | default: "" -%}
+{%- elsif issue.events.first -%}
+{%- assign issue_title = issue.events.first.title | default: "" -%}
+{%- endif -%}
+{%- if issue_title == "" -%}
+{%- assign issue_title = "Архивный выпуск" -%}
+{%- endif -%}
+<li class="archive-item">
+  <a class="archive-link" href="{{ issue.url | relative_url }}">
+    <time datetime="{{ issue.date | date: '%Y-%m-%d' }}">{{ issue.date | date: "%d.%m.%Y" }}</time>
+    <span class="archive-title">{{ issue_title | escape }}</span>
+    <span class="archive-meta">
+      {%- if issue.preview %}<span class="badge">предпросмотр</span>{% endif -%}
+      {%- include status.html issue=issue -%}
+      {%- if issue.stats and issue.stats.materials -%}
+      <span class="archive-count">{{ issue.stats.materials }} {% include plural.html n=issue.stats.materials one="материал" few="материала" many="материалов" %}</span>
+      {%- endif -%}
+    </span>
+  </a>
+  {%- if include.show_neighbors -%}
+  <div class="archive-neighbors">
+    {%- if include.older -%}
+    <a class="archive-neighbor" href="{{ include.older.url | relative_url }}">← Предыдущий: <time datetime="{{ include.older.date | date: '%Y-%m-%d' }}">{{ include.older.date | date: "%d.%m.%Y" }}</time></a>
+    {%- else -%}
+    <span class="archive-neighbor archive-neighbor--empty">Более ранних выпусков нет</span>
+    {%- endif -%}
+    {%- if include.newer -%}
+    <a class="archive-neighbor" href="{{ include.newer.url | relative_url }}">Следующий: <time datetime="{{ include.newer.date | date: '%Y-%m-%d' }}">{{ include.newer.date | date: "%d.%m.%Y" }}</time> →</a>
+    {%- else -%}
+    <span class="archive-neighbor archive-neighbor--empty">Более новых выпусков нет</span>
+    {%- endif -%}
+  </div>
+  {%- endif -%}
+</li>

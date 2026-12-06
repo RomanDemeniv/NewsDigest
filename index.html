@@ -1,165 +1,225 @@
 ---
 layout: default
 ---
-
-{%- assign digests = site.pages
-      | where_exp: "item", "item.path contains 'archive/'"
-      | where_exp: "item", "item.name == 'digest.md'"
-      | sort: "path"
-      | reverse -%}
+{%- assign digests = site.pages | where: "layout", "digest" | sort: "path" | reverse -%}
+{%- assign archive_digests = site.pages | where: "layout", "digest" | where_exp: "d", "d.preview != true" | sort: "path" | reverse -%}
 {%- assign latest = digests.first -%}
+{%- assign events = latest.events -%}
 
 {%- if latest %}
-<div class="wrap page-bar">
-  <p class="page-date">Выпуск от {{ latest.date | date: "%d.%m.%Y" }}</p>
-  <nav class="page-nav" aria-label="Навигация">
-    <a href="{{ '/' | relative_url }}">Главная</a>
-    <a href="#archive">Архив</a>
-  </nav>
+<div class="wrap">
+  <div class="issue-bar">
+    <p class="issue-date">
+      <span class="label">Выпуск</span>
+      <time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: "%d.%m.%Y" }}</time>
+    </p>
+    <p class="issue-status"><span class="label">Статус</span>{% include status.html issue=latest %}</p>
+    {%- if latest.stats %}
+    <p class="issue-stats">Материалов: {{ latest.stats.materials }} · Источников: {{ latest.stats.sources }}</p>
+    {%- endif %}
+    <a class="issue-link" href="{{ latest.url | relative_url }}">Выпуск целиком <span aria-hidden="true">→</span></a>
+  </div>
+  {%- if latest.preview %}
+  <p class="preview-banner">
+    {{ latest.preview_label | escape }}. Экспериментальные материалы в публикацию не входят.
+  </p>
+  {%- endif %}
 </div>
 {%- endif %}
 
-{%- if latest and latest.lead %}
-<section class="wrap lead" aria-labelledby="lead-title">
-  <p class="eyebrow">
-    {%- include topic-name.html id=latest.lead.topic -%}
-  </p>
-  <h1 id="lead-title">{{ latest.lead.title | escape }}</h1>
-  <p class="lead-summary">{{ latest.lead.summary | escape }}</p>
+{%- if latest and events and events.size > 0 -%}
+{%- assign lead_story = events | where: "role", "lead" | first -%}
+{%- assign main_stories = events | where: "role", "main" -%}
+{%- assign extra_stories = events | where: "role", "additional" -%}
 
-  {%- if latest.lead.context != nil and latest.lead.context != "" %}
-  <div class="lead-notes">
-    <div class="lead-note">
-      <p class="note-label">Контекст</p>
-      <p>{{ latest.lead.context | escape }}</p>
-    </div>
-    {%- if latest.lead.significance != nil and latest.lead.significance != "" %}
-    <div class="lead-note">
-      <p class="note-label">Почему это важно</p>
-      <p>{{ latest.lead.significance | escape }}</p>
-    </div>
-    {%- endif %}
-  </div>
-  {%- elsif latest.lead.significance != nil and latest.lead.significance != "" %}
-  <div class="lead-notes">
-    <div class="lead-note">
-      <p class="note-label">Почему это важно</p>
-      <p>{{ latest.lead.significance | escape }}</p>
-    </div>
-  </div>
-  {%- endif %}
+{%- if latest.day_picture %}
+<div class="wrap">
+  <section class="day-picture" aria-labelledby="day-picture-title">
+    <h2 id="day-picture-title">Картина дня</h2>
+    <p>{{ latest.day_picture | escape }}</p>
+  </section>
+</div>
+{%- endif %}
 
-  <a class="lead-link" href="{{ latest.url | relative_url }}">
-    Читать полный разбор <span aria-hidden="true">→</span>
-  </a>
-</section>
-{%- elsif latest %}
-<section class="wrap section" aria-labelledby="no-lead-title">
-  <div class="notice">
-    <h1 id="no-lead-title">Главное событие появится в ближайшем выпуске</h1>
-    <p>
-      В выпуске от {{ latest.date | date: "%d.%m.%Y" }} ещё нет
-      структурированного главного события. Полный текст выпуска доступен
-      в архиве ниже.
-    </p>
-    <a class="lead-link" href="{{ latest.url | relative_url }}">
-      Открыть выпуск <span aria-hidden="true">→</span>
-    </a>
-  </div>
-</section>
+{%- if lead_story %}
+<div class="wrap home-lead">
+  {%- capture lead_url %}{{ latest.url | relative_url }}#{{ lead_story.id }}{% endcapture %}
+  {%- include story-card.html story=lead_story variant="lead" link_url=lead_url brief="true" %}
+</div>
 {%- else %}
-<section class="wrap hero">
-  <p class="status">Первый выпуск готовится</p>
-  <h1>Добро пожаловать в NewsDigest</h1>
-  <p>
-    NewsDigest собирает важные события из международных и российских источников,
-    проверяет факты и готовит ежедневную аналитическую сводку: что произошло,
-    почему это важно и что меняется.
-  </p>
+<div class="wrap section">
+  <div class="notice notice--accent">
+    <h2>Ведущее событие не назначено</h2>
+    <p>
+      В выпуске от {{ latest.date | date: "%d.%m.%Y" }} нет материала, который
+      отвечает одновременно требованиям значимости, подтверждения и готовности
+      к публикации. Издательский интерфейс не создаёт искусственного лидера.
+    </p>
+    <a class="more-link" href="{{ latest.url | relative_url }}">Открыть выпуск <span aria-hidden="true">→</span></a>
+  </div>
+</div>
+{%- endif %}
+
+{%- if main_stories.size > 0 %}
+<section class="wrap section" aria-labelledby="main-title">
+  <div class="section-head">
+    <h2 id="main-title">Главные события</h2>
+    <p class="section-note">{{ main_stories.size }} {% include plural.html n=main_stories.size one="материал" few="материала" many="материалов" %} основного блока этого выпуска.</p>
+  </div>
+  <div class="stories stories--main" data-count="{{ main_stories.size }}">
+    {%- for story in main_stories %}
+    {%- capture story_url %}{{ latest.url | relative_url }}#{{ story.id }}{% endcapture %}
+    {%- include story-card.html story=story variant="brief" link_url=story_url brief="true" media="off" %}
+    {%- endfor %}
+  </div>
 </section>
 {%- endif %}
 
-{%- if latest and latest.highlights and latest.highlights.size > 0 %}
+{%- if extra_stories.size > 0 %}
+<section class="wrap section" aria-labelledby="additional-title">
+  <div class="section-head">
+    <h2 id="additional-title">Дополнительные материалы</h2>
+    <p class="section-note">{{ extra_stories.size }} {% include plural.html n=extra_stories.size one="событие" few="события" many="событий" %} вне основного блока.</p>
+  </div>
+  <ul class="digest-links">
+    {%- for story in extra_stories limit: 8 %}
+    <li>
+      <span class="topic-tag">{% include topic-name.html id=story.topic %}</span>
+      <a class="title" href="{{ latest.url | relative_url }}#{{ story.id }}">{{ story.title | escape }}</a>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- if extra_stories.size > 8 %}
+  <a class="more-link" href="{{ latest.url | relative_url }}#additional">Все дополнительные материалы ({{ extra_stories.size }}) <span aria-hidden="true">→</span></a>
+  {%- endif %}
+</section>
+{%- endif %}
+
+{%- if latest.directions %}
+<section class="wrap section" id="directions" aria-labelledby="directions-title">
+  <div class="section-head">
+    <h2 id="directions-title">Направления</h2>
+    <p class="section-note">Восемь направлений мониторинга: сколько материалов в выпуске.</p>
+  </div>
+  {%- include directions-nav.html dirs=latest.directions base=latest.url %}
+</section>
+{%- endif %}
+
+{%- elsif latest %}
+
+<div class="wrap">
+  <p class="legacy-note">
+    Выпуск от {{ latest.date | date: "%d.%m.%Y" }} опубликован до появления
+    издательских метаданных: он показан полным текстом без структурных карточек.
+    <a href="{{ latest.url | relative_url }}">Открыть выпуск</a>
+  </p>
+</div>
+
+{%- if latest.lead %}
+<section class="wrap section" aria-labelledby="lead-title">
+  <article class="story story--lead">
+    <header class="story-head">
+      <p class="story-kicker">
+        <span class="story-topic">{% include topic-name.html id=latest.lead.topic %}</span>
+      </p>
+      <h2 class="story-title" id="lead-title">
+        <a href="{{ latest.url | relative_url }}">{{ latest.lead.title | escape }}</a>
+      </h2>
+    </header>
+    {%- if latest.lead.summary %}
+    <p class="story-summary">{{ latest.lead.summary | escape }}</p>
+    {%- endif %}
+    {%- comment -%}
+      Старые выпуски писали служебную приписку «Контекст не установлен.» и
+      начинали контекст тем же словом, что и метка. Повтор убирается при
+      представлении: текст архивного выпуска не переписывается.
+    {%- endcomment -%}
+    {%- assign lead_context = latest.lead.context | strip | replace_first: "Контекст ", "" | replace: " Контекст не установлен.", "" -%}
+    {%- if lead_context != "" %}
+    <p class="story-consequence">
+      <span class="label">Контекст</span>{{ lead_context | escape }}
+    </p>
+    {%- endif %}
+    {%- if latest.lead.significance and latest.lead.significance != "" %}
+    <p class="story-consequence">
+      <span class="label">Значимость и последствия</span>{{ latest.lead.significance | escape }}
+    </p>
+    {%- endif %}
+    <p class="story-source">
+      <a href="{{ latest.url | relative_url }}">Полный разбор в выпуске <span aria-hidden="true">→</span></a>
+    </p>
+  </article>
+</section>
+{%- endif %}
+
+{%- if latest.highlights and latest.highlights.size > 0 %}
 <section class="wrap section" aria-labelledby="highlights-title">
   <div class="section-head">
     <h2 id="highlights-title">Коротко о главном</h2>
     <p class="section-note">Ещё несколько событий этого выпуска.</p>
   </div>
-
-  <ul class="highlights">
-    {%- for item in latest.highlights limit: 3 %}
-    <li class="highlight">
-      <p class="eyebrow">
-        {%- include topic-name.html id=item.topic -%}
-      </p>
-      <h3>
-        <a href="{{ latest.url | relative_url }}">{{ item.title | escape }}</a>
-      </h3>
-      <p>{{ item.summary | escape }}</p>
+  <ul class="digest-links">
+    {%- for item in latest.highlights %}
+    <li>
+      <span class="topic-tag">{% include topic-name.html id=item.topic %}</span>
+      <a class="title" href="{{ latest.url | relative_url }}">{{ item.title | escape }}</a>
     </li>
     {%- endfor %}
   </ul>
 </section>
 {%- endif %}
 
-{%- if latest and latest.topics and latest.topics.size > 0 %}
-<section class="wrap section" id="topics" aria-labelledby="topics-title">
+{%- if latest.topics and latest.topics.size > 0 %}
+<section class="wrap section" id="directions" aria-labelledby="directions-title">
   <div class="section-head">
-    <h2 id="topics-title">Темы выпуска</h2>
-    <p class="section-note">Направления, которые были в этом выпуске.</p>
+    <h2 id="directions-title">Направления</h2>
+    <p class="section-note">Направления, по которым есть материалы в выпуске.</p>
   </div>
-
-  <ul class="topic-cards">
+  <ul class="directions">
     {%- for topic in latest.topics %}
-    <li class="topic-card">
-      <p class="eyebrow">{{ topic.name | escape }}</p>
-      <h3>
-        <a href="{{ latest.url | relative_url }}">{{ topic.title | escape }}</a>
-      </h3>
-      <p>{{ topic.summary | escape }}</p>
-      <p class="topic-count">Событий: {{ topic.count }}</p>
+    <li class="direction">
+      <a href="{{ latest.url | relative_url }}">
+        <span>{{ topic.name | escape }}</span>
+        <span class="direction-count">{{ topic.count }}</span>
+      </a>
     </li>
     {%- endfor %}
   </ul>
 </section>
+{%- endif %}
+
+{%- else %}
+
+<section class="wrap hero" aria-labelledby="hero-title">
+  <p class="eyebrow">Первый выпуск готовится</p>
+  <h1 id="hero-title">NewsDigest</h1>
+  <p class="hero-text">
+    Ежедневная аналитическая сводка важных мировых событий: что произошло,
+    почему это важно и что меняется. Выпуски появятся в архиве после первой
+    публикации.
+  </p>
+</section>
+
 {%- endif %}
 
 <section class="wrap section" id="archive" aria-labelledby="archive-title">
   <div class="section-head">
     <h2 id="archive-title">Архив выпусков</h2>
-    <p class="section-note">Выпуски хранятся с датой публикации.</p>
+    {%- if archive_digests.size > 0 %}
+    <p class="section-note">{{ archive_digests.size }} {% include plural.html n=archive_digests.size one="выпуск" few="выпуска" many="выпусков" %} по датам.</p>
+    {%- endif %}
   </div>
 
-  {%- if digests.size > 0 -%}
-    {%- assign latest_issue = digests.first -%}
-    <div class="archive-latest">
-      <p class="archive-latest-label">Последний выпуск</p>
-      <a class="archive-latest-link" href="{{ latest_issue.url | relative_url }}">
-        {{- latest_issue.title | default: latest_issue.name | escape -}}
-      </a>
-      <p class="archive-latest-date">{{ latest_issue.date | date: "%d.%m.%Y" }}</p>
-    </div>
-
-    {%- if digests.size > 1 -%}
-      <h3 class="archive-list-title">Предыдущие выпуски</h3>
-      <ul class="archive-list">
-        {%- for digest in digests offset: 1 -%}
-          <li>
-            <a href="{{ digest.url | relative_url }}">
-              {{- digest.title | default: digest.name | escape -}}
-            </a>
-          </li>
-        {%- endfor -%}
-      </ul>
-    {%- endif -%}
-  {%- else -%}
-    <div class="archive-empty">
-      <h3>Выпусков пока нет</h3>
-      <p>
-        Первый выпуск готовится. После публикации здесь появится список выпусков
-        по датам — по одному на каждый день.
-      </p>
-      <p class="archive-note">Раздел будет заполняться автоматически.</p>
-    </div>
-  {%- endif -%}
+  {%- if archive_digests.size > 0 %}
+  <ol class="archive">
+    {%- for digest in archive_digests %}
+    {%- include archive-item.html issue=digest %}
+    {%- endfor %}
+  </ol>
+  <a class="more-link" href="{{ '/archive/' | relative_url }}">Все выпуски в архиве <span aria-hidden="true">→</span></a>
+  {%- else %}
+  <div class="archive-empty">
+    <p>Выпусков пока нет. Первый выпуск появится здесь после публикации.</p>
+  </div>
+  {%- endif %}
 </section>
