@@ -30,14 +30,19 @@ from dotenv import load_dotenv
 
 __all__ = [
     "API_KEY_ENV",
+    "CHAT_TIMEOUT_BASE",
+    "CHAT_TIMEOUT_MAX",
+    "CHAT_TIMEOUT_SECONDS_PER_TOKEN",
     "DEFAULT_API_URL",
     "DEFAULT_MODEL",
+    "MAX_OUTPUT_TOKENS",
     "ChatResult",
     "DeepSeekError",
     "DeepSeekHTTPError",
     "DeepSeekResponseError",
     "MissingAPIKeyError",
     "chat_completion",
+    "chat_timeout",
     "load_environment",
     "run_self_check",
 ]
@@ -48,8 +53,30 @@ DEFAULT_API_URL = "https://api.deepseek.com/chat/completions"
 #: Модель по умолчанию.
 DEFAULT_MODEL = "deepseek-flash"
 
-#: Таймаут запроса в секундах.
+#: Таймаут запроса в секундах. Это нижняя граница: если ``max_tokens``
+#: задан, таймаут считается по бюджету генерации (:func:`chat_timeout`),
+#: иначе длинный ответ обрывался бы ожиданием в 60 секунд.
 DEFAULT_TIMEOUT = 60.0
+
+#: Базовая часть таймаута: соединение, отправка запроса, ожидание заголовков.
+CHAT_TIMEOUT_BASE = 60.0
+
+#: Сколько секунд запаса даётся на каждый выходной токен. Оценка
+#: консервативная: обрыв по таймауту считается ошибкой этапа, а не
+#: нормальным завершением, поэтому лучше подождать дольше.
+CHAT_TIMEOUT_SECONDS_PER_TOKEN = 0.02
+
+#: Множитель таймаута для режима размышлений: модель тратит токены ещё и
+#: на рассуждение, которое в ``completion_tokens`` приходит позже.
+CHAT_TIMEOUT_THINKING_FACTOR = 1.5
+
+#: Верхний предел таймаута одного запроса, секунды. Не даёт одному запросу
+#: съесть бюджет всего запуска CI.
+CHAT_TIMEOUT_MAX = 600.0
+
+#: Верхний предел выходных токенов, поддерживаемый моделью и сервером.
+#: Этапы не запрашивают больше: бюджет выше предела модель не исполнит.
+MAX_OUTPUT_TOKENS = 16_384
 
 #: Имена переменных окружения.
 API_KEY_ENV = "DEEPSEEK_API_KEY"
@@ -127,6 +154,47 @@ def _redact(text: str, secret: str | None) -> str:
     return text
 
 
+def _redact_then_truncate(
+    text: str | None, secret: str | None, limit: int = ERROR_BODY_LIMIT
+) -> str:
+    """Сначала вырезать секрет, потом сократить текст.
+
+    Обратный порядок опасен: при усечении до редактирования ключ, попавший
+    на границу отреза, остаётся в сообщении об ошибке.
+    """
+    redacted = _redact(text or "", secret)
+    return redacted[:limit]
+
+
+def chat_timeout(
+    max_tokens: int | None = None,
+    *,
+    thinking: bool = False,
+) -> float:
+    """Таймаут запроса, согласованный с бюджетом генерации.
+
+    Длинный ответ генерируется дольше, чем живёт обычный HTTP-таймаут:
+    запрос аналитики на 16 384 токена при таймауте 60 секунд обрывался бы
+    штатно, хотя сервер успевает ответить. Поэтому таймаут считается по
+    ``max_tokens``: базовая часть плюс запас на каждый токен.
+
+    Аргументы:
+        max_tokens: Бюджет ответа запроса. ``None`` — только базовая часть.
+        thinking: Включён ли режим размышлений (увеличивает время ответа).
+
+    Возвращает:
+        Таймаут в секундах, не больше :data:`CHAT_TIMEOUT_MAX`.
+    """
+    if max_tokens is None:
+        seconds = DEFAULT_TIMEOUT
+    else:
+        budget = max(0, int(max_tokens))
+        seconds = CHAT_TIMEOUT_BASE + budget * CHAT_TIMEOUT_SECONDS_PER_TOKEN
+        if thinking:
+            seconds *= CHAT_TIMEOUT_THINKING_FACTOR
+    return float(min(CHAT_TIMEOUT_MAX, seconds))
+
+
 def _usage_int(usage: Any, name: str) -> int | None:
     """Аккуратно достать целое из блока usage."""
     if not isinstance(usage, dict):
@@ -144,7 +212,7 @@ def chat_completion(
     model: str | None = None,
     api_key: str | None = None,
     api_url: str = DEFAULT_API_URL,
-    timeout: float = DEFAULT_TIMEOUT,
+    timeout: float | None = None,
     max_tokens: int | None = None,
     temperature: float | None = None,
     thinking: bool = False,
@@ -158,7 +226,9 @@ def chat_completion(
         model: Модель. По умолчанию ``DEEPSEEK_MODEL`` или ``deepseek-flash``.
         api_key: Ключ. По умолчанию ``DEEPSEEK_API_KEY``.
         api_url: Адрес API.
-        timeout: Таймаут запроса в секундах.
+        timeout: Таймаут запроса в секундах. ``None`` — рассчитать по
+            бюджету генерации (:func:`chat_timeout`); явное значение
+            используется как есть.
         max_tokens: Ограничение длины ответа.
         temperature: Температура генерации.
         thinking: Включать ли режим размышлений. По умолчанию ``False``:
@@ -177,7 +247,8 @@ def chat_completion(
         DeepSeekResponseError: ответ не является ожидаемым JSON.
         DeepSeekError: сеть, таймаут.
 
-    Ключ не попадает в тексты исключений: он вырезается из тела ошибки.
+    Ключ не попадает в тексты исключений: тело ошибки редактируется до
+    усечения.
     """
     resolved_key = (api_key or os.environ.get(API_KEY_ENV) or "").strip()
     if not resolved_key:
@@ -186,6 +257,13 @@ def chat_completion(
         )
 
     resolved_model = model or os.environ.get(MODEL_ENV) or DEFAULT_MODEL
+    # Таймаут по умолчанию согласован с бюджетом генерации, а не равен
+    # постоянным 60 секундам: иначе длинный ответ обрывается ожиданием.
+    request_timeout = (
+        chat_timeout(max_tokens, thinking=thinking)
+        if timeout is None
+        else float(timeout)
+    )
 
     messages: list[dict[str, str]] = []
     if system:
@@ -212,16 +290,16 @@ def chat_completion(
 
     try:
         if client is None:
-            with httpx.Client(timeout=timeout) as own_client:
+            with httpx.Client(timeout=request_timeout) as own_client:
                 response = own_client.post(api_url, headers=headers, json=payload)
         else:
             response = client.post(
-                api_url, headers=headers, json=payload, timeout=timeout
+                api_url, headers=headers, json=payload, timeout=request_timeout
             )
     except httpx.TimeoutException:
         # from None — чтобы в трейсбек не попал контекст с заголовками.
         raise DeepSeekError(
-            f"Таймаут запроса к {api_url} ({timeout:g} с)"
+            f"Таймаут запроса к {api_url} ({request_timeout:g} с)"
         ) from None
     except httpx.HTTPError as exc:
         raise DeepSeekError(
@@ -229,7 +307,7 @@ def chat_completion(
         ) from None
 
     if response.status_code >= 400:
-        body = _redact((response.text or "")[:ERROR_BODY_LIMIT], resolved_key)
+        body = _redact_then_truncate(response.text, resolved_key)
         raise DeepSeekHTTPError(
             f"DeepSeek API вернул HTTP {response.status_code}: {body}".strip(),
             status_code=response.status_code,

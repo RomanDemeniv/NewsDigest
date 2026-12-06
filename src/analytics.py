@@ -600,8 +600,63 @@ DIGEST_LAYOUT = "digest"
 FRONT_MATTER_SUMMARY_LIMIT = 180
 
 
-#: Признак конца предложения для анонсов.
-_SENTENCE_SPLIT = re.compile(r"(?<=[.!?…])\s+")
+#: Сокращения, после которых точка не завершает предложение. «п. п.» —
+#: процентный пункт: без защиты анонс обрывался на «п.».
+_SUMMARY_ABBREVIATIONS: tuple[str, ...] = (
+    "п. п.",
+    "п.п.",
+    "т. е.",
+    "т. к.",
+    "т. д.",
+    "т. п.",
+    "и т. д.",
+    "и т. п.",
+    "г.",
+    "гг.",
+    "руб.",
+    "коп.",
+    "стр.",
+    "рис.",
+    "др.",
+    "проч.",
+)
+
+
+def _split_sentences(text: str) -> list[str]:
+    """Разбить текст на предложения, не разрывая сокращения.
+
+    Точка внутри «п. п.», «т. е.» и подобных сокращений не завершает
+    предложение, если дальше идёт слово со строчной буквы. Если за
+    сокращением начинается новое предложение с заглавной, граница
+    сохраняется.
+    """
+    parts: list[str] = []
+    start = 0
+    for match in re.finditer(r"[.!?…]+", text):
+        end = match.end()
+        if end < len(text) and not text[end].isspace():
+            continue
+        rest = text[end:].lstrip()
+        next_lower = bool(rest) and rest[0].islower()
+        prefix = text[:end].lower()
+        abbreviation = any(
+            prefix.endswith(item) for item in _SUMMARY_ABBREVIATIONS
+        )
+        if (
+            not abbreviation
+            and end >= 2
+            and text[end - 2].isalpha()
+            and text[end - 1] == "."
+        ):
+            abbreviation = True
+        if abbreviation and next_lower:
+            continue
+        parts.append(text[start:end].strip())
+        start = end
+    tail = text[start:].strip()
+    if tail:
+        parts.append(tail)
+    return [item for item in parts if item]
 
 
 def _safe_truncate_end(text: str) -> str:
@@ -634,7 +689,7 @@ def _truncate_summary(
     if len(cleaned) <= limit:
         return cleaned
 
-    sentences = [item.strip() for item in _SENTENCE_SPLIT.split(cleaned) if item.strip()]
+    sentences = _split_sentences(cleaned)
     if not sentences:
         return cleaned[:limit]
 
@@ -663,6 +718,17 @@ def _truncate_summary(
         space = head.rfind(" ")
         if space > 0:
             head = head[:space]
+    # Не оставлять обрывок сокращения вроде «п.» вместо «п. п.».
+    for abbreviation in _SUMMARY_ABBREVIATIONS:
+        for match in re.finditer(
+            re.escape(abbreviation), cleaned, re.IGNORECASE
+        ):
+            if match.start() < len(head) < match.end():
+                head = cleaned[: match.start()]
+                break
+        else:
+            continue
+        break
     return _safe_truncate_end(head) + "…"
 
 

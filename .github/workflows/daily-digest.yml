@@ -12,6 +12,7 @@ permissions:
   contents: write
 
 # Параллельные запуски одного workflow запрещены: второй встаёт в очередь.
+# Это же правило защищает повторную публикацию одной и той же даты.
 concurrency:
   group: daily-digest
   cancel-in-progress: false
@@ -22,12 +23,21 @@ jobs:
     # Только основная ветка: ни PR, ни запуски из других ветвей.
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Новый конвейер дольше старого: генерация отбора и аналитики
+    # выполняется пакетами, и таймаут HTTP согласован с бюджетом ответа.
+    timeout-minutes: 45
 
     env:
       DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
       # Совпадает со значением по умолчанию в src/deepseek_client.py.
       DEEPSEEK_MODEL: deepseek-flash
+      # Выбор конвейера: new (пакет 3.4/3.5) или legacy (прежний).
+      # Переменная репозитория NEWSDIGEST_PIPELINE позволяет откатиться
+      # без изменения workflow; по умолчанию используется новый конвейер.
+      NEWSDIGEST_PIPELINE: ${{ vars.NEWSDIGEST_PIPELINE || 'new' }}
+      # Активный поиск в новом конвейере; off — только RSS, без новых
+      # поисковых расходов.
+      NEWSDIGEST_SEARCH: ${{ vars.NEWSDIGEST_SEARCH || 'on' }}
 
     steps:
       - name: Checkout
@@ -44,6 +54,24 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      # Дата выпуска фиксируется один раз: и кеш состояния, и модуль выпуска
+      # используют один и тот же день UTC (03:00 по Москве — уже новый день).
+      - name: Resolve issue date
+        id: day
+        shell: bash
+        run: echo "date=$(date -u +%F)" >> "${GITHUB_OUTPUT}"
+
+      # Контрольные точки и пул кандидатов переживают повторный запуск за ту
+      # же дату: успешные пакеты не запрашиваются и не оплачиваются снова.
+      # Кеш приватный и в публичный архив не попадает.
+      - name: Restore pipeline state
+        uses: actions/cache/restore@v4
+        with:
+          path: .state
+          key: digest-state-${{ steps.day.outputs.date }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            digest-state-${{ steps.day.outputs.date }}-
+
       - name: Check API key
         run: |
           if [ -z "${DEEPSEEK_API_KEY}" ]; then
@@ -52,57 +80,43 @@ jobs:
           fi
           # Значение ключа намеренно не выводится.
           echo "DEEPSEEK_API_KEY задан (значение не выводится)"
+          echo "Конвейер: ${NEWSDIGEST_PIPELINE}"
 
-      - name: Collect publications
-        run: python -m src.main
-
-      - name: Build digest
+      # Один шаг выполняет всё: сбор, отбор, обогащение, аналитику,
+      # проверку целостности и атомарную публикацию. Старый и новый
+      # конвейеры выбираются переменной NEWSDIGEST_PIPELINE.
+      - name: Build and verify digest
         id: digest
         shell: bash
         run: |
           set -euo pipefail
+          python -m src.daily
+          echo "Шаг завершён; итог записан в GITHUB_OUTPUT модулем src.daily."
 
-          DATE=$(date -u +%F)
-          FILE="data/processed/publications_${DATE}.json"
-          echo "Дата (UTC): ${DATE}"
-          echo "date=${DATE}" >> "${GITHUB_OUTPUT}"
+      # Состояние сохраняется и после неуспешного шага: следующий запуск
+      # продолжит с последней успешной контрольной точки.
+      - name: Save pipeline state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .state
+          key: digest-state-${{ steps.day.outputs.date }}-${{ github.run_id }}-${{ github.run_attempt }}
 
-          # Пустой день — не ошибка: выпуск не формируется, DeepSeek не вызывается.
-          if [ ! -f "${FILE}" ]; then
-            echo "Файл ${FILE} не найден — выпуск не формируется."
-            echo "created=false" >> "${GITHUB_OUTPUT}"
-            exit 0
+      - name: Report result
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Дата: ${{ steps.digest.outputs.date }}"
+          echo "Конвейер: ${{ steps.digest.outputs.pipeline }}"
+          echo "Статус выпуска: ${{ steps.digest.outputs.status }}"
+          echo "Выпуск создан: ${{ steps.digest.outputs.created }}"
+          if [ "${{ steps.digest.outputs.status }}" = "reduced" ]; then
+            echo "::warning::Выпуск сокращённый: ограничения перечислены в нём самом."
           fi
-
-          COUNT=$(python - "${FILE}" <<'PY'
-          import json
-          import sys
-
-          with open(sys.argv[1], encoding="utf-8") as handle:
-              data = json.load(handle)
-          print(len(data.get("publications", [])))
-          PY
-          )
-          echo "Публикаций за ${DATE}: ${COUNT}"
-
-          if [ "${COUNT}" -eq 0 ]; then
-            echo "Публикаций нет — DeepSeek не вызывается, выпуск не формируется."
-            echo "created=false" >> "${GITHUB_OUTPUT}"
-            exit 0
+          if [ "${{ steps.digest.outputs.status }}" = "not_ready" ]; then
+            echo "::notice::Выпуск не готов: предыдущий выпуск не заменяется."
           fi
-
-          # Явно передаём файл текущего дня и дату выпуска: без --date
-          # аналитика взяла бы дату самой свежей публикации.
-          python -m src.analytics "${FILE}" --date "${DATE}"
-
-          # Аналитика может штатно завершиться без выпуска: если пригодных
-          # событий не нашлось, пустой выпуск не публикуется.
-          if [ ! -f "archive/${DATE}/digest.md" ]; then
-            echo "Пригодных событий нет — выпуск не сформирован."
-            echo "created=false" >> "${GITHUB_OUTPUT}"
-            exit 0
-          fi
-          echo "created=true" >> "${GITHUB_OUTPUT}"
 
       - name: Commit and push digest
         if: steps.digest.outputs.created == 'true'
@@ -111,10 +125,17 @@ jobs:
           set -euo pipefail
 
           DATE="${{ steps.digest.outputs.date }}"
+          PIPELINE="${{ steps.digest.outputs.pipeline }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add "data/processed/publications_${DATE}.json" "archive/${DATE}/digest.md"
+          # Публикуется только сам выпуск. Контрольные точки, диагностика,
+          # полные тексты сторонних статей и секреты лежат в .state/ и в
+          # индекс не попадают.
+          git add "archive/${DATE}/digest.md"
+          if [ "${PIPELINE}" = "legacy" ] && [ -f "data/processed/publications_${DATE}.json" ]; then
+            git add "data/processed/publications_${DATE}.json"
+          fi
 
           if git diff --cached --quiet; then
             echo "Изменений нет — пустой коммит не создаётся."
@@ -122,4 +143,11 @@ jobs:
           fi
 
           git commit -m "Add digest ${DATE}"
+          # Повторный запуск за ту же дату не должен падать из-за гонки
+          # с другим коммитом: перечитываем ветку и отправляем один раз.
+          git fetch origin main
+          git rebase origin/main || {
+            echo "::error::Не удалось перебазировать выпуск на origin/main"
+            exit 1
+          }
           git push

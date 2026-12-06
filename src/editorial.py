@@ -46,6 +46,7 @@ __all__ = [
     "load_issue_history",
     "noise_reason",
     "parse_digest_events",
+    "repeat_reason",
     "title_tokens",
     "url_key",
 ]
@@ -123,6 +124,9 @@ _NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)?")
 _LINK_RE = re.compile(r"\[[^\]]*\]\((https?://[^)\s]+)\)")
 _TITLE_RE = re.compile(r"^###\s+(.+?)\s*$")
 _FACT_RE = re.compile(r"^\*\*\u0424\u0430\u043a\u0442\.\*\*\s+(.+?)\s*$")
+_FACTS_HEADER_RE = re.compile(r"^\*\*\u0424\u0430\u043a\u0442\u044b\.\*\*\s*$")
+_FIGURES_HEADER_RE = re.compile(r"^\*\*\u0426\u0438\u0444\u0440\u044b\.\*\*\s*$")
+_BULLET_RE = re.compile(r"^-\s+(.+?)\s*$")
 _DATE_DIR_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 #: Слова, которые не несут смысла при сравнении заголовков.
@@ -330,11 +334,17 @@ def clean_context(text: Any) -> str:
 def parse_digest_events(text: str, date: str) -> list[PublishedEvent]:
     """Разобрать события из Markdown-выпуска.
 
-    Используются только разделы ``###`` и блоки «Факт»: они есть в любом
-    выпуске, независимо от версии front matter.
+    Используются только разделы ``###`` и блоки «Факт.»/«Факты.»: они есть
+    в любом выпуске, независимо от версии front matter и от того, каким
+    конвейером он собран. Блок «Цифры.» тоже читается: числа из него нужны,
+    чтобы отличить повтор от развития события.
+
+    Выпуск нового конвейера выводит несколько фактов списком под заголовком
+    «Факты.», поэтому разбираются и элементы такого списка.
     """
     events: list[PublishedEvent] = []
     current: dict[str, str] | None = None
+    collecting = False
 
     def flush() -> None:
         if current is None:
@@ -356,12 +366,26 @@ def parse_digest_events(text: str, date: str) -> list[PublishedEvent]:
         if title_match:
             flush()
             current = {"title": title_match.group(1)}
+            collecting = False
             continue
         if current is None:
             continue
         fact_match = _FACT_RE.match(line)
         if fact_match and not current.get("fact"):
             current["fact"] = fact_match.group(1)
+            collecting = False
+            continue
+        if _FACTS_HEADER_RE.match(line) or _FIGURES_HEADER_RE.match(line):
+            collecting = True
+            continue
+        if collecting:
+            bullet = _BULLET_RE.match(line)
+            if bullet:
+                current["fact"] = (
+                    f"{current.get('fact', '')} {bullet.group(1)}".strip()
+                )
+                continue
+            collecting = False
     flush()
     return events
 
@@ -421,6 +445,67 @@ def _best_match(
     return best
 
 
+def repeat_reason(
+    *,
+    title: str | None,
+    fact: str | None = None,
+    links: Iterable[str] | None = None,
+    history: IssueHistory | None,
+    extra_text: Iterable[str] | None = None,
+) -> str | None:
+    """Причина, по которой материал повторяет уже опубликованное.
+
+    Это общая проверка межвыпускных повторов: она не зависит от структуры
+    события старого или нового конвейера. Материалу передаются заголовок,
+    текст подтверждённых утверждений, ссылки использованных источников и
+    дополнительный текст, где могут быть новые числа.
+
+    ``None`` означает, что материал новый **или принёс существенное
+    развитие**: новые числа относительно похожего опубликованного события.
+    Совпадение компании или темы поводом для исключения не является.
+
+    Правила:
+        * все ссылки материала уже выходили, а новых чисел нет — повтор;
+        * заголовок совпадает с опубликованным событием и не содержит новых
+          чисел — повтор;
+        * появились новые числа — это развитие сюжета, материал допускается.
+    """
+    if not history:
+        return None
+
+    numbers = _numbers(f"{title or ''} {fact or ''}")
+    for text in extra_text or ():
+        numbers |= _numbers(text)
+
+    keys = {
+        url_key(link)
+        for link in (links or ())
+        if isinstance(link, str) and link.strip()
+    }
+    keys.discard("")
+
+    tokens = title_tokens(str(title or ""))
+    match = _best_match(tokens, history)
+    if keys and keys <= history.link_keys:
+        # Те же ссылки уже выходили. Развитием считается только появление
+        # новых чисел относительно уже опубликованного события.
+        if match is not None and numbers - match.numbers:
+            return None
+        if match is None:
+            published_numbers = frozenset().union(
+                *(event.numbers for event in history.events)
+            ) if history.events else frozenset()
+            if numbers - published_numbers:
+                return None
+        return "все материалы события уже выходили"
+
+    if match is None:
+        return None
+    if numbers - match.numbers:
+        return None
+    return f"событие уже выходило {match.date}"
+
+
 def is_repeat(
     event: Mapping[str, Any],
     publications_by_id: Mapping[str, Publication],
@@ -441,24 +526,17 @@ def is_repeat(
         return None
 
     ids = event.get("publication_ids") or []
-    keys = {
-        url_key(publications_by_id[item].link)
+    links = [
+        publications_by_id[item].link
         for item in ids
         if item in publications_by_id
-    }
-    keys.discard("")
-    if keys and keys <= history.link_keys:
-        return "все материалы события уже выходили"
-
-    tokens = title_tokens(str(event.get("title") or ""))
-    match = _best_match(tokens, history)
-    if match is None:
-        return None
-
-    numbers = _numbers(f"{event.get('title') or ''} {event.get('fact') or ''}")
-    if numbers - match.numbers:
-        return None
-    return f"событие уже выходило {match.date}"
+    ]
+    return repeat_reason(
+        title=str(event.get("title") or ""),
+        fact=str(event.get("fact") or ""),
+        links=links,
+        history=history,
+    )
 
 
 def choose_lead(events: list[dict[str, Any]]) -> int | None:
