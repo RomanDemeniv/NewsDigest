@@ -29,6 +29,7 @@ from src.analytics import (  # noqa: E402
     DEFAULT_MAX_PER_SOURCE,
     DEFAULT_QUOTAS,
     DigestResult,
+    NoAdmissibleEvents,
     TOPIC_TITLES,
     build_front_matter,
     build_prompt,
@@ -389,9 +390,8 @@ class ParseResponseTest(unittest.TestCase):
         self.assertIn("не JSON", str(ctx.exception))
 
     def test_empty_events(self) -> None:
-        """Пустой список событий — ошибка."""
-        with self.assertRaises(AnalyticsError):
-            parse_response('{"events": []}', self.ids)
+        """Пустой список событий допустим: значимых материалов нет."""
+        self.assertEqual(parse_response('{"events": []}', self.ids), [])
 
 
 class RenderTest(unittest.TestCase):
@@ -500,6 +500,95 @@ class RunAnalyticsTest(unittest.TestCase):
             ),
         ]
 
+    def test_lead_is_not_blindly_first_event(self) -> None:
+        """Ведущим становится пригодное событие, а не первое в ответе."""
+        events = [
+            make_event(
+                [self.publications[0].publication_id],
+                title="Слабое событие",
+                topic="tech",
+                confidence="low",
+            ),
+            make_event(
+                [self.publications[1].publication_id],
+                title="Сильное событие",
+                topic="oil_gas",
+                confidence="high",
+            ),
+        ]
+        client = FakeClient(events_json(events))
+
+        result = run_analytics(
+            self.publications,
+            "2026-12-03",
+            output_dir=self.directory,
+            api_key="test-key",
+            client=client,
+        )
+
+        self.assertEqual(result.lead_index, 0)
+        text = Path(result.path).read_text(encoding="utf-8")
+        self.assertLess(
+            text.index("### Сильное событие"),
+            text.index("### Слабое событие"),
+        )
+        self.assertIn("1. Сильное событие", text)
+
+    def test_empty_model_response_means_no_issue(self) -> None:
+        """Пустой ответ модели не создаёт выпуск и не считается сбоем."""
+        client = FakeClient('{"events": []}')
+
+        with self.assertRaises(NoAdmissibleEvents):
+            run_analytics(
+                self.publications,
+                "2026-12-03",
+                output_dir=self.directory,
+                api_key="test-key",
+                client=client,
+            )
+
+        self.assertEqual(list(self.directory.iterdir()), [])
+
+    def test_repeat_from_previous_issue_is_dropped(self) -> None:
+        """Событие, уже вышедшее вчера, не попадает в новый выпуск."""
+        previous = self.directory / "2026-12-02"
+        previous.mkdir()
+        (previous / "digest.md").write_text(
+            "# NewsDigest — 2026-12-02\n\n"
+            "### Представлен новый смартфон\n\n"
+            "**Факт.** Компания представила смартфон.\n\n"
+            "Источники:\n"
+            "- [Источник](https://example.org/1) — 02.12.2026 10:00 UTC\n",
+            encoding="utf-8",
+        )
+        events = [
+            make_event(
+                [self.publications[0].publication_id],
+                title="Представлен новый смартфон",
+                topic="tech",
+            ),
+            make_event(
+                [self.publications[1].publication_id],
+                title="Запуск нефтяного месторождения",
+                topic="oil_gas",
+            ),
+        ]
+        client = FakeClient(events_json(events))
+
+        result = run_analytics(
+            self.publications,
+            "2026-12-03",
+            output_dir=self.directory,
+            api_key="test-key",
+            client=client,
+        )
+
+        self.assertEqual(result.events, 1)
+        self.assertEqual(result.events_dropped, 1)
+        text = Path(result.path).read_text(encoding="utf-8")
+        self.assertIn("Запуск нефтяного месторождения", text)
+        self.assertNotIn("Представлен новый смартфон", text)
+
     def test_writes_markdown(self) -> None:
         """Успешный проход создаёт файл выпуска и возвращает статистику."""
         events = [
@@ -586,7 +675,8 @@ class RunAnalyticsTest(unittest.TestCase):
         self.assertIn("JSON", system)
         self.assertIn(self.publications[0].publication_id, user)
         self.assertIn("Представлен новый смартфон", user)
-        self.assertIn("Выбери от 5 до 10", user)
+        self.assertIn(("Не добивай количество"), user)
+        self.assertNotIn("от 5 до 10", user)
 
     def test_prompt_requires_content_based_topic(self) -> None:
         """Промпт требует тему по содержанию и перечисляет допустимые значения."""
@@ -1163,16 +1253,21 @@ class FrontMatterStructureTest(unittest.TestCase):
         self.assertEqual(first, second)
 
     def test_summary_limit_and_word_boundary(self) -> None:
-        """Summary не длиннее лимита и не обрывает слово."""
+        """Summary не длиннее лимита и не обрывает слово.
+
+        У текста без точек нет границы предложения, поэтому анонс режется
+        по границе слова и завершается многоточием.
+        """
         fact = "слово " * 60
         meta, _ = self._meta([make_event(["p1"], title="Тест", fact=fact, topic="tech")])
         summary = meta["lead"]["summary"]
 
         self.assertLessEqual(len(summary), 180)
-        self.assertFalse(summary.endswith("слов"))
-        self.assertTrue(fact.startswith(summary))
-        self.assertEqual(fact[len(summary)], " ")
-        self.assertNotIn("…", summary)
+        self.assertTrue(summary.endswith("…"))
+        body = summary[:-1].rstrip()
+        self.assertTrue(fact.startswith(body))
+        self.assertEqual(fact[len(body)], " ")
+        self.assertFalse(body.endswith("слов"))
 
     def test_summary_does_not_break_html_entity(self) -> None:
         """Обрезка не оставляет оборванную HTML-сущность."""

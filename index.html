@@ -27,16 +27,27 @@ layout: default
   <h1 id="lead-title">{{ latest.lead.title | escape }}</h1>
   <p class="lead-summary">{{ latest.lead.summary | escape }}</p>
 
+  {%- if latest.lead.context != nil and latest.lead.context != "" %}
   <div class="lead-notes">
     <div class="lead-note">
       <p class="note-label">Контекст</p>
       <p>{{ latest.lead.context | escape }}</p>
     </div>
+    {%- if latest.lead.significance != nil and latest.lead.significance != "" %}
+    <div class="lead-note">
+      <p class="note-label">Почему это важно</p>
+      <p>{{ latest.lead.significance | escape }}</p>
+    </div>
+    {%- endif %}
+  </div>
+  {%- elsif latest.lead.significance != nil and latest.lead.significance != "" %}
+  <div class="lead-notes">
     <div class="lead-note">
       <p class="note-label">Почему это важно</p>
       <p>{{ latest.lead.significance | escape }}</p>
     </div>
   </div>
+  {%- endif %}
 
   <a class="lead-link" href="{{ latest.url | relative_url }}">
     Читать полный разбор <span aria-hidden="true">→</span>

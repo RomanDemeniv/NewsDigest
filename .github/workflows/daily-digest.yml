@@ -94,6 +94,14 @@ jobs:
           # Явно передаём файл текущего дня и дату выпуска: без --date
           # аналитика взяла бы дату самой свежей публикации.
           python -m src.analytics "${FILE}" --date "${DATE}"
+
+          # Аналитика может штатно завершиться без выпуска: если пригодных
+          # событий не нашлось, пустой выпуск не публикуется.
+          if [ ! -f "archive/${DATE}/digest.md" ]; then
+            echo "Пригодных событий нет — выпуск не сформирован."
+            echo "created=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
           echo "created=true" >> "${GITHUB_OUTPUT}"
 
       - name: Commit and push digest

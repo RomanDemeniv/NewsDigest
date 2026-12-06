@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
@@ -30,6 +31,7 @@ from typing import Any, Iterable, Mapping
 import yaml
 
 from .deepseek_client import ChatResult, DeepSeekError, chat_completion, load_environment
+from .editorial import admit_events, choose_lead, filter_noise, load_issue_history
 from .publication import Publication
 from .storage import StorageError, load_publications
 from .topic_classifier import TopicHint, classify_publication
@@ -38,6 +40,7 @@ __all__ = [
     "AnalyticsError",
     "DEFAULT_QUOTAS",
     "DigestResult",
+    "NoAdmissibleEvents",
     "build_prompt",
     "main",
     "parse_response",
@@ -108,6 +111,13 @@ class AnalyticsError(Exception):
     """Ошибка отбора, ответа модели или сборки выпуска."""
 
 
+class NoAdmissibleEvents(AnalyticsError):
+    """После редакционного допуска не осталось событий для выпуска.
+
+    Это не сбой конвейера: пустой выпуск не публикуется намеренно.
+    """
+
+
 @dataclass(slots=True)
 class DigestResult:
     """Итог одного запуска аналитики.
@@ -127,6 +137,12 @@ class DigestResult:
     prompt_tokens: int | None = None
     completion_tokens: int | None = None
     total_tokens: int | None = None
+    #: Сколько публикаций отброшено как информационный шум.
+    noise_dropped: int = 0
+    #: Сколько событий модели не прошло редакционный допуск.
+    events_dropped: int = 0
+    #: Индекс ведущего события в выпуске (``None`` — лидера нет).
+    lead_index: int | None = None
 
 
 # ----------------------------------------------------------------------
@@ -291,17 +307,22 @@ SYSTEM_PROMPT = """Ты — редактор ежедневной аналити
 Жёсткие правила:
 1. Используй только сведения из переданных публикаций. Не придумывай факты,
    цифры, даты, цитаты, названия компаний и обстоятельства.
-2. Если данных для контекста или значимости недостаточно, прямо напиши
-   «Контекст не установлен» или «Значимость не определена».
-3. Объединяй несколько публикаций в одно событие только тогда, когда они
+2. Не придумывай контекст. Если в публикации нет данных для контекста,
+   оставь поле context пустой строкой. Шаблонные фразы «Контекст не
+   установлен» писать не нужно.
+3. Событие включается только при обоснованной значимости. Если определить
+   значимость нельзя, не включай событие в ответ вообще.
+4. Объединяй несколько публикаций в одно событие только тогда, когда они
    явно описывают одно и то же событие. Совпадение темы или отдельных слов
    основанием не является.
-4. Отделяй факты от оценок и прогнозов: оценки и прогнозы помечай словами
+5. Отделяй факты от оценок и прогнозов: оценки и прогнозы помечай словами
    «по оценке», «прогнозируется», «ожидается».
-5. Не превращай каждую публикацию в отдельную новость: мелкие, рекламные и
+6. Не превращай каждую публикацию в отдельную новость: мелкие, рекламные и
    дублирующие материалы пропускай.
-6. В каждом событии обязательно перечисли ID всех использованных публикаций.
-7. Для каждого события укажи поле topic — одну тему из списка:
+7. Исключай рутину и шум: памятные монеты, рекламу, распродажи, гороскопы
+   и единичные пользовательские истории из соцсетей.
+8. В каждом событии обязательно перечисли ID всех использованных публикаций.
+9. Для каждого события укажи поле topic — одну тему из списка:
    oil_gas — нефть и газ; energy — электроэнергетика, атомная энергетика,
    ВИЭ и энергетическая инфраструктура; economy — экономика, финансы,
    денежно-кредитная политика; auto — автомобили и автомобильные технологии;
@@ -310,7 +331,9 @@ SYSTEM_PROMPT = """Ты — редактор ежедневной аналити
    Классифицируй событие по его содержанию, а не по профилю или тематике
    источника. Например, новость Energy Today о роботах — это tech,
    о реакторах — energy, о газовых субсидиях — energy.
-8. Ответ — только JSON, без markdown-обёртки и без пояснений."""
+10. Не добивай количество событий: допустимо одно событие. Если значимых
+    событий нет, верни пустой список events.
+11. Ответ — только JSON, без markdown-обёртки и без пояснений."""
 
 
 def build_prompt(
@@ -340,13 +363,16 @@ def build_prompt(
         f"Кандидатов: {len(candidates)}.\n\n"
         "Кандидаты (JSON):\n"
         f"{json.dumps(candidates, ensure_ascii=False)}\n\n"
-        "Выбери от 5 до 10 наиболее значимых событий.\n"
+        "Выбери только те события, которые действительно значимы.\n"
+        "Не добивай количество: допустимо одно событие, пустой список тоже\n"
+        "допустим, если значимых событий нет.\n"
         "Верни объект строго такого вида:\n"
         '{"events": [{"title": "...", "publication_ids": ["..."], '
         '"fact": "...", "context": "...", "significance": "...", '
         '"topic": "oil_gas|energy|economy|auto|tech|other", '
         '"confidence": "high|medium|low"}]}\n'
         "Поля fact, context, significance — по 1–3 предложения на русском.\n"
+        "Если контекста нет, оставь context пустой строкой.\n"
         "topic определяй по содержанию события, а не по профилю источника: "
         "новость о роботах — tech, о реакторах или газовых субсидиях — energy, "
         "о добыче нефти — oil_gas."
@@ -400,8 +426,11 @@ def parse_response(raw_text: str, known_ids: set[str]) -> list[dict[str, Any]]:
         raise AnalyticsError("Ответ модели должен быть объектом с полем 'events'")
 
     events = data.get("events")
-    if not isinstance(events, list) or not events:
-        raise AnalyticsError("В ответе модели нет непустого списка 'events'")
+    if not isinstance(events, list):
+        raise AnalyticsError("В ответе модели поле 'events' должно быть списком")
+    if not events:
+        # Пустой список — допустимый ответ: значимых событий не нашлось.
+        return []
 
     used_ids: set[str] = set()
     checked: list[dict[str, Any]] = []
@@ -413,7 +442,13 @@ def parse_response(raw_text: str, known_ids: set[str]) -> list[dict[str, Any]]:
             if field not in event:
                 raise AnalyticsError(f"events[{index}]: отсутствует поле {field!r}")
 
-        for field in ("title", "fact", "context", "significance"):
+        # Контекст может быть пустым: краткая новость выходит без него.
+        if not isinstance(event.get("context", ""), str):
+            raise AnalyticsError(
+                f"events[{index}], поле 'context': ожидалась строка"
+            )
+
+        for field in ("title", "fact", "significance"):
             if not isinstance(event[field], str) or not event[field].strip():
                 raise AnalyticsError(
                     f"events[{index}], поле {field!r}: ожидалась непустая строка"
@@ -531,32 +566,70 @@ DIGEST_LAYOUT = "digest"
 FRONT_MATTER_SUMMARY_LIMIT = 180
 
 
+#: Признак конца предложения для анонсов.
+_SENTENCE_SPLIT = re.compile(r"(?<=[.!?…])\s+")
+
+
+def _safe_truncate_end(text: str) -> str:
+    """Аккуратно завершить фрагмент: без оборванной сущности и знака."""
+    cut = text.rstrip()
+    amp = cut.rfind("&")
+    if amp != -1 and ";" not in cut[amp:]:
+        cut = cut[:amp]
+    return cut.rstrip(" \t\n,;:.—-")
+
+
 def _truncate_summary(
     text: str | None, limit: int = FRONT_MATTER_SUMMARY_LIMIT
 ) -> str:
-    """Сократить текст до ``limit`` символов без обрыва слова и сущности.
+    """Сократить анонс до законченного фрагмента.
 
-    Используется только для анонсов во front matter; исходные поля события
-    и Markdown не меняются. Многоточие не добавляется.
+    Анонс не должен обрываться на полуслове или посреди предложения,
+    поэтому порядок такой:
+
+    1. текст короче лимита возвращается как есть;
+    2. иначе берётся первое предложение, если оно помещается;
+    3. иначе — столько первых предложений, сколько помещается целиком;
+    4. если и одно предложение длиннее лимита, текст режется по границе
+       придаточной части и завершается многоточием.
+
+    HTML-сущности не разрываются: усечённый текст остаётся безопасным
+    для Jekyll.
     """
     cleaned = (text or "").strip()
     if len(cleaned) <= limit:
         return cleaned
 
-    cut = cleaned[:limit]
+    sentences = [item.strip() for item in _SENTENCE_SPLIT.split(cleaned) if item.strip()]
+    if not sentences:
+        return cleaned[:limit]
 
-    # Не оставлять оборванную HTML-сущность вида «&#91;».
-    amp = cut.rfind("&")
-    if amp != -1 and ";" not in cut[amp:]:
-        cut = cut[:amp]
+    if len(sentences[0]) <= limit:
+        return sentences[0]
 
-    # Не оставлять оборванное слово.
-    if cut and cleaned[len(cut)] not in " \t\n":
-        space = cut.rfind(" ")
+    accumulated = ""
+    for sentence in sentences:
+        candidate = f"{accumulated} {sentence}".strip()
+        if len(candidate) > limit:
+            break
+        accumulated = candidate
+    if accumulated:
+        return accumulated
+
+    # Даже первое предложение длиннее лимита: режем по границе части
+    # предложения, чтобы не оставить обрыв.
+    budget = max(1, limit - 1)
+    head = cleaned[:budget]
+    for separator in (", ", "; ", ": ", " — "):
+        cut = head.rfind(separator)
+        if cut >= budget // 2:
+            head = head[:cut]
+            break
+    else:
+        space = head.rfind(" ")
         if space > 0:
-            cut = cut[:space]
-
-    return cut.rstrip(" \t\n,;:.—-")
+            head = head[:space]
+    return _safe_truncate_end(head) + "…"
 
 
 def _event_to_lead(event: dict[str, Any]) -> dict[str, str]:
@@ -585,7 +658,10 @@ def _event_to_highlight(event: dict[str, Any]) -> dict[str, str]:
 
 
 def build_front_matter(
-    issue_date: str, events: list[dict[str, Any]] | None = None
+    issue_date: str,
+    events: list[dict[str, Any]] | None = None,
+    *,
+    lead_index: int | None = 0,
 ) -> str:
     """Собрать YAML front matter для Jekyll.
 
@@ -597,14 +673,22 @@ def build_front_matter(
         issue_date: Дата выпуска ``YYYY-MM-DD``.
         events: Проверенные события из ответа модели. ``None`` и пустой
             список дают ``lead: null``, пустые ``highlights`` и ``topics``.
+        lead_index: Индекс события, назначенного ведущим. ``None`` —
+            ведущее событие не назначается (выпуск выходит без лидера).
+            По умолчанию ведущим становится первое допущенное событие.
 
     Возвращает:
         Блок front matter, завершённый пустой строкой перед текстом выпуска.
     """
     events = list(events or [])
 
-    lead = _event_to_lead(events[0]) if events else None
-    highlights = [_event_to_highlight(event) for event in events[1:4]]
+    lead: dict[str, str] | None = None
+    if events and lead_index is not None and 0 <= lead_index < len(events):
+        lead = _event_to_lead(events[lead_index])
+        rest = [event for index, event in enumerate(events) if index != lead_index]
+    else:
+        rest = events[:]
+    highlights = [_event_to_highlight(event) for event in rest[:3]]
 
     topics: list[dict[str, Any]] = []
     for topic in TOPIC_ORDER:
@@ -714,8 +798,12 @@ def render_markdown(
             lines.append("")
             lines.append(f"**Факт.** {_escape_html(event['fact'])}")
             lines.append("")
-            lines.append(f"**Контекст.** {_escape_html(event['context'])}")
-            lines.append("")
+            context = event.get("context")
+            if isinstance(context, str) and context.strip():
+                # Пустой контекст не выводится: краткая новость остаётся
+                # без шаблонного блока.
+                lines.append(f"**Контекст.** {_escape_html(context)}")
+                lines.append("")
             lines.append(f"**Значимость.** {_escape_html(event['significance'])}")
             lines.append("")
 
@@ -755,6 +843,7 @@ def run_analytics(
     model: str | None = None,
     api_key: str | None = None,
     client: Any = None,
+    use_history: bool = True,
 ) -> DigestResult:
     """Отобрать публикации, получить анализ и сохранить выпуск.
 
@@ -767,11 +856,14 @@ def run_analytics(
         model: Модель для запроса.
         api_key: Ключ (по умолчанию из окружения).
         client: Готовый HTTP-клиент (для тестов).
+        use_history: Проверять повторы по предыдущим выпускам из
+            ``output_dir``. Отключается в тестах с временным каталогом.
 
     Возвращает:
         :class:`DigestResult` с путём к файлу и статистикой.
 
     Исключения:
+        NoAdmissibleEvents: пригодных событий нет, выпуск не публикуется.
         AnalyticsError: нечего анализировать или ответ модели некорректен.
         DeepSeekError: сетевая ошибка или ошибка API.
     """
@@ -779,6 +871,12 @@ def run_analytics(
         date.fromisoformat(issue_date)
     except ValueError as exc:
         raise AnalyticsError(f"Некорректная дата выпуска {issue_date!r}: {exc}") from exc
+
+    history = load_issue_history(output_dir, issue_date) if use_history else None
+
+    # Шум отбрасывается до отбора: он не должен занимать места в квотах
+    # и не должен попадать в промпт.
+    publications, noise_dropped = filter_noise(publications)
 
     hints = {
         item.publication_id: classify_publication(item) for item in publications
@@ -788,7 +886,10 @@ def run_analytics(
     )
     if not selected:
         if not publications:
-            raise AnalyticsError("Нет публикаций для анализа после отбора")
+            raise NoAdmissibleEvents(
+                "Нет пригодных публикаций: все материалы отфильтрованы "
+                "как информационный шум"
+            )
 
         unknown = sum(
             1
@@ -820,10 +921,29 @@ def run_analytics(
     )
 
     known_ids = {publication.publication_id for publication in selected}
+    by_id = {publication.publication_id: publication for publication in selected}
     events = parse_response(result.text, known_ids)
+
+    # Редакционный допуск: шум, значимость, повторы предыдущих выпусков.
+    events, dropped = admit_events(events, by_id, history)
+    if not events:
+        reasons = sorted({reason for _, reason in dropped}) or [
+            "модель не предложила значимых событий"
+        ]
+        raise NoAdmissibleEvents(
+            "Нет пригодных событий: " + "; ".join(reasons)
+        )
+
+    lead_index = choose_lead(events)
+    if lead_index is not None and lead_index != 0:
+        # Ведущее событие ставится первым: шапка сайта и список «Главное
+        # за сутки» должны совпадать. Если пригодного ведущего нет, порядок
+        # модели не меняется.
+        events.insert(0, events.pop(lead_index))
+        lead_index = 0
     markdown = render_markdown(events, selected, issue_date)
     # Front matter нужен Jekyll: без него Markdown не станет страницей сайта.
-    document = build_front_matter(issue_date, events) + markdown
+    document = build_front_matter(issue_date, events, lead_index=lead_index) + markdown
 
     target = Path(output_dir) / issue_date / "digest.md"
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -836,6 +956,9 @@ def run_analytics(
         prompt_tokens=result.prompt_tokens,
         completion_tokens=result.completion_tokens,
         total_tokens=result.total_tokens,
+        noise_dropped=sum(noise_dropped.values()),
+        events_dropped=len(dropped),
+        lead_index=lead_index,
     )
 
 
@@ -881,13 +1004,18 @@ def main(argv: list[str] | None = None) -> int:
         result = run_analytics(
             publications, issue_date, limit=args.limit
         )
+    except NoAdmissibleEvents as exc:
+        # Пустой выпуск не публикуется: это штатное завершение, а не сбой.
+        print(f"Выпуск не сформирован: {exc}", file=sys.stderr)
+        return 0
     except (AnalyticsError, DeepSeekError) as exc:
         print(f"Не удалось сформировать выпуск: {exc}", file=sys.stderr)
         return 1
 
     print(f"Выпуск сохранён: {result.path}")
     print(f"Отобрано публикаций: {result.selected}")
-    print(f"Событий: {result.events}")
+    print(f"Шум отфильтрован: {result.noise_dropped}")
+    print(f"Событий: {result.events} (отклонено при допуске: {result.events_dropped})")
     print(
         "Токены: "
         f"prompt={result.prompt_tokens} "
