@@ -1,0 +1,255 @@
+# ============================================================================
+# NewsDigest — конфигурация активного информационного поиска (DeepSeek Search API)
+# ============================================================================
+# Активный поиск — дополнение к RSS: он находит материалы, которых нет в
+# лентах, и не заменяет их. Режим выключен по умолчанию и в производственном
+# GitHub Actions пока не используется.
+#
+# Стоимость: Search API — $0,75 за 1000 успешных запросов. Успешным считается
+# только запрос с HTTP 200 и непустым списком результатов; пустая выдача,
+# ошибки и таймауты не тарифицируются. Поэтому лишние запросы не бесплатны,
+# но и неудачные попытки не стоят денег.
+#
+# Дневной бюджет
+# --------------
+# 40 запросов в сутки, из них:
+#   * 16 тематических — по два на каждое из восьми направлений;
+#   * 12 по ключевым компаниям и субъектам;
+#   * 8 по первоисточникам и регуляторам (оператор site:);
+#   * 4 резерв — для будущего целевого поиска по пробелам.
+# Резерв в обычный прогон не входит: он не описан в queries, но объявлен в
+# budget.reserve и проверяется при загрузке. Сумма групп и резерва обязана
+# быть равна budget.daily_total.
+#
+# Повестка
+# --------
+# Запросы покрывают российскую (ru), международную (en) и азиатскую
+# повестку: Китай, Япония, Корея, компании CNPC/Sinopec, PBOC/BOJ,
+# State Grid, TSMC/Samsung/SK Hynix, Toyota/BYD, Sony/Nintendo. Один
+# тематический запрос идёт на китайском (zh). Запросы не привязаны к
+# событиям конкретного дня.
+#
+# Справочник
+# ----------
+# enabled:
+#   true  — активный поиск включается (только для ручных прогонов);
+#   false — поиск не выполняется, конвейер работает на одном RSS.
+#
+# budget.*:
+#   Дневной бюджет и его разбиение по группам. Проверяется на равенство
+#   фактическому числу запросов в topics.
+#
+# limits.max_queries_per_run:
+#   Сколько запросов выполнять за один выпуск: активный бюджет (36).
+#
+# limits.hard_query_limit:
+#   Жёсткий предел на один прогон. Равен дневному бюджету (40) и не может
+#   его превышать.
+#
+# limits.results_per_query:
+#   Сколько результатов запрашивать на один запрос (1–50). Влияет на объём
+#   кандидатов, но не на цену запроса.
+#
+# time_window.lookback_days:
+#   Насколько глубоко искать: `after:` получается вычитанием этого числа из
+#   даты выпуска. Покрывает окно, которое RSS может пропустить.
+#
+# time_window.lookahead_days:
+#   Запас для `before:`: страницы с датой позже даты выпуска не нужны.
+#
+# transport.timeout_seconds / max_retries:
+#   Таймаут одного запроса и число повторов при 408/429/5xx. Повтор не
+#   оплачивается отдельно, если предыдущая попытка не вернула результаты.
+#
+# transport.max_description_chars:
+#   Предел длины поискового описания, сохраняемого в публикации. Полный текст
+#   статьи через Search API не запрашивается.
+#
+# topics:
+#   Восемь направлений из EDITORIAL_POLICY.md (5.1). Код направления
+#   сохраняется в публикации как search_topic и в topics. legacy_topic
+#   описывает старую схему и нужен только для чтения совместимых данных; по
+#   умолчанию выводится из кода.
+#
+# topics.*.queries[].text:
+#   Поисковая фраза без временных операторов: `lang:`, `after:` и `before:`
+#   добавляются кодом, чтобы окно дат было единым для всех запросов.
+#
+# topics.*.queries[].language:
+#   Код языка для оператора `lang:` (ru, en, zh).
+#
+# topics.*.queries[].group:
+#   Группа бюджета: thematic | entity | primary.
+# ============================================================================
+
+enabled: false
+
+budget:
+  daily_total: 40
+  thematic: 16
+  entity: 12
+  primary: 8
+  reserve: 4
+
+limits:
+  max_queries_per_run: 36
+  hard_query_limit: 40
+  results_per_query: 6
+
+time_window:
+  lookback_days: 2
+  lookahead_days: 1
+
+transport:
+  timeout_seconds: 30
+  max_retries: 1
+  max_description_chars: 1200
+
+topics:
+  oil_gas:
+    label: Нефть и газ
+    legacy_topic: oil_gas
+    queries:
+      - text: "нефть добыча месторождение разработка бурение"
+        language: ru
+        group: thematic
+      - text: "oil gas production field development capex"
+        language: en
+        group: thematic
+      - text: "OPEC+ quota production decision members"
+        language: en
+        group: entity
+      - text: "CNPC Sinopec CNOOC PetroChina production"
+        language: en
+        group: entity
+      - text: "site:opec.org monthly oil market report"
+        language: en
+        group: primary
+
+  economy_ru:
+    label: Экономика России
+    legacy_topic: economy
+    queries:
+      - text: "Банк России ключевая ставка инфляция"
+        language: ru
+        group: thematic
+      - text: "российская экономика ВВП промышленность инвестиции"
+        language: ru
+        group: thematic
+      - text: "Банк России Минфин бюджет ключевая ставка"
+        language: ru
+        group: entity
+      - text: "Газпром Сбер Роснефть отчётность прибыль"
+        language: ru
+        group: entity
+      - text: "site:cbr.ru ключевая ставка пресс-релиз"
+        language: ru
+        group: primary
+
+  economy_global:
+    label: Мировая экономика
+    legacy_topic: economy
+    queries:
+      - text: "Federal Reserve ECB inflation interest rates"
+        language: en
+        group: thematic
+      - text: "China Japan Korea economy exports central bank"
+        language: en
+        group: thematic
+      - text: "Federal Reserve ECB rate decision press conference"
+        language: en
+        group: entity
+      - text: "PBOC BOJ China Japan stimulus economy"
+        language: en
+        group: entity
+      - text: "site:oecd.org economic outlook inflation"
+        language: en
+        group: primary
+
+  energy:
+    label: Энергетика
+    legacy_topic: energy
+    queries:
+      - text: "электроэнергетика ВИЭ атомная энергия сети"
+        language: ru
+        group: thematic
+      - text: "power grid renewables nuclear electricity"
+        language: en
+        group: thematic
+      - text: "Росатом Росэнергоатом АЭС строительство"
+        language: ru
+        group: entity
+      - text: "State Grid China power grid investment"
+        language: en
+        group: entity
+      - text: "site:iea.org electricity market report"
+        language: en
+        group: primary
+
+  tech:
+    label: Технологии и ИИ
+    legacy_topic: tech
+    queries:
+      - text: "искусственный интеллект ИИ модели технологии"
+        language: ru
+        group: thematic
+      - text: "芯片 人工智能 半导体 发布 技术"
+        language: zh
+        group: thematic
+      - text: "NVIDIA TSMC Samsung SK Hynix AI chips"
+        language: en
+        group: entity
+      - text: "site:openai.com research announcement"
+        language: en
+        group: primary
+
+  gadgets:
+    label: Потребительская электроника
+    legacy_topic: tech
+    queries:
+      - text: "смартфон гаджет презентация характеристики"
+        language: ru
+        group: thematic
+      - text: "laptop tablet smartwatch model announced"
+        language: en
+        group: thematic
+      - text: "Apple Samsung Xiaomi smartphone launch"
+        language: en
+        group: entity
+      - text: "site:apple.com newsroom"
+        language: en
+        group: primary
+
+  auto:
+    label: Автомобили и автотехнологии
+    legacy_topic: auto
+    queries:
+      - text: "автомобиль премьера автопроизводитель продажи"
+        language: ru
+        group: thematic
+      - text: "electric vehicle production charging network"
+        language: en
+        group: thematic
+      - text: "Toyota BYD Volkswagen sales production"
+        language: en
+        group: entity
+      - text: "site:acea.auto press releases registrations"
+        language: en
+        group: primary
+
+  gaming:
+    label: Игровая индустрия и устройства
+    legacy_topic: tech
+    queries:
+      - text: "игровая индустрия видеоигра релиз студия"
+        language: ru
+        group: thematic
+      - text: "game release studio console industry"
+        language: en
+        group: thematic
+      - text: "Sony Nintendo Microsoft console sales"
+        language: en
+        group: entity
+      - text: "site:sony.com PlayStation news"
+        language: en
+        group: primary

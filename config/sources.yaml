@@ -17,13 +17,18 @@
 #   industry_media  — отраслевое издание;
 #   tech_media      — технологическое издание.
 #
-# topics (фиксированный справочник, тема выпуска):
-#   oil_gas  — нефтегазовая отрасль;
-#   economy  — экономика России и мира;
-#   energy   — газ и энергетика Европы / мировая энергетика;
-#   tech     — Hi-Tech и гаджеты;
-#   auto     — автомобильная промышленность и электромобили.
-#   В MVP темы auto нет: ни один проверенный источник её не покрывает.
+# topics (тематическая матрица EDITORIAL_POLICY.md, 5.1):
+#   oil_gas        — нефтегазовая отрасль;
+#   economy_ru     — экономика России;
+#   economy_global — мировая экономика;
+#   energy         — газ и энергетика Европы / мировая энергетика;
+#   tech           — технологии и ИИ;
+#   gadgets        — потребительская электроника;
+#   auto           — автомобильная промышленность и электромобили;
+#   gaming         — игровая индустрия и устройства.
+#   Старые коды (economy, tech без уточнения) читаются, но новые файлы
+#   должны использовать восемь направлений. Проверенные RSS-адреса при
+#   этом не меняются: покрытие направлений задаётся метками источника.
 #
 # tier (приоритет источника, а не «точность»):
 #   1 — первичный источник: официальные документы, решения, статистика;
@@ -142,7 +147,7 @@ sources:
     country: "RU"
     language: "ru"
     type: regulator
-    topics: ["economy"]
+    topics: ["economy_ru"]
     tier: 1
     independence_group: cbr
     dedupe_group: ru_macro
@@ -168,7 +173,7 @@ sources:
     country: "RU"
     language: "ru"
     type: tech_media
-    topics: ["tech"]
+    topics: ["tech", "gadgets"]
     tier: 3
     independence_group: ixbt
     dedupe_group: ru_tech
@@ -192,7 +197,7 @@ sources:
     country: "BG"
     language: "en"
     type: tech_media
-    topics: ["tech"]
+    topics: ["gadgets"]
     tier: 3
     independence_group: gsmarena
     dedupe_group: global_gadgets
@@ -219,7 +224,7 @@ sources:
     country: "HK"
     language: "en"
     type: tech_media
-    topics: ["economy", "tech"]
+    topics: ["economy_global", "tech"]
     tier: 3
     independence_group: scmp
     dedupe_group: asia_news

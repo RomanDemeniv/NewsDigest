@@ -23,18 +23,21 @@ import argparse
 import json
 import re
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
 import yaml
 
+from .candidate_pool import build_candidate_pool
+
 from .deepseek_client import ChatResult, DeepSeekError, chat_completion, load_environment
 from .editorial import admit_events, choose_lead, filter_noise, load_issue_history
-from .publication import Publication
+from .publication import Publication, date_precision
 from .storage import StorageError, load_publications
-from .topic_classifier import TopicHint, classify_publication
+from .themes import OTHER_TOPIC, TOPIC_CODES, TOPIC_LABELS, directions
+from .topic_classifier import TopicHint, classify_publication, classify_text
 
 __all__ = [
     "AnalyticsError",
@@ -65,46 +68,31 @@ DEFAULT_MAX_PER_SOURCE = 6
 SUMMARY_CHARS_IN_PROMPT = 300
 
 #: Порядок тем при распределении квот и в разделах выпуска.
-TOPIC_ORDER = ("oil_gas", "energy", "economy", "auto", "tech")
+TOPIC_ORDER = TOPIC_CODES
 
-#: Допустимые темы события из ответа модели.
-ALLOWED_TOPICS = frozenset(
-    {"oil_gas", "energy", "economy", "auto", "tech", "other"}
-)
+#: Допустимые темы события из ответа модели: восемь направлений и ``other``.
+#:
+#: Старые коды (``economy``, ``tech``) не входят в этот набор: они читаются
+#: из архивов и пулов, но события модели обязаны использовать новую схему.
+ALLOWED_TOPICS = frozenset(TOPIC_CODES) | {OTHER_TOPIC}
 
-#: Квоты по темам на один выпуск.
+#: Квоты по темам на один выпуск. Сумма квот больше лимита модели: квоты —
+#: это потолки направлений, а не требование заполнить все места.
 DEFAULT_QUOTAS: dict[str, int] = {
-    "oil_gas": 6,
-    "energy": 5,
-    "economy": 3,
+    "oil_gas": 4,
+    "economy_ru": 4,
+    "economy_global": 4,
+    "energy": 4,
+    "tech": 4,
+    "gadgets": 2,
     "auto": 3,
-    "tech": 6,
+    "gaming": 2,
 }
 
 #: Человеческие названия разделов.
-TOPIC_TITLES = {
-    "oil_gas": "Нефть и газ",
-    "energy": "Энергетика",
-    "economy": "Экономика",
-    "auto": "Автомобили",
-    "tech": "Технологии",
-    "other": "Прочее",
-}
+TOPIC_TITLES = dict(TOPIC_LABELS)
 
 _RELIABILITY_RANK = {"high": 0, "medium": 1, "limited": 2}
-
-
-def _normalize_topic(value: object) -> str:
-    """Привести тему события к допустимому значению.
-
-    Тема приходит от модели и относится к содержанию события, а не к
-    профилю источника. Неизвестное или некорректное значение становится
-    ``other``: угадывать тему по источнику запрещено.
-    """
-    if not isinstance(value, str):
-        return "other"
-    topic = value.strip().lower()
-    return topic if topic in ALLOWED_TOPICS else "other"
 
 
 class AnalyticsError(Exception):
@@ -143,6 +131,8 @@ class DigestResult:
     events_dropped: int = 0
     #: Индекс ведущего события в выпуске (``None`` — лидера нет).
     lead_index: int | None = None
+    #: Компактные строки покрытия пула кандидатов.
+    coverage: list[str] = field(default_factory=list)
 
 
 # ----------------------------------------------------------------------
@@ -151,11 +141,19 @@ class DigestResult:
 
 
 def _timestamp(published: str | None) -> float:
-    """Время публикации в секундах; отсутствующая дата — в самый конец."""
+    """Время публикации в секундах; отсутствующая дата — в самый конец.
+
+    Дата с точностью до дня трактуется как начало суток UTC: материал без
+    подтверждённого времени не обгоняет материал того же дня с известным
+    часом.
+    """
     if not published:
         return 0.0
+    text = published.strip()
+    if "T" not in text:
+        text = f"{text}T00:00:00+00:00"
     try:
-        return datetime.fromisoformat(published.replace("Z", "+00:00")).timestamp()
+        return datetime.fromisoformat(text.replace("Z", "+00:00")).timestamp()
     except ValueError:
         return 0.0
 
@@ -168,15 +166,27 @@ def _priority_key(publication: Publication, hint: TopicHint | None = None) -> tu
     публикации, затем ``uncertain`` со score ≥ 2, затем самые слабые
     (``uncertain`` со score 1). ``unknown`` в тематическом отборе не
     участвует, поэтому для полноты ключа получает последний ранг.
+
+    ``authority`` и ``rerank_score`` — только вспомогательные признаки
+    поиска, и они стоят после свежести. Это не tier и не надёжность:
+    авторитетность страницы в поиске не подтверждает качество материала.
     """
     tier = publication.tier if isinstance(publication.tier, int) else 9
     reliability = _RELIABILITY_RANK.get(publication.reliability or "", 9)
+    authority = (
+        publication.authority
+        if isinstance(publication.authority, int) and publication.authority >= 0
+        else -1
+    )
+    rerank = publication.rerank_score if publication.rerank_score is not None else 0.0
     if hint is None:
         # Обратная совместимость: без классификатора ключ прежний.
         return (
             tier,
             reliability,
             -_timestamp(publication.published),
+            -authority,
+            -rerank,
             publication.publication_id,
         )
     if hint.confidence == "confident":
@@ -190,6 +200,8 @@ def _priority_key(publication: Publication, hint: TopicHint | None = None) -> tu
         reliability,
         confidence_rank,
         -_timestamp(publication.published),
+        -authority,
+        -rerank,
         publication.publication_id,
     )
 
@@ -201,11 +213,16 @@ def _topic_of(publication: Publication, quotas: dict[str, int]) -> str | None:
     публикация с двумя темами занимает ровно одну квоту и не увеличивает
     число отобранных материалов.
 
+    Темы публикации могут быть старыми кодами (``economy``, ``tech``):
+    :func:`~src.themes.directions` раскрывает их в новые направления, и
+    публикация занимает первую квоту по порядку :data:`TOPIC_ORDER`.
+
     Используется только когда классификатор не передан явно: в рабочем
     запуске тему определяет :func:`~src.topic_classifier.classify_publication`.
     """
+    declared = {topic for value in publication.topics for topic in directions(value)}
     for topic in TOPIC_ORDER:
-        if topic in publication.topics and quotas.get(topic, 0) > 0:
+        if topic in declared and quotas.get(topic, 0) > 0:
             return topic
     return None
 
@@ -322,15 +339,20 @@ SYSTEM_PROMPT = """Ты — редактор ежедневной аналити
 7. Исключай рутину и шум: памятные монеты, рекламу, распродажи, гороскопы
    и единичные пользовательские истории из соцсетей.
 8. В каждом событии обязательно перечисли ID всех использованных публикаций.
-9. Для каждого события укажи поле topic — одну тему из списка:
-   oil_gas — нефть и газ; energy — электроэнергетика, атомная энергетика,
-   ВИЭ и энергетическая инфраструктура; economy — экономика, финансы,
-   денежно-кредитная политика; auto — автомобили и автомобильные технологии;
-   tech — IT, электроника, телекоммуникации, ИИ и прочие технологии;
-   other — остальное.
+9. Для каждого события укажи поле topic — одно из восьми направлений:
+   oil_gas — нефть и газ; economy_ru — экономика России; economy_global —
+   мировая экономика; energy — электроэнергетика, атомная энергетика, ВИЭ
+   и энергетическая инфраструктура; tech — ИИ, чипы, платформы, облака,
+   телеком, кибербезопасность; gadgets — потребительская электроника
+   (смартфоны, планшеты, ноутбуки, наушники, часы и их анонсы);
+   auto — автомобили и автомобильные технологии; gaming — игровая индустрия
+   и устройства; other — остальное.
+   Российская экономика и мировая различаются по центру влияния: ключевая
+   ставка Банка России — economy_ru, решение ФРС или ЕЦБ — economy_global.
    Классифицируй событие по его содержанию, а не по профилю или тематике
    источника. Например, новость Energy Today о роботах — это tech,
-   о реакторах — energy, о газовых субсидиях — energy.
+   о реакторах — energy, о газовых субсидиях — energy, о смартфоне —
+   gadgets, об игре — gaming.
 10. Не добивай количество событий: допустимо одно событие. Если значимых
     событий нет, верни пустой список events.
 11. Ответ — только JSON, без markdown-обёртки и без пояснений."""
@@ -369,13 +391,15 @@ def build_prompt(
         "Верни объект строго такого вида:\n"
         '{"events": [{"title": "...", "publication_ids": ["..."], '
         '"fact": "...", "context": "...", "significance": "...", '
-        '"topic": "oil_gas|energy|economy|auto|tech|other", '
+        '"topic": "oil_gas|economy_ru|economy_global|energy|tech|gadgets|'
+        'auto|gaming|other", '
         '"confidence": "high|medium|low"}]}\n'
         "Поля fact, context, significance — по 1–3 предложения на русском.\n"
         "Если контекста нет, оставь context пустой строкой.\n"
         "topic определяй по содержанию события, а не по профилю источника: "
         "новость о роботах — tech, о реакторах или газовых субсидиях — energy, "
-        "о добыче нефти — oil_gas."
+        "о добыче нефти — oil_gas, о смартфоне — gadgets, об игре — gaming; "
+        "ставка Банка России — economy_ru, решение ФРС или ЕЦБ — economy_global."
     )
     return SYSTEM_PROMPT, user
 
@@ -484,7 +508,7 @@ def parse_response(raw_text: str, known_ids: set[str]) -> list[dict[str, Any]]:
 
         used_ids.update(publication_ids)
         checked_event = dict(event)
-        checked_event["topic"] = _normalize_topic(event.get("topic"))
+        checked_event["topic"] = _event_topic(checked_event)
         checked.append(checked_event)
 
     return checked
@@ -496,9 +520,19 @@ def parse_response(raw_text: str, known_ids: set[str]) -> list[dict[str, Any]]:
 
 
 def _format_datetime(value: str | None) -> str:
-    """Человеческая дата публикации или пометка об отсутствии."""
+    """Человеческая дата публикации или пометка об отсутствии.
+
+    Если известен только день (результат поиска), время не показывается:
+    ``00:00 UTC`` было бы выдуманным моментом публикации.
+    """
     if not value:
         return "дата не указана"
+    if date_precision(value) == "day":
+        try:
+            day = date.fromisoformat(value.strip())
+        except ValueError:
+            return value
+        return day.strftime("%d.%m.%Y") + " (дата без времени)"
     try:
         moment = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError:
@@ -726,11 +760,29 @@ def build_front_matter(
 def _event_topic(event: dict[str, Any]) -> str:
     """Тема события из ответа модели.
 
+    Новая схема принимается как есть. Старый код (``economy``, ``tech``)
+    раскрывается в новые направления, и выбор делает классификатор по
+    заголовку и факту события: ``economy`` без российского контекста —
+    ``economy_global``, а не наоборот. Если содержательного сигнала нет,
+    событие уходит в ``other``, а не в произвольное направление.
+
     Тематика источника здесь намеренно не используется: она описывает
-    издание, а не конкретную новость. Неизвестное значение уже сведено
-    к ``other`` на этапе проверки ответа.
+    издание, а не конкретную новость.
     """
-    return _normalize_topic(event.get("topic"))
+    value = event.get("topic")
+    if isinstance(value, str):
+        cleaned = value.strip().lower()
+        if cleaned in ALLOWED_TOPICS:
+            return cleaned
+        aliases = directions(cleaned)
+        if aliases:
+            hint = classify_text(
+                str(event.get("title") or ""),
+                str(event.get("fact") or ""),
+            )
+            if hint.topic in aliases and hint.confidence != "unknown":
+                return hint.topic
+    return OTHER_TOPIC
 
 
 def render_markdown(
@@ -874,12 +926,19 @@ def run_analytics(
 
     history = load_issue_history(output_dir, issue_date) if use_history else None
 
+    # Единый пул кандидатов: RSS и (когда включён) активный поиск. Лимит
+    # промпта здесь не применяется, темы считаются по содержанию.
+    pool = build_candidate_pool(publications)
+    coverage = pool.coverage_lines()
+
     # Шум отбрасывается до отбора: он не должен занимать места в квотах
     # и не должен попадать в промпт.
-    publications, noise_dropped = filter_noise(publications)
+    publications, noise_dropped = filter_noise(pool.publications)
 
     hints = {
-        item.publication_id: classify_publication(item) for item in publications
+        item.publication_id: pool.hints[item.publication_id]
+        for item in publications
+        if item.publication_id in pool.hints
     }
     selected = select_publications(
         publications, quotas=quotas, limit=limit, hints=hints
@@ -959,6 +1018,7 @@ def run_analytics(
         noise_dropped=sum(noise_dropped.values()),
         events_dropped=len(dropped),
         lead_index=lead_index,
+        coverage=coverage,
     )
 
 
@@ -1013,6 +1073,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     print(f"Выпуск сохранён: {result.path}")
+    for line in result.coverage:
+        print(line)
     print(f"Отобрано публикаций: {result.selected}")
     print(f"Шум отфильтрован: {result.noise_dropped}")
     print(f"Событий: {result.events} (отклонено при допуске: {result.events_dropped})")

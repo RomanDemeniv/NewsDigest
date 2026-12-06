@@ -5,6 +5,22 @@
 новость Energy Today об электромобилях должна попасть в ``auto``, а не в
 ``oil_gas`` только потому, что так помечен источник.
 
+Классификатор работает в схеме восьми направлений EDITORIAL_POLICY.md (5.1):
+``oil_gas``, ``economy_ru``, ``economy_global``, ``energy``, ``tech``,
+``gadgets``, ``auto``, ``gaming``. ``other`` означает отсутствие
+содержательного сигнала.
+
+Два различения, ради которых правила разделены:
+
+* ``economy_ru`` и ``economy_global``. Общие макроэкономические слова
+  (инфляция, ставка, ВВП) сами по себе дают ``economy_global``; российский
+  контекст (Банк России, рубль, Мосбиржа, Минфин) переводит материал в
+  ``economy_ru``. Это правило по контексту, а не по одному слову.
+* ``tech`` и ``gadgets``. Чипы, ИИ, облака, платформы — технологии;
+  смартфоны, планшеты, ноутбуки, наушники, часы и их анонсы —
+  потребительская электроника. Упоминание компании само по себе не делает
+  новость устройством: «Суд обязал Apple выплатить штраф» остаётся ``tech``.
+
 Уровни уверенности:
 
 * ``confident`` — тема набрала не меньше :data:`CONFIDENT_SCORE` баллов и
@@ -23,17 +39,19 @@ from collections import Counter
 from dataclasses import dataclass
 
 from .publication import Publication
+from .themes import OTHER_TOPIC, TOPIC_CODES
 
 __all__ = [
     "CONFIDENT_MARGIN",
     "CONFIDENT_SCORE",
+    "TOPICS",
     "TopicHint",
     "classify_publication",
     "classify_text",
 ]
 
 #: Все допустимые темы. ``other`` — отсутствие содержательного сигнала.
-TOPICS = ("oil_gas", "energy", "economy", "auto", "tech", "other")
+TOPICS: tuple[str, ...] = TOPIC_CODES + (OTHER_TOPIC,)
 
 #: Минимальный балл для уверенной классификации.
 CONFIDENT_SCORE = 4
@@ -45,7 +63,20 @@ CONFIDENT_MARGIN = 2
 SUMMARY_CHARS = 600
 
 #: Порядок разрешения ничьих: при равенстве баллов выигрывает тема выше.
-_PRIORITY = ("auto", "energy", "oil_gas", "economy", "tech", "other")
+#:
+#: Специфичные направления стоят раньше общих: устройство в руках читателя
+#: важнее отрасли, из которой оно выросло.
+_PRIORITY = (
+    "auto",
+    "gaming",
+    "gadgets",
+    "energy",
+    "oil_gas",
+    "economy_ru",
+    "economy_global",
+    "tech",
+    "other",
+)
 
 #: Вес совпадения в заголовке умножается на этот коэффициент.
 _TITLE_WEIGHT = 2
@@ -55,19 +86,25 @@ _RULES: tuple[tuple[str, str, int], ...] = (
     # --- Автомобили и электромобили -------------------------------------
     ("auto", r"электромобил|электроавтомобил|электрокар|\belectric vehicle\b|\bev\b", 3),
     ("auto", r"гибрид|\bhybrid\b", 2),
-    ("auto", r"зарядн\w*\s+станц|зарядн\w*\s+сет|charging station", 2),
+    ("auto", r"зарядн\w*\s+станц|зарядн\w*\s+сет|charging station|charging network", 2),
     ("auto", r"кроссовер|седан|хэтчбек|внедорожник|пикап|\bsuv\b|\bsedan\b|\bpickup\b", 2),
-    ("auto", r"автопилот|беспилотн\w*\s+автомобил|self-driving", 2),
+    ("auto", r"автопилот|беспилотн\w*\s+автомобил|self-driving|\badas\b|автономн\w*\s+вождени", 2),
     (
         "auto",
         r"автопроизводител|автоконцерн|автомобильн\w*\s+рын|car market|"
         r"vehicle market|automaker",
         1,
     ),
-    ("auto", r"tesla|byd|vinfast|rivian|lucid|\bnio\b", 2),
+    (
+        "auto",
+        r"tesla|\bbyd\b|vinfast|rivian|lucid|\bnio\b|toyota|volkswagen|"
+        r"\bford\b|\bgm\b|honda|hyundai|\bkia\b|\bbmw\b|mercedes|stellantis|"
+        r"renault|nissan",
+        2,
+    ),
     ("auto", r"\bдвс\b|двигател\w*\s+внутреннего|internal combustion", 2),
     # --- Электроэнергетика, генерация, энергополитика --------------------
-    ("energy", r"аэс|атомн\w*\s+(электро)?станц|реактор|энергоблок|nuclear|reactor", 3),
+    ("energy", r"аэс|атомн\w*\s+(?:электро)?станц|реактор|энергоблок|nuclear|reactor", 3),
     (
         "energy",
         r"электроэнерг|электросет|энергосистем|энергоснабж|power grid|electricity|grid operator",
@@ -75,7 +112,7 @@ _RULES: tuple[tuple[str, str, int], ...] = (
     ),
     (
         "energy",
-        r"виэ|солнечн\w*\s+генерац|ветров\w*\s+(генерац|электростанц)|"
+        r"виэ|солнечн\w*\s+генерац|ветров\w*\s+(?:генерац|электростанц)|"
         r"гидроэлектростанц|renewable|solar|wind power",
         2,
     ),
@@ -100,59 +137,135 @@ _RULES: tuple[tuple[str, str, int], ...] = (
     ),
     ("oil_gas", r"опек|\bopec\b", 3),
     ("oil_gas", r"\bfuel\b|топлив|бензин|дизел", 2),
-    # --- Экономика --------------------------------------------------------
+    # --- Экономика России ------------------------------------------------
     (
-        "economy",
-        r"инфляц|ключев\w*\s+ставк|\bввп\b|рецесс|дефляц|inflation|\bgdp\b|recession",
+        "economy_ru",
+        r"банк россии|центробанк|\bцб\b|\bцб рф\b|брикс|минфин|росстат|мосбирж|"
+        r"рубл|ввп россии|инфляц\w*\s+в\s+россии|"
+        r"российск\w*\s+(?:экономик|рынок|акци|компани|бюджет|банк)",
         3,
     ),
     (
-        "economy",
-        r"банк россии|центробанк|\bцб\b|\bфрс\b|\bецб\b|central bank|\bfed\b|\becb\b",
+        "economy_ru",
+        r"сбербанк|\bсбер\b|втб|газпромбанк|роснефт|лукойл|норникел|новатэк|"
+        r"яндекс|\bozon\b|тинькофф|т-банк|северсталь",
+        1,
+    ),
+    ("economy_ru", r"санкц\w*\s+(?:против\s+)?росси|антироссийск", 2),
+    # --- Мировая экономика -----------------------------------------------
+    (
+        "economy_global",
+        r"\bфрс\b|федеральн\w*\s+резервн|\bfed\b|\becb\b|\bецб\b|"
+        r"bank of england|\bboj\b|\bpboc\b|народн\w*\s+банк\s+китая",
+        3,
+    ),
+    (
+        "economy_global",
+        r"миров\w*\s+экономик|глобальн\w*\s+экономик|еврозон|global economy|"
+        r"eurozone|world economy|\boecd\b|\bоэср\b|\bimf\b|\bмвф\b|"
+        r"world bank|всемирн\w*\s+банк",
+        3,
+    ),
+    (
+        "economy_global",
+        r"инфляц|ключев\w*\s+ставк|\bввп\b|рецесс|дефляц|inflation|\bgdp\b|"
+        r"recession|монетарн\w*\s+политик|monetary policy",
         2,
     ),
-    ("economy", r"процентн\w*\s+ставк|вклад|репо|ликвидност|аукцион|\brates?\b", 2),
-    ("economy", r"экспорт|импорт|пошлин|exports?|imports?|tariffs?", 1),
-    ("economy", r"бюджет|налог|санкц|субсиди|дотаци|акци|budget|tax|sanctions|subsid", 1),
-    ("economy", r"\bipo\b|капитализац|инвест|investment", 1),
-    ("economy", r"рубл|юан|\bдоллар\b|\bевро\b|торговл|trade", 1),
-    # --- Технологии -------------------------------------------------------
-    ("tech", r"смартфон|планшет|ноутбук|гаджет|наушник|smartphone|tablet|laptop|gadget", 2),
+    (
+        "economy_global",
+        r"\bдоллар\b|\bевро\b|юан|treasur|государственн\w*\s+долг|yield|"
+        r"облигац|\bstocks?\b|\bbonds?\b|s&p|nasdaq|dow jones|фондов\w*\s+рын",
+        1,
+    ),
+    # --- Технологии и ИИ --------------------------------------------------
     (
         "tech",
-        r"процессор|чип\w*|видеокарт|полупроводник|\bchip\w*\b|processor|semiconductor|\bgpu\b",
+        r"искусственн\w*\s+интеллект|\bии\b|нейросет|\bllm\b|generative ai|"
+        r"ии-модел|\bai\b|artificial intelligence",
+        2,
+    ),
+    (
+        "tech",
+        r"процессор|чип\w*|видеокарт|полупроводник|\bchip\w*\b|processor|"
+        r"semiconductor|\bgpu\b|\bcpu\b",
+        2,
+    ),
+    (
+        "tech",
+        r"облак|cloud|платформ|platform|софт|software|кибербезопасн|"
+        r"cybersecurity|уязвим|vulnerab",
         2,
     ),
     ("tech", r"телеком|\b5g\b|\b6g\b|оператор связи|telecom", 2),
+    ("tech", r"робот|robot|квантов|quantum", 2),
+    ("tech", r"дата-центр|data center|сервер|server|суперкомпьютер|supercomputer", 2),
     (
         "tech",
-        r"ии-модел|\bии\b|нейросет|генеративн\w*\s+модел|\bllm\b|"
-        r"искусственн\w*\s+интеллект|\bai\b|artificial intelligence",
+        r"спутник|satellite|космическ|spacecraft|rocket launch|"
+        r"ракет\w*-?носител|spacex|марс|луна",
+        1,
+    ),
+    # --- Потребительская электроника --------------------------------------
+    (
+        "gadgets",
+        r"смартфон|планшет|ноутбук|наушник|умн\w*\s+час|смарт-час|"
+        r"фитнес-браслет|wearable|smartwatch|smartphone|tablet|laptop|"
+        r"earbud|headphone|gadget|гаджет",
+        4,
+    ),
+    (
+        "gadgets",
+        r"iphone|ipad|galaxy|\bpixel\b|xiaomi|redmi|poco|oneplus|oppo|vivo|"
+        r"realme|honor|huawei|motorola|tecno|infinix|iqoo|nothing phone|xperia",
+        3,
+    ),
+    (
+        "gadgets",
+        r"vr-?гарнитур|очки дополненн|\bvr\b|\bar-очки|augmented reality|"
+        r"virtual reality",
         2,
     ),
-    ("tech", r"робот|robot", 2),
-    ("tech", r"квантов|криптограф|шифрован", 2),
+    ("gadgets", r"экран|дисплей|камер\w*|характеристик|specs|unboxing", 1),
+    # --- Игровая индустрия -------------------------------------------------
     (
-        "tech",
-        r"спутник|satellite|космическ|spacecraft|rocket|ракет|марс|луна|spacex",
-        1,
+        "gaming",
+        r"видеоигр|игров\w*\s+индустри|консол|playstation|xbox|nintendo|"
+        r"steam deck|игров\w*\s+студи|геймплей|gameplay|киберспорт|esports|"
+        r"game awards|игров\w*\s+движок|game engine",
+        3,
     ),
     (
-        "tech",
-        r"samsung|xiaomi|galaxy|pixel|oneplus|oppo|vivo|nubia|realme|honor|"
-        r"huawei|motorola|tecno|infinix|iqoo|nothing phone",
-        1,
+        "gaming",
+        r"flying wild hog|cd projekt|rockstar|ubisoft|electronic arts|\bea\b|"
+        r"activision|blizzard|bethesda|fromsoftware|capcom|square enix|"
+        r"bandai namco|take-two|riot games|\bvalve\b|epic games|naughty dog|"
+        r"insomniac|guerrilla games|playground games|tango gameworks|"
+        r"tencent games|microsoft gaming|sony interactive",
+        2,
     ),
-    ("tech", r"specs|unveiled|pre-order|launch|display|screen|camera", 1),
+    (
+        "gaming",
+        r"\bdlc\b|патч\w*\s+(?:игр|релиз)|релиз\w*\s+игр|"
+        r"игров\w*\s+(?:мыш|клавиатур|гарнитур|монитор|ноутбук)|game pass|\bsteam\b",
+        2,
+    ),
 )
 
 #: Правила, которые учитываются только в заголовке.
 #:
 #: Платформы и компании (Apple, Google, Windows) слишком часто упоминаются
 #: в описаниях нейтральных новостей: политический материал с упоминанием
-#: Google в summary не должен становиться «технологией».
+#: Google в summary не должен становиться «технологией». Для
+#: потребительской электроники здесь никого нет: её выдают продукты, а не
+#: название компании.
 _TITLE_ONLY_RULES: tuple[tuple[str, str, int], ...] = (
-    ("tech", r"android|\bios\b|windows|iphone|ipad|apple|google|microsoft", 1),
+    (
+        "tech",
+        r"android|\bios\b|windows|linux|google|microsoft|apple|\bmeta\b|"
+        r"amazon|openai|anthropic|nvidia|intel|\bamd\b|tsmc|asml",
+        1,
+    ),
 )
 
 _COMPILED: tuple[tuple[str, re.Pattern[str], int], ...] = tuple(
@@ -176,6 +289,17 @@ _PHONE_RE = re.compile(
 _VEHICLE_RE = re.compile(r"электромобил|автомобил|\bcar\b|vehicle|\bev\b")
 _STORAGE_RE = re.compile(
     r"накоплен|хранени\w*\s+энерги|электросет|промышленн|energy storage|grid storage"
+)
+
+#: Общие макрослова: сами по себе они не говорят, чья это экономика.
+_GENERIC_MACRO_RE = re.compile(
+    r"инфляц|ключев\w*\s+ставк|\bввп\b|рецесс|дефляц|inflation|\bgdp\b|"
+    r"recession|монетарн\w*\s+политик|monetary policy"
+)
+
+#: Российский контекст, который переводит общее макрослово в ``economy_ru``.
+_RUSSIA_CONTEXT_RE = re.compile(
+    r"росси|\bрф\b|рубл|мосбирж|минфин|\bцб\b|банк россии|росстат"
 )
 
 
@@ -232,13 +356,19 @@ def _score(title: str, summary: str) -> tuple[Counter[str], int]:
     if _PRODUCTION_RE.search(text) and _OIL_GAS_WORD_RE.search(text):
         scores["oil_gas"] += 2
 
-    # Батареи: по умолчанию это технология, автомобиль и накопитель
-    # переопределяют тему по контексту.
+    # Общее макрослово в российском контексте — экономика России, а не
+    # мировая. Это правило по контексту: без российских маркеров материал
+    # остаётся мировым.
+    if _GENERIC_MACRO_RE.search(text) and _RUSSIA_CONTEXT_RE.search(text):
+        scores["economy_ru"] += 6
+
+    # Батареи: по умолчанию это технология, автомобиль, устройство и
+    # накопитель переопределяют тему по контексту.
     if _BATTERY_RE.search(text):
         scores["tech"] += 2
         scores["auto"] += 1
         if _PHONE_RE.search(text):
-            scores["tech"] += 3
+            scores["gadgets"] += 4
         if _VEHICLE_RE.search(text):
             scores["auto"] += 3
         if _STORAGE_RE.search(text):
@@ -270,7 +400,7 @@ def classify_text(title: str, summary: str | None = "") -> TopicHint:
     scores, _ = _score(title, summary or "")
     ranked = _rank(scores)
     if not ranked:
-        return TopicHint("other", "unknown", 0, 0, ())
+        return TopicHint(OTHER_TOPIC, "unknown", 0, 0, ())
 
     best_topic, best_score = ranked[0]
     second_score = ranked[1][1] if len(ranked) > 1 else 0

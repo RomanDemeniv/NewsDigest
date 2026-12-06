@@ -40,6 +40,13 @@ def make_publication(
     source_id: str = "src_a",
     summary: str | None = "Краткое описание",
     published: str | None = "2026-12-03T10:00:00Z",
+    origin: str = "rss",
+    search_topic: str | None = None,
+    authority: int | None = None,
+    rerank_score: float | None = None,
+    description_source: str | None = None,
+    source_domain: str | None = None,
+    source_metadata: dict | None = None,
 ) -> Publication:
     """Публикация с полным набором полей."""
     return Publication(
@@ -58,6 +65,13 @@ def make_publication(
         summary=summary,
         published=published,
         collected_at="2026-12-03T12:00:00Z",
+        origin=origin,
+        search_topic=search_topic,
+        authority=authority,
+        rerank_score=rerank_score,
+        description_source=description_source,
+        source_domain=source_domain,
+        source_metadata=source_metadata,
     )
 
 
@@ -299,6 +313,112 @@ class StorageTest(unittest.TestCase):
             with self.subTest(day=bad):
                 with self.assertRaises(ValueError):
                     publications_path(bad, self.directory)
+
+
+class SchemaVersionTest(unittest.TestCase):
+    """Совместимость схемы: файлы версий 1–2 читаются, версия 3 пишется."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.directory = Path(self._tmp.name)
+        self.path = self.directory / "publications_2026-12-03.json"
+
+    def test_saved_file_declares_v3(self) -> None:
+        """Новый файл пишется со схемой версии 3."""
+        save_publications(self.path, [make_publication()])
+        payload = json.loads(self.path.read_text(encoding="utf-8"))
+
+        self.assertEqual(payload["schema_version"], SCHEMA_VERSION)
+        self.assertEqual(SCHEMA_VERSION, 3)
+
+    def test_search_origin_roundtrip(self) -> None:
+        """Поля активного поиска и метаданные источника сохраняются."""
+        original = make_publication(
+            origin="search",
+            search_topic="gadgets",
+            authority=3,
+            rerank_score=1.75,
+            description_source="search_summary",
+            source_domain="example.org",
+            source_metadata={
+                "site_name": "Example News",
+                "authority": 3,
+                "rerank_score": 1.75,
+                "topic": "gadgets",
+            },
+        )
+
+        save_publications(self.path, [original])
+        loaded = load_publications(self.path)[0]
+
+        self.assertEqual(loaded.origin, "search")
+        self.assertEqual(loaded.search_topic, "gadgets")
+        self.assertEqual(loaded.authority, 3)
+        self.assertAlmostEqual(loaded.rerank_score or 0.0, 1.75)
+        self.assertEqual(loaded.description_source, "search_summary")
+        self.assertEqual(loaded.source_domain, "example.org")
+        self.assertEqual(loaded.source_metadata["site_name"], "Example News")
+
+    def test_v1_file_without_new_fields_is_readable(self) -> None:
+        """Файл старой схемы не требует миграции и получает значения по умолчанию."""
+        legacy = asdict(make_publication())
+        for name in (
+            "origin",
+            "search_topic",
+            "authority",
+            "rerank_score",
+            "description_source",
+            "source_domain",
+            "source_metadata",
+        ):
+            legacy.pop(name)
+        payload = {"schema_version": 1, "publications": [legacy]}
+        self.path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+        loaded = load_publications(self.path)
+
+        self.assertEqual(len(loaded), 1)
+        self.assertEqual(loaded[0].origin, "rss")
+        self.assertIsNone(loaded[0].search_topic)
+        self.assertIsNone(loaded[0].authority)
+        self.assertIsNone(loaded[0].rerank_score)
+        self.assertIsNone(loaded[0].description_source)
+        self.assertIsNone(loaded[0].source_domain)
+        self.assertIsNone(loaded[0].source_metadata)
+
+    def test_v2_file_without_source_fields_is_readable(self) -> None:
+        """Файл версии 2 читается: домен и метаданные получают None."""
+        record = asdict(make_publication(origin="search", search_topic="tech"))
+        record.pop("source_domain")
+        record.pop("source_metadata")
+        payload = {"schema_version": 2, "publications": [record]}
+        self.path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+        loaded = load_publications(self.path)
+
+        self.assertEqual(len(loaded), 1)
+        self.assertEqual(loaded[0].origin, "search")
+        self.assertIsNone(loaded[0].source_domain)
+        self.assertIsNone(loaded[0].source_metadata)
+
+    def test_unknown_origin_raises(self) -> None:
+        """origin ограничен значениями rss/search."""
+        record = asdict(make_publication())
+        record["origin"] = "telegram"
+        payload = {"schema_version": SCHEMA_VERSION, "publications": [record]}
+        self.path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+        with self.assertRaises(StorageError):
+            load_publications(self.path)
+
+    def test_unsupported_schema_raises(self) -> None:
+        """Незнакомая версия схемы отклоняется."""
+        payload = {"schema_version": SCHEMA_VERSION + 1, "publications": []}
+        self.path.write_text(json.dumps(payload), encoding="utf-8")
+
+        with self.assertRaises(StorageError):
+            load_publications(self.path)
 
 
 if __name__ == "__main__":

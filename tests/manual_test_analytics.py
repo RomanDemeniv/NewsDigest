@@ -30,6 +30,7 @@ from src.analytics import (  # noqa: E402
     DEFAULT_QUOTAS,
     DigestResult,
     NoAdmissibleEvents,
+    TOPIC_ORDER,
     TOPIC_TITLES,
     build_front_matter,
     build_prompt,
@@ -38,10 +39,13 @@ from src.analytics import (  # noqa: E402
     run_analytics,
     select_publications,
     _escape_html,
+    _event_topic,
+    _format_datetime,
     _priority_key,
     _RELIABILITY_RANK,
     _safe_link,
     _timestamp,
+    _topic_of,
 )
 from src.publication import Publication, make_publication_id  # noqa: E402
 from src.topic_classifier import TopicHint, classify_publication  # noqa: E402
@@ -56,6 +60,8 @@ def make_publication(
     reliability: str = "medium",
     published: str | None = "2026-12-03T10:00:00Z",
     link: str | None = None,
+    authority: int | None = None,
+    rerank_score: float | None = None,
 ) -> Publication:
     """Публикация с заданными параметрами отбора."""
     resolved_link = link or f"https://example.org/{source_id}/{title}"
@@ -75,6 +81,8 @@ def make_publication(
         summary=summary,
         published=published,
         collected_at="2026-12-03T12:00:00Z",
+        authority=authority,
+        rerank_score=rerank_score,
     )
 
 
@@ -424,7 +432,7 @@ class RenderTest(unittest.TestCase):
 
         self.assertTrue(markdown.startswith("# NewsDigest — 2026-12-03"))
         self.assertIn("## Главное за сутки", markdown)
-        self.assertIn("## Технологии", markdown)
+        self.assertIn("## Технологии и ИИ", markdown)
         self.assertIn("## Нефть и газ", markdown)
         self.assertIn("**Факт.**", markdown)
         self.assertIn("**Контекст.**", markdown)
@@ -443,10 +451,14 @@ class RenderTest(unittest.TestCase):
     def test_sections_follow_event_content_topic(self) -> None:
         """Раздел определяется содержанием события, а не темами источника."""
         cases = (
-            ("Китай ограничит экспорт роботов", "tech", "## Технологии"),
+            ("Китай ограничит экспорт роботов", "tech", "## Технологии и ИИ"),
             ("Макрон анонсировал восемь реакторов EPR2", "energy", "## Энергетика"),
             ("Греция выделит €55 млн на субсидии за газ", "energy", "## Энергетика"),
             ("Добыча нефти выросла на 5%", "oil_gas", "## Нефть и газ"),
+            ("Samsung представила Galaxy S26", "gadgets", "## Потребительская электроника"),
+            ("Продажи Xbox выросли", "gaming", "## Игровая индустрия и устройства"),
+            ("Банк России снизил ставку", "economy_ru", "## Экономика России"),
+            ("ФРС сохранила ставку", "economy_global", "## Мировая экономика"),
             ("Событие вне рубрик", "weather", "## Прочее"),
         )
         for title, topic, section in cases:
@@ -684,33 +696,41 @@ class RunAnalyticsTest(unittest.TestCase):
 
         self.assertIn('"topic"', user)
         self.assertIn("по содержанию события", user)
-        for topic in ("oil_gas", "energy", "economy", "auto", "tech", "other"):
+        for topic in (
+            "oil_gas",
+            "economy_ru",
+            "economy_global",
+            "energy",
+            "tech",
+            "gadgets",
+            "auto",
+            "gaming",
+            "other",
+        ):
             self.assertIn(topic, system)
 
-    def test_default_quotas_cover_five_topics(self) -> None:
-        """Справочник квот содержит все темы выпуска."""
-        self.assertEqual(
-            set(DEFAULT_QUOTAS), {"oil_gas", "energy", "economy", "auto", "tech"}
-        )
+    def test_default_quotas_cover_eight_topics(self) -> None:
+        """Справочник квот содержит все восемь направлений."""
+        self.assertEqual(set(DEFAULT_QUOTAS), set(TOPIC_ORDER))
 
 
     def test_confident_priority_over_uncertain(self) -> None:
         """При равных tier/reliability confident опережает uncertain."""
         confident = make_publication(
-            title="Представлен новый смартфон",
+            title="NVIDIA представила новую видеокарту",
             source_id="s1",
             published="2026-12-03T09:00:00Z",
         )
         uncertain = make_publication(
-            title="Вместо тёмной энергии — силы скоплений галактик",
-            summary="Новая модель космической эволюции",
+            title="Суд обязал Apple выплатить штраф",
+            summary="Разбирательство продолжается",
             source_id="s2",
             published="2026-12-03T12:00:00Z",
         )
         hints = make_hints([confident, uncertain])
 
         self.assertEqual(hints[uncertain.publication_id].confidence, "uncertain")
-        self.assertEqual(hints[uncertain.publication_id].score, 1)
+        self.assertEqual(hints[uncertain.publication_id].score, 2)
 
         selected = select_publications(
             [uncertain, confident], quotas={"tech": 1}, hints=hints
@@ -733,7 +753,9 @@ class RunAnalyticsTest(unittest.TestCase):
 
     def test_mixed_unknown_does_not_use_source_topics(self) -> None:
         """Unknown не получает тему из publication.topics."""
-        known = make_publication(title="Представлен новый смартфон", source_id="a")
+        known = make_publication(
+            title="NVIDIA представила новую видеокарту", source_id="a"
+        )
         unknown = make_publication(
             title="Политическая новость без маркеров",
             source_id="b",
@@ -750,7 +772,7 @@ class RunAnalyticsTest(unittest.TestCase):
         )
 
     def test_priority_key_without_hints_unchanged(self) -> None:
-        """Без hints ключ сортировки остаётся прежним."""
+        """Без hints ключ сортировки прежний плюс вспомогательные признаки."""
         publication = make_publication(
             title="Заголовок",
             source_id="s",
@@ -762,11 +784,32 @@ class RunAnalyticsTest(unittest.TestCase):
             2,
             _RELIABILITY_RANK["high"],
             -_timestamp(publication.published),
+            1,  # -authority: неизвестная авторитетность (-1) не помогает
+            -0.0,  # -rerank_score по умолчанию
             publication.publication_id,
         )
 
         self.assertEqual(_priority_key(publication), expected)
         self.assertEqual(_priority_key(publication, None), expected)
+
+    def test_authority_is_only_a_tiebreaker(self) -> None:
+        """Authority не важнее свежести: это вспомогательный признак."""
+        fresh = make_publication(
+            title="Свежая новость",
+            source_id="fresh",
+            published="2026-12-03T12:00:00Z",
+            authority=0,
+        )
+        authoritative_old = make_publication(
+            title="Старая новость",
+            source_id="old",
+            published="2026-12-03T09:00:00Z",
+            authority=4,
+        )
+
+        self.assertLess(
+            _priority_key(fresh), _priority_key(authoritative_old)
+        )
 
     def test_priority_key_orders_confidence(self) -> None:
         """Порядок уверенности: confident, uncertain score ≥ 2, затем score 1."""
@@ -1030,12 +1073,11 @@ class SelectionWithHintsTest(unittest.TestCase):
         self.assertEqual(selected, [])
         self.assertEqual(hints[publication.publication_id].confidence, "unknown")
 
-    def test_default_quotas_unchanged(self) -> None:
-        """Квоты не изменились."""
-        self.assertEqual(
-            DEFAULT_QUOTAS,
-            {"oil_gas": 6, "energy": 5, "economy": 3, "auto": 3, "tech": 6},
-        )
+    def test_default_quotas_cover_eight_directions(self) -> None:
+        """Квоты покрывают все восемь направлений, а не пять старых тем."""
+        self.assertEqual(set(DEFAULT_QUOTAS), set(TOPIC_ORDER))
+        self.assertEqual(DEFAULT_QUOTAS["oil_gas"], 4)
+        self.assertEqual(DEFAULT_QUOTAS["gaming"], 2)
 
     def test_source_cap_preserved_with_hints(self) -> None:
         """Лимит на источник продолжает действовать."""
@@ -1121,7 +1163,7 @@ class FrontMatterStructureTest(unittest.TestCase):
             make_event(["p1"], title="Первое событие", fact="Факт первого события.", topic="energy"),
             make_event(["p2"], title="Второе событие", fact="Факт второго события.", topic="tech"),
             make_event(["p3"], title="Третье событие", fact="Факт третьего события.", topic="energy"),
-            make_event(["p4"], title="Четвёртое событие", fact="Факт четвёртого события.", topic="economy"),
+            make_event(["p4"], title="Четвёртое событие", fact="Факт четвёртого события.", topic="economy_ru"),
         ]
 
     def _meta(self, events, date="2026-12-03") -> tuple[dict, str]:
@@ -1182,7 +1224,7 @@ class FrontMatterStructureTest(unittest.TestCase):
         meta, _ = self._meta(self._events())
         ids = [item["id"] for item in meta["topics"]]
 
-        self.assertEqual(ids, ["energy", "economy", "tech"])
+        self.assertEqual(ids, ["economy_ru", "energy", "tech"])
 
     def test_other_topic_excluded(self) -> None:
         """Тема other не попадает в topics."""
@@ -1201,14 +1243,14 @@ class FrontMatterStructureTest(unittest.TestCase):
 
         self.assertEqual(counts["energy"], 2)
         self.assertEqual(counts["tech"], 1)
-        self.assertEqual(counts["economy"], 1)
+        self.assertEqual(counts["economy_ru"], 1)
 
     def test_topic_order_matches_topic_order(self) -> None:
         """Порядок topics соответствует TOPIC_ORDER."""
         events = [
             make_event(["p1"], title="Авто", topic="auto"),
             make_event(["p2"], title="Нефть", topic="oil_gas"),
-            make_event(["p3"], title="Экономика", topic="economy"),
+            make_event(["p3"], title="Экономика", topic="economy_ru"),
             make_event(["p4"], title="Энергетика", topic="energy"),
             make_event(["p5"], title="Тех", topic="tech"),
         ]
@@ -1216,7 +1258,7 @@ class FrontMatterStructureTest(unittest.TestCase):
 
         self.assertEqual(
             [item["id"] for item in meta["topics"]],
-            ["oil_gas", "energy", "economy", "auto", "tech"],
+            ["oil_gas", "economy_ru", "energy", "tech", "auto"],
         )
 
     def test_special_characters_do_not_break_yaml(self) -> None:
@@ -1305,19 +1347,25 @@ class FrontMatterStructureTest(unittest.TestCase):
         """Названия тем одинаковы в TOPIC_TITLES, include и topics."""
         expected = {
             "oil_gas": "Нефть и газ",
+            "economy_ru": "Экономика России",
+            "economy_global": "Мировая экономика",
             "energy": "Энергетика",
-            "economy": "Экономика",
-            "auto": "Автомобили",
-            "tech": "Технологии",
+            "tech": "Технологии и ИИ",
+            "gadgets": "Потребительская электроника",
+            "auto": "Автомобили и автотехнологии",
+            "gaming": "Игровая индустрия и устройства",
         }
         for topic, name in expected.items():
-            self.assertEqual(TOPIC_TITLES[topic], name)
+            with self.subTest(topic=topic):
+                self.assertEqual(TOPIC_TITLES[topic], name)
 
         include = (PROJECT_ROOT / "_includes" / "topic-name.html").read_text(
             encoding="utf-8"
         )
         for name in expected.values():
             self.assertIn(name, include)
+        # Старый код остаётся в шаблоне: архивные выпуски должны читаться.
+        self.assertIn('when "economy"', include)
 
         meta, _ = self._meta(self._events())
         for topic in meta["topics"]:
@@ -1330,6 +1378,66 @@ class FrontMatterStructureTest(unittest.TestCase):
         self.assertIsNone(meta["lead"])
         self.assertEqual(meta["highlights"], [])
         self.assertEqual(meta["topics"], [])
+
+
+class LegacyReadingTest(unittest.TestCase):
+    """Старые коды читаются, но новые данные их не порождают."""
+
+    def test_legacy_economy_is_resolved_by_content(self) -> None:
+        """Старый ``economy`` различается по центру влияния, а не угадывается."""
+        russian = {
+            "topic": "economy",
+            "title": "Банк России сохранил ключевую ставку",
+            "fact": "Регулятор оставил ставку без изменений.",
+        }
+        global_event = {
+            "topic": "economy",
+            "title": "ФРС сохранила ставку",
+            "fact": "Федеральный резерв не изменил диапазон.",
+        }
+
+        self.assertEqual(_event_topic(russian), "economy_ru")
+        self.assertEqual(_event_topic(global_event), "economy_global")
+
+    def test_shared_legacy_tech_stays_tech(self) -> None:
+        """``tech`` общий для схем: старое значение не переписывается по тексту."""
+        smartphone = {
+            "topic": "tech",
+            "title": "Samsung представила Galaxy S26",
+            "fact": "Анонс смартфона с новым экраном.",
+        }
+        chips = {
+            "topic": "tech",
+            "title": "TSMC начала выпуск 2-нм чипов",
+            "fact": "Производство полупроводников выросло.",
+        }
+
+        self.assertEqual(_event_topic(smartphone), "tech")
+        self.assertEqual(_event_topic(chips), "tech")
+
+    def test_legacy_topic_without_signal_goes_to_other(self) -> None:
+        """Если содержание не различает старый код, тема не выдумывается."""
+        event = {
+            "topic": "economy",
+            "title": "Событие без тематических маркеров",
+            "fact": "Подробности не приводятся.",
+        }
+
+        self.assertEqual(_event_topic(event), "other")
+
+    def test_old_pool_topics_still_occupy_new_quota(self) -> None:
+        """Старый пул ``economy`` занимает квоту нового направления."""
+        publication = make_publication(topics=("economy",))
+
+        self.assertEqual(_topic_of(publication, {"economy_global": 1}), "economy_global")
+        self.assertEqual(_topic_of(publication, {"economy_ru": 1}), "economy_ru")
+        self.assertIsNone(_topic_of(publication, {"energy": 1}))
+
+    def test_day_precision_is_not_rendered_as_midnight(self) -> None:
+        """Дата без времени не показывается как 00:00 UTC."""
+        self.assertEqual(_format_datetime("2026-12-04"), "04.12.2026 (дата без времени)")
+        self.assertEqual(_format_datetime("2026-12-04T10:00:00Z"), "04.12.2026 10:00 UTC")
+        self.assertEqual(_format_datetime(None), "дата не указана")
 
 
 if __name__ == "__main__":

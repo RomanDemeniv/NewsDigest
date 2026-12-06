@@ -108,14 +108,94 @@ class TopicClassificationTest(unittest.TestCase):
         self.assertEqual(hint.topic, "energy")
         self.assertEqual(hint.confidence, "confident")
 
-    def test_smartphone_battery_is_tech(self) -> None:
-        """Батарея в контексте телефона — технологии."""
+    def test_smartphone_battery_is_gadgets(self) -> None:
+        """Батарея в контексте телефона — потребительская электроника."""
         hint = classify_text(
             "BIS battery listing hints at upcoming Nothing Phone (5) models"
         )
 
-        self.assertEqual(hint.topic, "tech")
+        self.assertEqual(hint.topic, "gadgets")
         self.assertEqual(hint.confidence, "confident")
+
+    def test_russian_rate_is_economy_ru(self) -> None:
+        """Ставка Банка России — экономика России, а не мировая."""
+        hint = classify_text("Банк России сохранил ключевую ставку на уровне 16%")
+
+        self.assertEqual(hint.topic, "economy_ru")
+        self.assertEqual(hint.confidence, "confident")
+
+    def test_fed_rate_is_economy_global(self) -> None:
+        """Решение ФРС — мировая экономика."""
+        hint = classify_text("ФРС сохранила ставку, инфляция замедляется")
+
+        self.assertEqual(hint.topic, "economy_global")
+        self.assertEqual(hint.confidence, "confident")
+
+    def test_macro_with_russia_context_is_economy_ru(self) -> None:
+        """Общее макрослово с российским контекстом — экономика России."""
+        hint = classify_text("Инфляция в России замедлилась до 6,5%")
+
+        self.assertEqual(hint.topic, "economy_ru")
+        self.assertEqual(hint.confidence, "confident")
+
+    def test_macro_without_country_is_economy_global(self) -> None:
+        """Общее макрослово без страны остаётся мировой экономикой."""
+        hint = classify_text("Мировая инфляция замедляется второй квартал подряд")
+
+        self.assertEqual(hint.topic, "economy_global")
+
+    def test_smartphone_launch_is_gadgets_not_tech(self) -> None:
+        """Анонс смартфона — потребительская электроника."""
+        hint = classify_text(
+            "Samsung представила Galaxy S26 с новым экраном и камерой"
+        )
+
+        self.assertEqual(hint.topic, "gadgets")
+        self.assertEqual(hint.confidence, "confident")
+
+    def test_chip_news_stays_tech(self) -> None:
+        """Чипы и полупроводники остаются технологиями."""
+        hint = classify_text(
+            "TSMC начнёт массовое производство 2-нм чипов для ИИ-ускорителей"
+        )
+
+        self.assertEqual(hint.topic, "tech")
+
+    def test_console_sales_are_gaming(self) -> None:
+        """Продажи консолей — игровая индустрия."""
+        hint = classify_text(
+            "Продажи Xbox Series X|S взлетели на 263% за месяц выхода GTA VI"
+        )
+
+        self.assertEqual(hint.topic, "gaming")
+        self.assertEqual(hint.confidence, "confident")
+
+    def test_game_studio_announcement_is_gaming(self) -> None:
+        """Анонс студии-разработчика — игровая индустрия."""
+        hint = classify_text(
+            "Flying Wild Hog представила Tomb Raider: Legacy of Atlantis"
+        )
+
+        self.assertEqual(hint.topic, "gaming")
+
+    def test_all_eight_directions_are_declared(self) -> None:
+        """Классификатор работает в схеме восьми направлений политики."""
+        from src.topic_classifier import TOPICS
+
+        self.assertEqual(
+            set(TOPICS),
+            {
+                "oil_gas",
+                "economy_ru",
+                "economy_global",
+                "energy",
+                "tech",
+                "gadgets",
+                "auto",
+                "gaming",
+                "other",
+            },
+        )
 
     def test_ev_battery_is_auto(self) -> None:
         """Батарея электромобиля — автопром."""

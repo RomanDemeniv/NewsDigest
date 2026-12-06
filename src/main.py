@@ -18,11 +18,12 @@
 from __future__ import annotations
 
 import sys
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable
 
+from .candidate_pool import build_candidate_pool
 from .news_pipeline import collect_news
 from .publication import Publication, build_publications
 from .storage import DEFAULT_DIRECTORY, append_publications, publications_path
@@ -68,6 +69,8 @@ class RunStats:
         collected: Сколько публикаций собрано в этом запуске.
         saved: Сколько публикаций добавлено в хранилище.
         skipped: Сколько публикаций уже были в хранилище.
+        coverage: Компактные строки покрытия пула кандидатов: каналы, темы,
+            точность дат, исключения и ошибки.
     """
 
     path: str
@@ -76,6 +79,7 @@ class RunStats:
     collected: int
     saved: int
     skipped: int
+    coverage: tuple[str, ...] = field(default_factory=tuple)
 
 
 def truncate_summary(
@@ -171,6 +175,14 @@ def run_collection(
         window_hours=window_hours,
     )
     publications = build_publications(result)
+
+    # Единый пул кандидатов: сегодня в нём только RSS, потому что активный
+    # поиск в производственном workflow выключен. Пул не ограничен лимитом
+    # аналитики и даёт компактную статистику охвата. Подключение поиска —
+    # задача следующего этапа, без изменения этой точки.
+    pool = build_candidate_pool(publications)
+    publications = pool.publications
+
     # Полный summary остаётся в publications (нужен аналитике в памяти),
     # а в файл уходят копии с сокращённым текстом.
     stored = prepare_for_storage(publications)
@@ -188,22 +200,23 @@ def run_collection(
         collected=len(publications),
         saved=len(added),
         skipped=len(stored) - len(added),
+        coverage=tuple(pool.coverage_lines()),
     )
 
 
 def format_stats(stats: RunStats) -> str:
     """Собрать человекочитаемую сводку запуска."""
-    return "\n".join(
-        [
-            "Сбор завершён.",
-            f"Файл: {stats.path}",
-            f"Источников обработано: {stats.sources_ok}",
-            f"Источников с ошибкой: {stats.sources_failed}",
-            f"Публикаций собрано: {stats.collected}",
-            f"Сохранено новых: {stats.saved}",
-            f"Пропущено (уже были): {stats.skipped}",
-        ]
-    )
+    lines = [
+        "Сбор завершён.",
+        f"Файл: {stats.path}",
+        f"Источников обработано: {stats.sources_ok}",
+        f"Источников с ошибкой: {stats.sources_failed}",
+        f"Публикаций собрано: {stats.collected}",
+        f"Сохранено новых: {stats.saved}",
+        f"Пропущено (уже были): {stats.skipped}",
+    ]
+    lines.extend(stats.coverage)
+    return "\n".join(lines)
 
 
 def main() -> int:

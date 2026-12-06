@@ -24,6 +24,8 @@ from urllib.parse import urlsplit
 
 import yaml
 
+from .themes import LEGACY_TOPICS, TOPIC_CODES
+
 #: Поля, которые обязаны присутствовать у каждого источника.
 REQUIRED_FIELDS: tuple[str, ...] = (
     "id",
@@ -51,8 +53,12 @@ ALLOWED_TYPES = frozenset(
     {"official_agency", "regulator", "industry_media", "tech_media"}
 )
 
-#: Темы выпуска из документации.
-ALLOWED_TOPICS = frozenset({"oil_gas", "economy", "energy", "tech", "auto"})
+#: Темы выпуска: восемь направлений политики и старые коды.
+#:
+#: Старые коды (``economy``, ``tech`` и общие с новой схемой) остаются
+#: допустимыми, чтобы уже проверенные файлы ``sources.yaml`` читались без
+#: переписывания. Новые файлы должны использовать восемь направлений.
+ALLOWED_TOPICS = frozenset(TOPIC_CODES) | frozenset(LEGACY_TOPICS)
 
 #: Приоритет источника: 1 — первичный, 4 — агрегатор.
 ALLOWED_TIERS = frozenset({1, 2, 3, 4})

@@ -35,17 +35,46 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import asdict, dataclass
+from datetime import date, datetime, timezone
 from typing import Any
+from urllib.parse import urlsplit
 
 from .news_pipeline import PipelineResult, SourceResult
 from .rss_collector import NewsItem, _normalize_link
 
 __all__ = [
+    "ORIGIN_RSS",
+    "ORIGIN_SEARCH",
+    "ALLOWED_ORIGINS",
+    "DATE_PRECISION_DAY",
+    "DATE_PRECISION_EXACT",
+    "DATE_PRECISION_UNKNOWN",
     "Publication",
     "build_publication",
     "build_publications",
+    "date_precision",
+    "domain_from_url",
+    "freshness_key",
     "make_publication_id",
 ]
+
+#: Время публикации известно до секунды (``2026-12-04T10:00:00Z``).
+DATE_PRECISION_EXACT = "exact"
+
+#: Известен только день публикации (``2026-12-04``).
+DATE_PRECISION_DAY = "day"
+
+#: Дата отсутствует или не разбирается.
+DATE_PRECISION_UNKNOWN = "unknown"
+
+#: Публикация пришла из RSS-ленты.
+ORIGIN_RSS = "rss"
+
+#: Публикация найдена активным поиском.
+ORIGIN_SEARCH = "search"
+
+#: Допустимые значения поля ``origin``.
+ALLOWED_ORIGINS = frozenset({ORIGIN_RSS, ORIGIN_SEARCH})
 
 #: Сколько символов хэша оставлять в идентификаторе публикации.
 ID_LENGTH = 16
@@ -66,6 +95,75 @@ def make_publication_id(source_id: str, normalized_link: str) -> str:
     return hashlib.sha1(raw).hexdigest()[:ID_LENGTH]
 
 
+def domain_from_url(url: str) -> str:
+    """Домен страницы: хост без ``www.`` и порта, в нижнем регистре.
+
+    Домен — это то, что можно проверить по адресу. Поисковое поле
+    ``site_name`` названием издания не считается: оно приходит от поиска и
+    может быть доменом, брендом или произвольной строкой.
+
+    Пустая строка означает, что адрес не дал домена.
+    """
+    host = urlsplit(url).netloc.lower()
+    return host[4:] if host.startswith("www.") else host
+
+
+def date_precision(value: str | None) -> str:
+    """Точность даты публикации по её записи в ISO 8601.
+
+    * ``exact`` — есть время (``2026-12-04T10:00:00Z``);
+    * ``day`` — только календарный день (``2026-12-04``);
+    * ``unknown`` — даты нет или она не разбирается.
+
+    Точность нужна, чтобы не выдавать день за момент публикации и не
+    считать материал с неподтверждённым временем автоматически свежим.
+    """
+    if not isinstance(value, str) or not value.strip():
+        return DATE_PRECISION_UNKNOWN
+    text = value.strip()
+    if "T" not in text and " " not in text:
+        try:
+            date.fromisoformat(text)
+        except ValueError:
+            return DATE_PRECISION_UNKNOWN
+        return DATE_PRECISION_DAY
+    try:
+        datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return DATE_PRECISION_UNKNOWN
+    return DATE_PRECISION_EXACT
+
+
+def freshness_key(value: str | None) -> tuple[int, float]:
+    """Ключ свежести публикации: точное время важнее дня, день — отсутствия.
+
+    Записи упорядочиваются по этому ключу по убыванию:
+
+    * ``(2, момент)`` — время публикации известно;
+    * ``(1, начало дня)`` — известен только день. Такой материал не
+      обгоняет материал с подтверждённым временем того же дня и не
+      считается автоматически свежим;
+    * ``(0, 0)`` — дата неизвестна.
+
+    День трактуется как начало суток UTC, чтобы порядок не зависел от
+    часового пояса машины.
+    """
+    precision = date_precision(value)
+    if precision == DATE_PRECISION_UNKNOWN:
+        return (0, 0.0)
+    text = (value or "").strip()
+    if precision == DATE_PRECISION_DAY:
+        moment = datetime.fromisoformat(f"{text}T00:00:00+00:00")
+        return (1, moment.timestamp())
+    try:
+        moment = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return (0, 0.0)
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    return (2, moment.timestamp())
+
+
 @dataclass(slots=True)
 class Publication:
     """Публикация с полным сохранением происхождения.
@@ -73,8 +171,11 @@ class Publication:
     Атрибуты:
         publication_id: Стабильный идентификатор (источник + нормализованная
             ссылка).
-        source_id: Идентификатор источника из ``sources.yaml``.
-        source_name: Название источника из конфигурации.
+        source_id: Идентификатор источника из ``sources.yaml``. У результатов
+            поиска — ``search:<домен>``.
+        source_name: Название источника из конфигурации у RSS. У результатов
+            поиска это домен из URL, а не поисковое ``site_name``: последнее
+            не проверено и сохраняется только в ``source_metadata``.
         feed_url: Адрес ленты, из которой пришла публикация. Связывает
             публикацию с конкретным ``SourceResult`` этого прохода.
         independence_group: Группа общего источника информации.
@@ -87,9 +188,31 @@ class Publication:
         normalized_link: Нормализованная ссылка (без якоря, трекинговых
             параметров, с приведённым регистром домена).
         summary: Краткое описание или ``None``, если его не было.
-        published: Дата публикации ISO 8601 UTC или ``None``, если даты
-            в ленте не было. Время сбора сюда не подставляется.
+        published: Дата публикации ISO 8601 или ``None``, если даты не
+            было. Время сбора сюда не подставляется. У публикаций из лент
+            это момент в UTC (``2026-12-04T10:00:00Z``); у результатов
+            активного поиска Search API отдаёт календарную дату, поэтому
+            там может стоять только день (``2026-12-04``) — приблизительная
+            дата не выдаётся за точное время.
         collected_at: Момент сбора ISO 8601 UTC.
+        origin: Происхождение: ``rss`` или ``search``.
+        search_topic: Направление активного поиска, которым найдена
+            публикация (восемь направлений политики), или ``None``.
+        authority: Авторитетность страницы по оценке поиска (0–4) или
+            ``None``, если публикация пришла из RSS или оценка неизвестна.
+        rerank_score: Релевантность результата поиска (0–3) или ``None``.
+        description_source: Откуда взято описание: ``feed`` (лента),
+            ``search_summary`` (расширенное описание поиска) или
+            ``search_snippet`` (короткая выдержка). Поисковое описание —
+            не подтверждённый полный текст статьи.
+        source_domain: Домен страницы по адресу (без ``www.``) или ``None``,
+            если адрес его не дал. Для поиска это основной признак источника:
+            поле ``source_name`` у результатов поиска — не проверенное
+            название издания.
+        source_metadata: Исходные метаданные поиска (``site_name``,
+            ``authority``, ``rerank_score``, запрос, исходная дата) или
+            ``None``. Сохраняются как есть и не выдаются за подтверждённые
+            сведения об издании.
     """
 
     publication_id: str
@@ -107,9 +230,16 @@ class Publication:
     summary: str | None
     published: str | None
     collected_at: str
+    origin: str = ORIGIN_RSS
+    search_topic: str | None = None
+    authority: int | None = None
+    rerank_score: float | None = None
+    description_source: str | None = None
+    source_domain: str | None = None
+    source_metadata: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        """Вернуть публикацию обычным словарём (для будущей сериализации)."""
+        """Вернуть публикацию обычным словарём (для сериализации)."""
         return asdict(self)
 
 
@@ -146,6 +276,9 @@ def build_publication(source: SourceResult, item: NewsItem) -> Publication:
         summary=item.summary,
         published=item.published,
         collected_at=item.collected_at,
+        origin=ORIGIN_RSS,
+        description_source="feed",
+        source_domain=domain_from_url(normalized_link) or None,
     )
 
 
