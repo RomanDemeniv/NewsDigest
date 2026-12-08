@@ -53,21 +53,21 @@ class RealConfigTest(unittest.TestCase):
         self.assertEqual(tuple(topic.code for topic in self.config.topics), SEARCH_TOPICS)
 
     def test_query_budget(self) -> None:
-        """Активный бюджет — 36 запросов, дневной предел — 40 с резервом 4."""
-        self.assertEqual(self.config.total_queries, 36)
-        self.assertEqual(self.config.max_queries_per_run, 36)
+        """Активный бюджет — 39 запросов, дневной предел — 40 с резервом 1."""
+        self.assertEqual(self.config.total_queries, 39)
+        self.assertEqual(self.config.max_queries_per_run, 39)
         self.assertEqual(self.config.daily_query_budget, 40)
-        self.assertEqual(self.config.reserve_queries, 4)
+        self.assertEqual(self.config.reserve_queries, 1)
         self.assertEqual(self.config.hard_query_limit, 40)
         self.assertLessEqual(self.config.hard_query_limit, MAX_QUERY_LIMIT)
 
     def test_group_budget(self) -> None:
-        """16 тематических, 12 по субъектам, 8 по первоисточникам."""
-        self.assertEqual(self.config.group_budget["thematic"], 16)
-        self.assertEqual(self.config.group_budget["entity"], 12)
+        """18 тематических, 13 по субъектам, 8 по первоисточникам."""
+        self.assertEqual(self.config.group_budget["thematic"], 18)
+        self.assertEqual(self.config.group_budget["entity"], 13)
         self.assertEqual(self.config.group_budget["primary"], 8)
-        self.assertEqual(self.config.count_group("thematic"), 16)
-        self.assertEqual(self.config.count_group("entity"), 12)
+        self.assertEqual(self.config.count_group("thematic"), 18)
+        self.assertEqual(self.config.count_group("entity"), 13)
         self.assertEqual(self.config.count_group("primary"), 8)
 
     def test_every_topic_has_all_three_groups(self) -> None:
@@ -112,25 +112,25 @@ class PlanTest(unittest.TestCase):
         self.config = load_search_config(CONFIG_PATH)
 
     def test_all_queries_planned(self) -> None:
-        """За один выпуск планируются все 36 активных запросов."""
-        self.assertEqual(len(plan_queries(self.config, "2026-12-06")), 36)
+        """За один выпуск планируются все 39 активных запросов."""
+        self.assertEqual(len(plan_queries(self.config, "2026-12-06")), 39)
 
     def test_reserve_is_not_planned(self) -> None:
-        """Резерв 4 запроса намеренно не входит в обычный план."""
+        """Резерв 1 запрос намеренно не входит в обычный план."""
         plans = plan_queries(self.config, "2026-12-06")
 
         self.assertEqual(len(plans), self.config.active_budget)
-        self.assertEqual(self.config.active_budget, 36)
+        self.assertEqual(self.config.active_budget, 39)
 
     def test_groups_preserved_in_plan(self) -> None:
-        """План сохраняет разбиение 16 + 12 + 8."""
+        """План сохраняет разбиение 18 + 13 + 8."""
         plans = plan_queries(self.config, "2026-12-06")
         counts = {
             group: sum(1 for plan in plans if plan.group == group)
             for group in ("thematic", "entity", "primary")
         }
 
-        self.assertEqual(counts, {"thematic": 16, "entity": 12, "primary": 8})
+        self.assertEqual(counts, {"thematic": 18, "entity": 13, "primary": 8})
 
     def test_round_robin_covers_every_topic(self) -> None:
         """При малом бюджете каждое направление получает запрос."""

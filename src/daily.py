@@ -373,6 +373,10 @@ def run_new_pipeline(
     # архив он не попадает.
     _write_json(candidates_path, build_candidates_payload(run))
     _write_json(state / "diagnostics.json", _diagnostics_payload(run, moment))
+    for line in _funnel_lines(run):
+        # Воронка печатается в журнал прогона: без доступа к артефактам и
+        # кэшу видно, на каком этапе и сколько материалов потеряно.
+        print(line, flush=True)
 
     result = DailyResult(
         issue_date=issue_date,
@@ -452,6 +456,85 @@ def run_new_pipeline(
         },
     )
     return result
+
+
+def _funnel_lines(run: ExperimentRun) -> list[str]:
+    """Сводка воронки выпуска для журнала прогона.
+
+    По логам запуска видно, сколько кандидатов собрано, отобрано, обогащено
+    и допущено, и по каким причинам исключены материалы. Это не заменяет
+    ``diagnostics.json``, а делает его доступным без скачивания артефакта.
+    """
+    lines: list[str] = []
+    pool = run.pool
+    if pool is not None and pool.stats is not None:
+        stats = pool.stats
+        lines.append(
+            "Сбор: публикаций {total} (RSS {rss}, поиск {search}); "
+            "запросов ok/failed/план {ok}/{failed}/{planned}; "
+            "направлений {covered}/8".format(
+                total=stats.total,
+                rss=stats.rss_count,
+                search=stats.search_count,
+                ok=stats.queries_ok,
+                failed=stats.queries_failed,
+                planned=stats.queries_planned,
+                covered=stats.themes_covered,
+            )
+        )
+    selection = run.selection_stats or (
+        run.selection.stats if run.selection is not None else None
+    )
+    if selection is not None:
+        lines.append(
+            "Отбор: кандидатов {candidates}, отправлено {sent}, "
+            "событий {kept}, ниже порога {below}, отсечено лимитом {cut}".format(
+                candidates=selection.candidates,
+                sent=selection.sent,
+                kept=selection.events_kept,
+                below=selection.below_threshold,
+                cut=selection.truncated,
+            )
+        )
+    enrichment = run.enrichment.stats if run.enrichment is not None else None
+    if enrichment is not None:
+        lines.append(
+            "Обогащение: событий {total}, полных {full}, частичных "
+            "{partial}, без данных {insufficient}; источников {sources} "
+            "(прочитано {read})".format(
+                total=enrichment.events_total,
+                full=enrichment.events_enriched,
+                partial=enrichment.events_partial,
+                insufficient=enrichment.events_insufficient,
+                sources=enrichment.sources_total,
+                read=enrichment.sources_read,
+            )
+        )
+    issue = run.issue
+    if issue is not None:
+        stats = issue.stats
+        lines.append(
+            "Аналитика: материалов {kept} из {returned}, исключено {dropped}, "
+            "ведущий {lead}, главных {main}, дополнительных {additional}, "
+            "статус {status}".format(
+                kept=stats.materials_kept,
+                returned=stats.materials_returned,
+                dropped=sum(stats.materials_excluded.values()),
+                lead="есть" if issue.lead is not None else "нет",
+                main=stats.main_count,
+                additional=stats.additional_count,
+                status=issue.status,
+            )
+        )
+        for detail in stats.exclusion_details[:8]:
+            lines.append(
+                "  исключено: {event_id} «{title}» — {reason}".format(
+                    event_id=detail.get("event_id") or "?",
+                    title=(detail.get("title") or "")[:80],
+                    reason=detail.get("reason") or "?",
+                )
+            )
+    return lines
 
 
 def _diagnostics_payload(run: ExperimentRun, cutoff: datetime) -> dict[str, Any]:

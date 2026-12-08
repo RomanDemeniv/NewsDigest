@@ -517,8 +517,8 @@ class CollectNewsTest(unittest.TestCase):
         after = CONFIG_PATH.read_bytes()
 
         self.assertEqual(before, after, "Файл конфигурации изменился во время сбора")
-        self.assertEqual(result.enabled_sources, 7)
-        self.assertEqual(len(result.results), 7)
+        self.assertEqual(result.enabled_sources, 9)
+        self.assertEqual(len(result.results), 9)
 
     def test_eia_feeds_share_independence_group(self) -> None:
         """Обе ленты EIA из настоящей конфигурации входят в группу ``eia``."""
@@ -536,12 +536,12 @@ class CollectNewsTest(unittest.TestCase):
         self.assertEqual(result.same_group_sources("eia_press"), ["eia_today"])
 
     def test_real_config_groups_are_distinct(self) -> None:
-        """Семь источников образуют шесть независимых групп."""
+        """Девять источников образуют восемь независимых групп."""
         with patch(PATCH_FEED, return_value=[]):
             result = collect_news(CONFIG_PATH)
 
         groups = result.independence_groups()
-        self.assertEqual(len(groups), 6, f"Ожидалось 6 групп, получено {groups}")
+        self.assertEqual(len(groups), 8, f"Ожидалось 8 групп, получено {groups}")
         self.assertEqual(sorted(groups["eia"]), ["eia_press", "eia_today"])
         self.assertEqual(groups["scmp"], ["scmp_news"])
 

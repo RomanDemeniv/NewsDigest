@@ -84,6 +84,7 @@ from .deepseek_client import (
 )
 from .editorial import IssueHistory, repeat_reason
 from .editorial_selection import (
+    REPRINT_GAP_DAYS,
     S_ADDITIONAL_THRESHOLD,
     S_LEAD_THRESHOLD,
     S_MAIN_THRESHOLD,
@@ -284,7 +285,7 @@ ANALYTICAL_CHECKPOINT_VERSION = 2
 
 #: Версия промпта: изменение инструкции делает сохранённые ответы
 #: несовместимыми с новым прогоном.
-ANALYTICAL_PROMPT_VERSION = "3.4.4"
+ANALYTICAL_PROMPT_VERSION = "5.1"
 
 #: Предел главного блока выпуска: ведущее и до четырёх других (10.2.1).
 DEFAULT_MAX_MAIN = 5
@@ -321,6 +322,15 @@ MAX_CHECKPOINTS = 3
 
 #: Сколько ограничений охвата показывать в выпуске.
 MAX_COVERAGE_LIMITS = 12
+
+#: Сколько расхождений чисел показывать в одном материале: список примеров,
+#: а не полный отчёт о сравнении.
+MAX_QUANTITY_CONFLICTS = 2
+
+#: Насколько старым может быть событие, чтобы оставаться ведущим. Совпадает
+#: с окном перепечатки отбора: более старое событие — уже не повестка дня
+#: выпуска, а архивная справка (7.5.4, 7.5.10).
+LEAD_MAX_EVENT_AGE_DAYS = REPRINT_GAP_DAYS
 
 #: Ограничение доверия без прочитанного текста: описание — не подтверждение
 #: (8.10), поэтому C-4/C-3 по одному описанию не присваивается.
@@ -531,6 +541,9 @@ _RE_FENCE = re.compile(r"^```[a-zA-Z]*\s*|\s*```$")
 _RE_SPACES = re.compile(r"\s+")
 _RE_PUNCT = re.compile(r"[^\w\u0400-\u04ff ]+", re.UNICODE)
 _RE_TOKEN = re.compile(r"[\w\u0400-\u04ff]+", re.UNICODE)
+#: Иероглифы и другие письменности без перевода: в русском материале их быть
+#: не должно — смешанная письменность означает непереведённый фрагмент.
+_RE_CJK = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]")
 
 
 class AnalyticalEditionError(Exception):
@@ -903,6 +916,12 @@ class AnalyticalStats:
         repeat_details: Диагностика исключённых повторов: заголовок и причина.
         critical_warnings_blocked: Сколько материалов исключено из-за
             критического редакционного предупреждения.
+        exclusion_details: Поимённая диагностика исключённых материалов:
+            ID события, заголовок, причина и сработавшие предупреждения.
+            Нужна, чтобы число исключений было проверяемым, а не «чёрным
+            ящиком».
+        reference_date: День выпуска, относительно которого оценивалась
+            свежесть ведущего события.
         history_events: Сколько событий предыдущих выпусков участвовало в
             проверке межвыпускных повторов.
         errors: Неожиданные ошибки этапа (без ключа API).
@@ -944,6 +963,8 @@ class AnalyticalStats:
     cross_issue_repeats: int = 0
     repeat_details: list[dict[str, Any]] = field(default_factory=list)
     critical_warnings_blocked: int = 0
+    exclusion_details: list[dict[str, Any]] = field(default_factory=list)
+    reference_date: str | None = None
     history_events: int = 0
     errors: list[str] = field(default_factory=list)
 
@@ -986,6 +1007,10 @@ class AnalyticalStats:
             "cross_issue_repeats": self.cross_issue_repeats,
             "repeat_details": [dict(item) for item in self.repeat_details],
             "critical_warnings_blocked": self.critical_warnings_blocked,
+            "exclusion_details": [
+                dict(item) for item in self.exclusion_details
+            ],
+            "reference_date": self.reference_date,
             "history_events": self.history_events,
             "errors": list(self.errors),
         }
@@ -1120,10 +1145,11 @@ def _bump(counter: dict[str, int], key: str) -> None:
 def is_critical_warning(text: str) -> bool:
     """Является ли предупреждение критическим для допуска материала.
 
-    Критическое предупреждение означает риск выдать непроверенное за факт:
-    заявление без атрибуции, пересказ прогноза как состоявшегося события,
-    несогласованные количественные сведения. Такие материалы не публикуются
-    до исправления (7.6.3, 8.13.2, 9.4).
+    Критическое предупреждение означает риск выдать непроверенное за факт.
+    Сейчас это два программно создаваемых маркера: заявление без атрибуции
+    и пересказ прогноза как состоявшегося события. Расхождение чисел,
+    понижение формата и пересчёт S критическими не считаются — они
+    показываются читателю как ограничения материала (7.6.3, 8.13.2, 9.4).
     """
     lowered = (text or "").lower()
     return any(marker in lowered for marker in CRITICAL_WARNING_MARKERS)
@@ -1517,20 +1543,42 @@ def _split_future_facts(
     return tuple(kept), tuple(merged[: MAX_STATEMENTS + len(moved)])
 
 
-def _quantities(text: str) -> frozenset[tuple[str, str]]:
-    """Значения и единицы для поиска противоречий."""
-    found: set[tuple[str, str]] = set()
+def _quantities(text: str) -> tuple[tuple[float, str, str], ...]:
+    """Числовые значения с единицей: (значение, единица, как напечатано)."""
+    found: list[tuple[float, str, str]] = []
     for match in _QUANTITY_RE.finditer(text or ""):
-        value = match.group(1).replace(",", ".")
+        printed = match.group(1)
         try:
-            value = f"{float(value):g}"
+            value = float(printed.replace(",", "."))
         except ValueError:
             continue
         unit = (match.group(2) or "").strip().lower()
         if unit.startswith("п."):
             unit = "pp"
-        found.add((value, unit))
-    return frozenset(found)
+        found.append((value, unit, printed))
+    return tuple(found)
+
+
+def _subject_tokens(text: str) -> frozenset[str]:
+    """Смысловые слова утверждения без чисел.
+
+    Числа — это то, что сравнивается, а не предмет сравнения: иначе «8,431»
+    и «431» становятся «общим предметом» двух разных утверждений.
+    """
+    cleaned = _RE_PUNCT.sub(" ", (text or "").lower())
+    return frozenset(
+        token
+        for token in _RE_TOKEN.findall(cleaned)
+        if len(token) >= 3 and not token.isdigit()
+    )
+
+
+def _close_quantities(left: float, right: float) -> bool:
+    """Различаются ли два значения больше чем на 1% (округление — не спор)."""
+    if left == right:
+        return True
+    scale = max(abs(left), abs(right))
+    return abs(left - right) <= 0.01 * scale
 
 
 def _contradictory_quantities(
@@ -1540,43 +1588,49 @@ def _contradictory_quantities(
 ) -> list[str]:
     """Найти противоречащие числа одной темы и единицы, не исправляя их.
 
-    Сравниваются только утверждения, у которых есть общий предмет (не
-    меньше двух значимых слов): «5%» и «10%» из разных предложений сами по
-    себе не противоречат друг другу. Возвращает описания пар значений с
-    единицей; пустой список означает, что противоречий не найдено.
+    Противоречие — это одно и то же утверждение (общий предмет — не меньше
+    двух значимых слов) с одним показателем в одной единице и разными
+    значениями. Если в утверждении несколько чисел одной единицы, это
+    перечисление (итог и сегменты, разные базы, разные годы), а не спор об
+    одном показателе: такие пары не сравниваются. Расхождение меньше 1%
+    считается округлением. Возвращает не больше двух примеров.
     """
     claims = [
         *(fact.text for fact in facts),
         *figures,
         *analysis,
     ]
-    tokens = [_title_tokens(item) for item in claims]
+    subjects = [_subject_tokens(item) for item in claims]
     quantities = [_quantities(item) for item in claims]
     conflicts: list[str] = []
     for left in range(len(claims)):
         for right in range(left + 1, len(claims)):
-            if len(tokens[left] & tokens[right]) < 2:
+            if len(subjects[left] & subjects[right]) < 2:
                 continue
-            left_by_unit: dict[str, set[str]] = {}
-            right_by_unit: dict[str, set[str]] = {}
-            for value, unit in quantities[left]:
+            left_by_unit: dict[str, list[tuple[float, str]]] = {}
+            right_by_unit: dict[str, list[tuple[float, str]]] = {}
+            for value, unit, printed in quantities[left]:
                 if unit:
-                    left_by_unit.setdefault(unit, set()).add(value)
-            for value, unit in quantities[right]:
+                    left_by_unit.setdefault(unit, []).append((value, printed))
+            for value, unit, printed in quantities[right]:
                 if unit:
-                    right_by_unit.setdefault(unit, set()).add(value)
+                    right_by_unit.setdefault(unit, []).append((value, printed))
             for unit in set(left_by_unit) & set(right_by_unit):
                 left_values = left_by_unit[unit]
                 right_values = right_by_unit[unit]
-                if left_values and right_values and not (
-                    left_values & right_values
-                ):
-                    description = (
-                        f"{' / '.join(sorted(left_values))} и "
-                        f"{' / '.join(sorted(right_values))} {unit}"
-                    )
-                    if description not in conflicts:
-                        conflicts.append(description)
+                if len(left_values) != 1 or len(right_values) != 1:
+                    continue
+                (left_value, left_printed) = left_values[0]
+                (right_value, right_printed) = right_values[0]
+                if _close_quantities(left_value, right_value):
+                    continue
+                description = (
+                    f"{left_printed} и {right_printed} {unit}"
+                )
+                if description not in conflicts:
+                    conflicts.append(description)
+                    if len(conflicts) >= MAX_QUANTITY_CONFLICTS:
+                        return conflicts
     return conflicts
 
 
@@ -1707,6 +1761,11 @@ ANALYTICAL_SYSTEM_PROMPT = (
     "    точки — только в checkpoints, не в event_date. Свежая перепечатка\n"
     "    старой новости не становится новым событием.\n"
     "15. Ответ — только JSON без markdown-обёртки и пояснений.\n"
+    "16. Пиши только по-русски. Иероглифы, корейские и японские знаки в\n"
+    "    заголовке, фактах и тексте недопустимы: передавай смысл по-русски.\n"
+    "    Устоявшиеся термины переводи: reticle — фотомаска (фотошаблон),\n"
+    "    package — корпус, wafer — пластина. Не оставляй в тексте служебные\n"
+    "    слова на другом языке, даже если они есть в источнике.\n"
     "\n"
     f"Типы информации: {_INFO_GUIDE}.\n"
 )
@@ -2389,6 +2448,27 @@ def _validate_material(
         item.get("readiness_rationale"), RATIONALE_LIMIT
     )
 
+    # Непереведённый фрагмент (иероглифы, корейская или японская письменность)
+    # означает, что модель скопировала исходный текст: публиковать смешанную
+    # письменность нельзя, а «починить» перевод кодом невозможно.
+    untranslated = [
+        value
+        for value in (
+            title,
+            context,
+            consequences,
+            uncertainty,
+            personal,
+            *(fact.text for fact in facts),
+            *(statement.text for statement in statements),
+            *analysis,
+            *figures,
+        )
+        if value and _RE_CJK.search(value)
+    ]
+    if untranslated:
+        return None, "untranslated_text"
+
     conflicts = _contradictory_quantities(facts, figures, analysis)
     if conflicts:
         note = (
@@ -2759,9 +2839,12 @@ def _material_repeat_reason(
     """Почему материал повторяет предыдущий выпуск, или ``None``.
 
     К материалу применяется тот же механизм межвыпускных повторов, что и к
-    событиям старого конвейера (:func:`src.editorial.repeat_reason`): ссылки
-    использованных источников, заголовок и числа. Новые числа — основание
-    считать событие развитием, а не повтором.
+    событиям старого конвейера (:func:`src.editorial.repeat_reason`): ID
+    события, ссылки использованных источников, заголовок и числа. Тот же ID
+    события — повтор безусловно. Новые числа считаются развитием, только
+    если они взяты из цифр, контекста или последствий: перечень
+    «неопределённостей» и аналитические выводы для этого не используются,
+    иначе собственные оговорки материала выдают повтор за развитие.
     """
     by_id: dict[str, EvidenceSource] = {}
     for item in _materials_evidence(material, evidence_by_id):
@@ -2783,14 +2866,13 @@ def _material_repeat_reason(
             *(material.figures or ()),
             material.context or "",
             material.consequences or "",
-            material.uncertainty or "",
-            *(material.analysis or ()),
         ]
     )
     return repeat_reason(
         title=material.title,
         fact=fact,
         links=links,
+        event_id=material.event_id,
         history=history,
         extra_text=(developed,) if developed.strip() else (),
     )
@@ -2961,11 +3043,59 @@ def _sort_key(
     )
 
 
-def _lead_worthy(material: AnalyticalMaterial) -> bool:
+def _issue_reference_day(
+    evidence: EnrichmentResult, config: AnalyticalConfig
+) -> date | None:
+    """Дата, относительно которой оценивается свежесть событий выпуска.
+
+    Если информационное окно зафиксировано (``cutoff``), берётся его день.
+    Иначе — самая поздняя известная дата источника: другой точки отсчёта у
+    этапа нет.
+    """
+    if config.cutoff is not None:
+        moment = config.cutoff
+        if moment.tzinfo is None:
+            moment = moment.replace(tzinfo=timezone.utc)
+        return moment.astimezone(timezone.utc).date()
+    days: list[date] = []
+    for item in evidence.items:
+        for source in item.sources:
+            moment = _source_moment(source.date)
+            if moment is not None:
+                days.append(moment.date())
+    return max(days) if days else None
+
+
+def _material_day(material: AnalyticalMaterial) -> date | None:
+    """День события материала; при отсутствии — день публикации источника."""
+    for value in (material.event_date, (material.publication_date or "")[:10]):
+        if not value:
+            continue
+        try:
+            return date.fromisoformat(value)
+        except ValueError:
+            continue
+    return None
+
+
+def _lead_worthy(
+    material: AnalyticalMaterial,
+    reference_day: date | None = None,
+) -> bool:
     """Достойно ли событие роли ведущего (7.5.4, 7.5.10).
 
     Нужны одновременно S ≥ 75, C-4/C-3, R-2, формат A и отсутствие слухов.
+    Если известен день выпуска, событие должно быть свежим: ведущая новость —
+    повестка дня, а не архивная справка. Событие с датой позже выпуска
+    ведущим быть не может: оно ещё не произошло.
     """
+    if reference_day is not None:
+        event_day = _material_day(material)
+        if event_day is not None:
+            if event_day > reference_day:
+                return False
+            if (reference_day - event_day).days > LEAD_MAX_EVENT_AGE_DAYS:
+                return False
     return (
         material.significance >= S_LEAD_THRESHOLD
         and material.confidence >= 3
@@ -2992,6 +3122,8 @@ def _main_worthy(material: AnalyticalMaterial) -> bool:
 def _compose_blocks(
     materials: Sequence[AnalyticalMaterial],
     config: AnalyticalConfig,
+    *,
+    reference_day: date | None = None,
 ) -> tuple[
     AnalyticalMaterial | None,
     tuple[AnalyticalMaterial, ...],
@@ -3000,11 +3132,17 @@ def _compose_blocks(
     """Собрать ведущее событие, главный блок и дополнительные материалы.
 
     Искусственного добора нет: блоки формируются только из событий,
-    прошедших порог S и редакционный допуск.
+    прошедших порог S и редакционный допуск. Ведущим не может стать
+    устаревшее событие: его свежесть проверяется относительно дня выпуска.
     """
     ordered = sorted(materials, key=_sort_key)
     lead = next(
-        (material for material in ordered if _lead_worthy(material)), None
+        (
+            material
+            for material in ordered
+            if _lead_worthy(material, reference_day)
+        ),
+        None,
     )
 
     main_pool = [
@@ -3216,6 +3354,8 @@ def run_analytical_edition(
         output_budget_tokens=effective.output_budget_tokens,
         history_events=len(history.events) if history else 0,
     )
+    reference_day = _issue_reference_day(evidence, effective)
+    stats.reference_date = reference_day.isoformat() if reference_day else None
 
     ordered = sorted(
         evidence.items,
@@ -3428,6 +3568,23 @@ def run_analytical_edition(
             material, reason = _validate_material(item, allowed)
             if material is None:
                 _bump(stats.materials_excluded, reason or "invalid_material")
+                raw_title = (
+                    _clean(item.get("title"), TITLE_LIMIT)
+                    if isinstance(item, Mapping)
+                    else ""
+                )
+                stats.exclusion_details.append(
+                    {
+                        "event_id": (
+                            item.get("event_id")
+                            if isinstance(item, Mapping)
+                            else None
+                        ),
+                        "title": raw_title,
+                        "reason": reason or "invalid_material",
+                        "stage": "validation",
+                    }
+                )
                 continue
             materials.append(material)
             accepted_raw.append(dict(item))
@@ -3500,13 +3657,28 @@ def run_analytical_edition(
             material, evidence_by_id, effective
         )
         if item is None:
+            critical, _advisory = split_warnings(material.warnings)
             if reason == "critical_editorial_warning":
                 stats.critical_warnings_blocked += 1
             _bump(stats.materials_excluded, reason or "not_admitted")
+            stats.exclusion_details.append(
+                {
+                    "event_id": material.event_id,
+                    "title": material.title,
+                    "reason": reason or "not_admitted",
+                    "stage": "admission",
+                    "significance": material.significance,
+                    "confidence": material.confidence,
+                    "readiness": material.readiness,
+                    "critical": list(critical),
+                }
+            )
             continue
         admitted.append(item)
 
-    lead, main, additional = _compose_blocks(admitted, effective)
+    lead, main, additional = _compose_blocks(
+        admitted, effective, reference_day=reference_day
+    )
     placed_ids = {
         material.event_id for material in (*main, *additional)
     }
@@ -3544,16 +3716,35 @@ def run_analytical_edition(
     )
     coverage = _coverage_limits(selected, evidence_by_id, stats)
 
-    # Картина дня допускается, только если все события её запроса прошли
-    # редакционный допуск: иначе синтез мог описывать отклонённые материалы.
+    # Картина дня допускается, если синтез не описывает события, которые не
+    # прошли редакционный допуск. Проверяется не весь пакет запроса, а только
+    # те события, чьи слова действительно есть в тексте синтеза: иначе одно
+    # отклонённое событие из пакета отменяет корректный синтез по остальным.
     admitted_ids = {
         event_id
         for material in admitted
         for event_id in (*material.merged_from, material.event_id)
     }
     day_picture: str | None = None
+    rejected_picture_ids: list[str] = []
     for sent_ids, text in day_picture_candidates:
-        if sent_ids and sent_ids <= admitted_ids:
+        mentioned = {
+            event_id
+            for event_id in sent_ids
+            if evidence_by_id.get(event_id) is not None
+            and len(
+                _title_tokens(evidence_by_id[event_id].event.title)
+                & _title_tokens(text)
+            )
+            >= 2
+        }
+        blocked = sorted(
+            event_id for event_id in mentioned if event_id not in admitted_ids
+        )
+        if blocked:
+            rejected_picture_ids.extend(blocked)
+            continue
+        if mentioned or sent_ids <= admitted_ids:
             day_picture = text
             break
     modality_issue = (
@@ -3572,12 +3763,20 @@ def run_analytical_edition(
         )
     stats.day_picture_used = day_picture is not None
     if day_picture_candidates and day_picture is None:
-        coverage = _aggregate_strings(
-            (
+        if rejected_picture_ids:
+            note = (
+                "Картина дня не использована: синтез упоминал события, не "
+                "прошедшие редакционный допуск: "
+                + ", ".join(sorted(set(rejected_picture_ids)))
+                + "."
+            )
+        else:
+            note = (
                 "Картина дня не использована: синтез опирался на материалы, "
-                "не прошедшие редакционный допуск.",
-                *coverage,
-            ),
+                "не прошедшие редакционный допуск."
+            )
+        coverage = _aggregate_strings(
+            (note, *coverage),
             limit=MAX_COVERAGE_LIMITS,
         )
     if day_picture and not selected:

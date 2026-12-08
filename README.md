@@ -44,6 +44,7 @@ Automated multilingual news digest with Russian analysis, Telegram delivery and 
 ```bash
 python -m src.daily --issue-date 2026-12-06 --pipeline new
 python tests/manual_test_package_3_5.py   # офлайн-проверки производства
+python tests/manual_test_package_5_1.py   # регрессии аудита выпусков (5.1)
 ```
 
 ## Издательский интерфейс

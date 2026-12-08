@@ -14,13 +14,18 @@
 # Дневной бюджет
 # --------------
 # 40 запросов в сутки, из них:
-#   * 16 тематических — по два на каждое из восьми направлений;
-#   * 12 по ключевым компаниям и субъектам;
+#   * 18 тематических — по два-три на каждое из восьми направлений;
+#   * 13 по ключевым компаниям и субъектам;
 #   * 8 по первоисточникам и регуляторам (оператор site:);
-#   * 4 резерв — для будущего целевого поиска по пробелам.
+#   * 1 резерв — для будущего целевого поиска по пробелам.
 # Резерв в обычный прогон не входит: он не описан в queries, но объявлен в
 # budget.reserve и проверяется при загрузке. Сумма групп и резерва обязана
 # быть равна budget.daily_total.
+#
+# Нефтегазовое направление: к добыче и разработке добавлены розничные цены
+# топлива (АЗС, бензин, дизель), газовые хранилища и цены газа в Европе, а
+# также сделки M&A в отрасли. Без этих запросов новости о ценах и сделках
+# не попадали в пул вовсе.
 #
 # Повестка
 # --------
@@ -88,13 +93,13 @@ enabled: false
 
 budget:
   daily_total: 40
-  thematic: 16
-  entity: 12
+  thematic: 18
+  entity: 13
   primary: 8
-  reserve: 4
+  reserve: 1
 
 limits:
-  max_queries_per_run: 36
+  max_queries_per_run: 39
   hard_query_limit: 40
   results_per_query: 6
 
@@ -118,10 +123,19 @@ topics:
       - text: "oil gas production field development capex"
         language: en
         group: thematic
+      - text: "цена нефти Brent АЗС бензин дизель топливо"
+        language: ru
+        group: thematic
+      - text: "газ ПХГ TTF цены Европа СПГ"
+        language: ru
+        group: thematic
       - text: "OPEC+ quota production decision members"
         language: en
         group: entity
       - text: "CNPC Sinopec CNOOC PetroChina production"
+        language: en
+        group: entity
+      - text: "oil gas upstream acquisition merger deal"
         language: en
         group: entity
       - text: "site:opec.org monthly oil market report"

@@ -128,6 +128,9 @@ _FACTS_HEADER_RE = re.compile(r"^\*\*\u0424\u0430\u043a\u0442\u044b\.\*\*\s*$")
 _FIGURES_HEADER_RE = re.compile(r"^\*\*\u0426\u0438\u0444\u0440\u044b\.\*\*\s*$")
 _BULLET_RE = re.compile(r"^-\s+(.+?)\s*$")
 _DATE_DIR_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+#: Маркер события, который публикуемый выпуск ставит перед заголовком.
+#: По нему повторяется именно событие, а не похожий заголовок.
+_EVENT_MARKER_RE = re.compile(r"^\s*<!--\s*event:\s*([^\s>]+)\s*-->\s*$")
 
 #: Слова, которые не несут смысла при сравнении заголовков.
 _STOPWORDS = frozenset(
@@ -209,6 +212,7 @@ class PublishedEvent:
         fact: Текст блока «Факт» (для сравнения чисел и обстоятельств).
         tokens: Смысловые слова заголовка.
         numbers: Числа из заголовка и факта.
+        event_id: Стабильный ID события из маркера выпуска, если он есть.
     """
 
     date: str
@@ -216,6 +220,7 @@ class PublishedEvent:
     fact: str
     tokens: frozenset[str]
     numbers: frozenset[str]
+    event_id: str | None = None
 
 
 @dataclass(slots=True)
@@ -225,10 +230,13 @@ class IssueHistory:
     Атрибуты:
         events: События предыдущих выпусков.
         link_keys: Уже опубликованные ссылки в нормализованном виде.
+        event_ids: ID опубликованных событий → дата выпуска. Тот же ID
+            означает то же событие, даже если материал пересказан заново.
     """
 
     events: list[PublishedEvent] = field(default_factory=list)
     link_keys: set[str] = field(default_factory=set)
+    event_ids: dict[str, str] = field(default_factory=dict)
 
     def __bool__(self) -> bool:
         """История непуста, если в ней есть хотя бы одно событие."""
@@ -340,11 +348,14 @@ def parse_digest_events(text: str, date: str) -> list[PublishedEvent]:
     чтобы отличить повтор от развития события.
 
     Выпуск нового конвейера выводит несколько фактов списком под заголовком
-    «Факты.», поэтому разбираются и элементы такого списка.
+    «Факты.», поэтому разбираются и элементы такого списка. Маркер
+    ``<!-- event: ... -->`` перед заголовком сохраняет ID события: по нему
+    повтор распознаётся точнее, чем по заголовку и числам.
     """
     events: list[PublishedEvent] = []
     current: dict[str, str] | None = None
     collecting = False
+    pending_event_id: str | None = None
 
     def flush() -> None:
         if current is None:
@@ -358,14 +369,23 @@ def parse_digest_events(text: str, date: str) -> list[PublishedEvent]:
                 fact=fact,
                 tokens=title_tokens(title),
                 numbers=_numbers(f"{title} {fact}"),
+                event_id=current.get("event_id") or None,
             )
         )
 
     for line in text.splitlines():
+        marker_match = _EVENT_MARKER_RE.match(line)
+        if marker_match:
+            pending_event_id = marker_match.group(1)
+            continue
         title_match = _TITLE_RE.match(line)
         if title_match:
             flush()
-            current = {"title": title_match.group(1)}
+            current = {
+                "title": title_match.group(1),
+                "event_id": pending_event_id or "",
+            }
+            pending_event_id = None
             collecting = False
             continue
         if current is None:
@@ -422,7 +442,11 @@ def load_issue_history(
             text = digest.read_text(encoding="utf-8")
         except OSError:
             continue
-        history.events.extend(parse_digest_events(text, date))
+        parsed = parse_digest_events(text, date)
+        history.events.extend(parsed)
+        for event in parsed:
+            if event.event_id:
+                history.event_ids[event.event_id] = date
         for link in _LINK_RE.findall(text):
             key = url_key(link)
             if key:
@@ -450,6 +474,7 @@ def repeat_reason(
     title: str | None,
     fact: str | None = None,
     links: Iterable[str] | None = None,
+    event_id: str | None = None,
     history: IssueHistory | None,
     extra_text: Iterable[str] | None = None,
 ) -> str | None:
@@ -457,14 +482,16 @@ def repeat_reason(
 
     Это общая проверка межвыпускных повторов: она не зависит от структуры
     события старого или нового конвейера. Материалу передаются заголовок,
-    текст подтверждённых утверждений, ссылки использованных источников и
-    дополнительный текст, где могут быть новые числа.
+    текст подтверждённых утверждений, ссылки использованных источников,
+    стабильный ID события и дополнительный текст, где могут быть новые числа.
 
     ``None`` означает, что материал новый **или принёс существенное
     развитие**: новые числа относительно похожего опубликованного события.
     Совпадение компании или темы поводом для исключения не является.
 
     Правила:
+        * ID события уже выходил — повтор: новые числа пересчёта того же
+          события развитием не являются;
         * все ссылки материала уже выходили, а новых чисел нет — повтор;
         * заголовок совпадает с опубликованным событием и не содержит новых
           чисел — повтор;
@@ -472,6 +499,12 @@ def repeat_reason(
     """
     if not history:
         return None
+
+    if event_id and event_id in history.event_ids:
+        # ID считается по набору публикаций события: тот же ID — то же
+        # событие. Пересказ, пересчёт чисел и повторный выпуск не делают его
+        # новым; развитие требует новых публикаций, а значит и нового ID.
+        return f"событие уже выходило {history.event_ids[event_id]}"
 
     numbers = _numbers(f"{title or ''} {fact or ''}")
     for text in extra_text or ():
@@ -516,6 +549,7 @@ def is_repeat(
     ``None`` означает, что событие новое либо принесло новые обстоятельства.
 
     Правила:
+        * ID события уже выходил — повтор без обсуждения «новых чисел»;
         * все ссылки события уже выходили — повтор без нового материала;
         * заголовок совпадает с опубликованным событием и не содержит
           новых чисел — повтор;
@@ -535,6 +569,7 @@ def is_repeat(
         title=str(event.get("title") or ""),
         fact=str(event.get("fact") or ""),
         links=links,
+        event_id=str(event.get("event_id") or "") or None,
         history=history,
     )
 

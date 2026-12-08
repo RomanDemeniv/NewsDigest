@@ -148,12 +148,12 @@ class RunCollectionTest(unittest.TestCase):
         stats = self.run_once(make_collector(items_per_source=2))
 
         self.assertTrue(self.path.exists(), "Файл публикаций должен быть создан")
-        self.assertEqual(stats.sources_ok, 7, "В конфигурации семь активных источников")
+        self.assertEqual(stats.sources_ok, 9, "В конфигурации девять активных источников")
         self.assertEqual(stats.sources_failed, 0)
-        self.assertEqual(stats.collected, 14)
-        self.assertEqual(stats.saved, 14)
+        self.assertEqual(stats.collected, 18)
+        self.assertEqual(stats.saved, 18)
         self.assertEqual(stats.skipped, 0)
-        self.assertEqual(len(load_publications(self.path)), 14)
+        self.assertEqual(len(load_publications(self.path)), 18)
 
     def test_repeat_run_does_not_duplicate(self) -> None:
         """Повторный запуск не создаёт дубликатов."""
@@ -162,10 +162,10 @@ class RunCollectionTest(unittest.TestCase):
 
         stats = self.run_once(collector)
 
-        self.assertEqual(stats.collected, 14)
+        self.assertEqual(stats.collected, 18)
         self.assertEqual(stats.saved, 0, "Все публикации уже сохранены")
-        self.assertEqual(stats.skipped, 14)
-        self.assertEqual(len(load_publications(self.path)), 14)
+        self.assertEqual(stats.skipped, 18)
+        self.assertEqual(len(load_publications(self.path)), 18)
 
     def test_error_source_does_not_stop_others(self) -> None:
         """Ошибка одного источника не мешает сохранить остальные."""
@@ -173,13 +173,13 @@ class RunCollectionTest(unittest.TestCase):
             make_collector(items_per_source=1, failing=frozenset({"ixbt_news"}))
         )
 
-        self.assertEqual(stats.sources_ok, 6)
+        self.assertEqual(stats.sources_ok, 8)
         self.assertEqual(stats.sources_failed, 1)
-        self.assertEqual(stats.collected, 6)
-        self.assertEqual(stats.saved, 6)
+        self.assertEqual(stats.collected, 8)
+        self.assertEqual(stats.saved, 8)
 
         stored = load_publications(self.path)
-        self.assertEqual(len(stored), 6)
+        self.assertEqual(len(stored), 8)
         self.assertNotIn("ixbt_news", {item.source_id for item in stored})
 
     def test_empty_result(self) -> None:
@@ -207,12 +207,14 @@ class RunCollectionTest(unittest.TestCase):
                 "cbr_press",
                 "ixbt_news",
                 "gsmarena_news",
+                "kanobu_games",
+                "gamesindustry_biz",
                 "scmp_news",
             )
         }
 
         self.assertEqual({item.link for item in stored}, expected_links)
-        self.assertEqual(len({item.publication_id for item in stored}), 7)
+        self.assertEqual(len({item.publication_id for item in stored}), 9)
 
     def test_write_error_keeps_existing_data(self) -> None:
         """Ошибка записи не портит уже сохранённые публикации."""
@@ -224,7 +226,7 @@ class RunCollectionTest(unittest.TestCase):
                 self.run_once(make_collector(items_per_source=2))
 
         self.assertEqual(self.path.read_text(encoding="utf-8"), before)
-        self.assertEqual(len(load_publications(self.path)), 7)
+        self.assertEqual(len(load_publications(self.path)), 9)
 
     def test_default_day_is_utc_today(self) -> None:
         """Без явной даты файл именуется текущей датой UTC."""
@@ -400,7 +402,7 @@ class SummaryLimitTest(unittest.TestCase):
             stats = run_collection(CONFIG_PATH, directory=self.directory, day=self.day)
 
         stored = load_publications(stats.path)
-        self.assertEqual(len(stored), 7)
+        self.assertEqual(len(stored), 9)
         for publication in stored:
             self.assertLessEqual(len(publication.summary or ""), SUMMARY_LIMIT)
             self.assertTrue((publication.summary or "").endswith(SUMMARY_MARKER))
@@ -414,9 +416,9 @@ class SummaryLimitTest(unittest.TestCase):
             before = self.path.read_text(encoding="utf-8")
             second = run_collection(CONFIG_PATH, directory=self.directory, day=self.day)
 
-        self.assertEqual(first.saved, 7)
+        self.assertEqual(first.saved, 9)
         self.assertEqual(second.saved, 0)
-        self.assertEqual(second.skipped, 7)
+        self.assertEqual(second.skipped, 9)
         self.assertEqual(self.path.read_text(encoding="utf-8"), before)
 
 

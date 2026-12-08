@@ -102,6 +102,17 @@ jobs:
           path: .state
           key: digest-state-${{ steps.day.outputs.date }}-${{ github.run_id }}-${{ github.run_attempt }}
 
+      # Диагностика прогона доступна без кэша: в артефакте лежат пул, причины
+      # исключений и воронка этапов. Секретов и полных текстов статей там нет.
+      - name: Upload pipeline state
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-state-${{ steps.day.outputs.date }}
+          path: .state/${{ steps.day.outputs.date }}
+          retention-days: 7
+          if-no-files-found: warn
+
       - name: Report result
         if: always()
         shell: bash

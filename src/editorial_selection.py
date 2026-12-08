@@ -471,6 +471,9 @@ class SelectionStats:
             publication_ids. Нужна для разбора ошибок дедупликации.
         below_threshold: Сколько событий отброшено порогом значимости.
         truncated: Сколько событий отброшено лимитом ``max_events``.
+        topic_counts: Сколько событий осталось по основным направлениям.
+        topic_minimum_applied: Применён ли минимум по одному событию на
+            направление при обрезке до ``max_events``.
         prompt_tokens: Токенов входа по ответам API (если сообщено).
         completion_tokens: Токенов ответа по ответам API (если сообщено).
         total_tokens: Всего токенов по ответам API (если сообщено).
@@ -496,6 +499,8 @@ class SelectionStats:
     merges: list[dict[str, Any]] = field(default_factory=list)
     below_threshold: int = 0
     truncated: int = 0
+    topic_counts: dict[str, int] = field(default_factory=dict)
+    topic_minimum_applied: bool = False
     prompt_tokens: int = 0
     completion_tokens: int = 0
     total_tokens: int = 0
@@ -523,6 +528,8 @@ class SelectionStats:
             "merges": [dict(item) for item in self.merges],
             "below_threshold": self.below_threshold,
             "truncated": self.truncated,
+            "topic_counts": dict(self.topic_counts),
+            "topic_minimum_applied": self.topic_minimum_applied,
             "prompt_tokens": self.prompt_tokens,
             "completion_tokens": self.completion_tokens,
             "total_tokens": self.total_tokens,
@@ -987,7 +994,9 @@ SYSTEM_PROMPT = (
     "   содержательная связь с его интересами: нефтегаз и экономика проектов,\n"
     "   экономика, энергетика, ИИ и технологии, электроника, автомобили, игры.\n"
     "   Сильное событие в гаджетах или игровой индустрии не проигрывает слабой\n"
-    "   новости ядра; тематических квот нет и добирать темы не нужно.\n"
+    "   новости ядра; тематических квот нет. Добор тем не нужен, но\n"
+    "   направление, представленное в кандидатах значимым событием, не\n"
+    "   теряй только из-за конкуренции с более сильными событиями.\n"
     "8. Достоверность (C) и готовность (R) не оценивай: это следующий этап.\n"
     "   Не понижай значимость из-за того, что материал пока не подтверждён.\n"
     "9. primary_topic — одно основное направление, secondary_topics — до двух\n"
@@ -2145,6 +2154,46 @@ def _to_event(draft: _Draft) -> SelectedEvent:
     )
 
 
+def _limit_with_topic_minimum(
+    ranked: list[_Draft],
+    max_events: int,
+) -> list[_Draft]:
+    """Обрезать список, сохранив хотя бы одно событие каждого направления.
+
+    События уже отсортированы по убыванию S. Сначала в результат попадает
+    лучшее событие каждого направления, затем оставшиеся места заполняются
+    по общему рейтингу. Это не равная квота на направление: гарантируется
+    только присутствие направления, если среди отобранных событий оно есть.
+    События ниже порога S сюда не попадают — порог применяется раньше.
+    """
+    limit = min(max(0, max_events), len(ranked))
+    if limit <= 0:
+        return []
+    chosen: list[_Draft] = []
+    chosen_ids: set[int] = set()
+    seen_topics: set[str] = set()
+    for draft in ranked:
+        if len(chosen) >= limit:
+            break
+        if draft.primary_topic == "other":
+            # «Прочее» — не направление: слот для него не резервируется.
+            continue
+        if draft.primary_topic in seen_topics:
+            continue
+        seen_topics.add(draft.primary_topic)
+        chosen.append(draft)
+        chosen_ids.add(id(draft))
+    for draft in ranked:
+        if len(chosen) >= limit:
+            break
+        if id(draft) in chosen_ids:
+            continue
+        chosen.append(draft)
+        chosen_ids.add(id(draft))
+    chosen.sort(key=lambda item: -item.significance)
+    return chosen
+
+
 def merge_events(
     events: Iterable[SelectedEvent],
     *,
@@ -2474,7 +2523,14 @@ def select_events(
 
     if len(ranked) > effective.max_events:
         stats.truncated = len(ranked) - effective.max_events
-        ranked = ranked[: effective.max_events]
+        ranked = _limit_with_topic_minimum(ranked, effective.max_events)
+        stats.topic_minimum_applied = True
+    topic_counts: dict[str, int] = {}
+    for draft in ranked:
+        topic_counts[draft.primary_topic] = (
+            topic_counts.get(draft.primary_topic, 0) + 1
+        )
+    stats.topic_counts = topic_counts
 
     # Дата события отличается от даты публикации: если в тексте назван день
     # события, он важнее свежести перепечатки (7.2.4, 7.7.3).

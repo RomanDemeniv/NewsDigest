@@ -60,7 +60,7 @@
 # ============================================================================
 
 schema_version: 1
-updated_at: "2026-12-03"
+updated_at: "2026-12-08"
 
 sources:
   # --------------------------------------------------------------------------
@@ -212,6 +212,56 @@ sources:
         RSS 2.0, около 20 записей, даты +0100. Значительная часть материалов —
         утечки, сертификации и слухи, а не подтверждённые анонсы. Требует
         проверки при подготовке сводки.
+
+  # --------------------------------------------------------------------------
+  # Игровая индустрия
+  # --------------------------------------------------------------------------
+  - id: kanobu_games
+    name: "Kanobu (Игромания) — новости"
+    homepage: "https://www.igromania.ru/news/"
+    feed_url: "https://www.igromania.ru/rss/news.xml"
+    access: rss
+    country: "RU"
+    language: "ru"
+    type: tech_media
+    topics: ["gaming"]
+    tier: 3
+    independence_group: kanobu
+    dedupe_group: ru_gaming
+    reliability: medium
+    enabled: true
+    verify:
+      status: confirmed
+      checked_at: "2026-12-08"
+      http_status: 200
+      format: rss2
+      notes: >-
+        RSS 2.0, около 30 записей, даты +0300, заголовки и описания русские.
+        Лента новостей игр, кино и книг: для направления gaming годится
+        частично, поэтому фильтр по темам обязателен.
+
+  - id: gamesindustry_biz
+    name: "GamesIndustry.biz"
+    homepage: "https://www.gamesindustry.biz/"
+    feed_url: "https://www.gamesindustry.biz/feed"
+    access: rss
+    country: "GB"
+    language: "en"
+    type: industry_media
+    topics: ["gaming", "tech"]
+    tier: 2
+    independence_group: gamesindustry
+    dedupe_group: global_gaming
+    reliability: medium
+    enabled: true
+    verify:
+      status: confirmed
+      checked_at: "2026-12-08"
+      http_status: 200
+      format: rss2
+      notes: >-
+        RSS 2.0, около 40 записей, даты GMT. Деловые новости индустрии:
+        сделки, закрытия студий, регулирование, релизы и финансовые отчёты.
 
   # --------------------------------------------------------------------------
   # Китай и Азия
